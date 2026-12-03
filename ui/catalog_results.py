@@ -10,11 +10,13 @@ import streamlit as st
 from schemas.catalog import CatalogEnvelope, FactName, FactObservation, Rating
 from schemas.requirements import UserRequirements
 from schemas.search import CatalogSearchResult
+from schemas.settings import Settings
 from services.catalog_policy import CatalogPolicyResult, evaluate_catalog
 from services.catalog_search import CatalogSearchService, CatalogUnavailableError
 from services.manual_refresh import ManualRefreshService
 from ui.ingredient_screening import render_ingredient_screening
 from ui.refresh_status import render_refresh_controls
+from ui.review_analysis import render_reviews
 
 DETAIL_FIELDS: Final[tuple[FactName, ...]] = (
     "brand",
@@ -260,6 +262,7 @@ def _render_detail(
         with st.container(border=True, key=f"fact_{product.product_id}_{field}"):
             _render_fact(catalog, product.product_id, field, policy)
     render_ingredient_screening(catalog, product.product_id)
+    render_reviews(product.product_id, Settings(database_path=service.repository.path))
 
 
 def render_catalog_results(

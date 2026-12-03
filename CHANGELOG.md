@@ -12,6 +12,11 @@ has been delivered by this work.
 
 ### Added
 
+- Add bounded local Ollama review extraction, optional health controls, raw review access,
+  and schema-v5 redacted attempt accounting ([US-065](https://github.com/shuklasaket/cosmetics-product-advisor/issues/65)).
+  Evidence validation and findings display remain dependent work.
+
+
 - A typed, source-linked local review sample contract and transactional importer with
   exact-variant mapping, identifier removal, duplicate/count reconciliation, and
   repetitive-sample limits. The genuine eight-review test sample remains ignored

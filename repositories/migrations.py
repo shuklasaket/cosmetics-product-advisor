@@ -187,4 +187,18 @@ SCHEMA_V4 = (
     "CREATE INDEX reviews_product_idx ON reviews(product_id, review_id)",
 )
 
-MIGRATIONS: tuple[tuple[str, ...], ...] = (SCHEMA_V1, SCHEMA_V2, SCHEMA_V3, SCHEMA_V4)
+SCHEMA_V5 = (
+    """CREATE TABLE model_attempts (
+        attempt_id TEXT PRIMARY KEY,
+        payload TEXT NOT NULL CHECK(json_valid(payload)),
+        CHECK(json_extract(payload, '$.attempt_id') = attempt_id)
+    )""",
+)
+
+MIGRATIONS: tuple[tuple[str, ...], ...] = (
+    SCHEMA_V1,
+    SCHEMA_V2,
+    SCHEMA_V3,
+    SCHEMA_V4,
+    SCHEMA_V5,
+)

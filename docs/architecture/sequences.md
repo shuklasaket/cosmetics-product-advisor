@@ -5,7 +5,8 @@ These five editable PlantUML sources show the planned interaction order from the
 and [PRDs 01–09](../requirements/README.md). They complement the
 [system, recommendation, and data/privacy overviews](README.md). PRD 01 and PRD 02 manual refresh integration are implemented; PRD 02 genuine release
 evidence remains pending. Other sequences describe target interactions and do not
-claim those flows already run.
+claim those flows already run. US-065 implements bounded local review dispatch and usage
+accounting; review validation/cache/aggregation in sequence 02 remain planned.
 
 Time runs downward. A solid arrow is a request or dispatch; a dashed open arrow is a
 result or status. Pale `opt` frames mark optional work. `alt` frames split mutually
@@ -27,7 +28,10 @@ same validation and repository rules.
 
 ## 02 — Review analysis
 
-The service loads permitted variant-mapped reviews, deduplicates before sampling,
+The service loads permitted variant-mapped reviews and deduplicates before sampling.
+[US-065 extraction](../review-analysis.md) reserves an attempt before local dispatch and
+records its terminal outcome, exposing only candidate counts. The remaining planned flow
+validates semantic support,
 and looks up a cache keyed by evidence and model/prompt/schema versions. A miss uses
 bounded local model batches. Validated review IDs and coverage counts determine what
 can be cached or shown. Each actual model attempt contributes a redacted usage event;
