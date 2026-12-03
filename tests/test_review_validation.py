@@ -158,3 +158,16 @@ def test_v5_cache_upgrade_preserves_data_and_rolls_back_failure(tmp_path, monkey
     assert catalog.migrate(database).exists()
     assert ReviewRepository(database).read() == value
     assert catalog.migrate(database) is None
+
+
+def test_previous_prompt_usage_events_remain_readable(tmp_path):
+    from repositories.model_usage import ModelUsageRepository
+    from schemas.review_analysis import ModelAttempt
+
+    runner, database = service(tmp_path, success)
+    run = runner.analyze(reviews(1), "synthetic-50ml")
+    legacy = ModelAttempt.model_validate(
+        {**run.attempts[0].model_dump(), "prompt_version": "review-extraction-v1"}
+    )
+    ModelUsageRepository(database).save(legacy)
+    assert ModelUsageRepository(database).read(run.run_id) == (legacy,)
