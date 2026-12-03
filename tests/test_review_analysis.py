@@ -308,7 +308,7 @@ render_reviews("synthetic-50ml", settings)
     app = AppTest.from_string(script).run()
     assert not app.exception and not calls
     app.button(key="review_analyze_synthetic-50ml").click().run()
-    assert not app.exception and calls == ["/api/chat"]
+    assert not app.exception and calls == ["/api/tags", "/api/chat"]
     assert any("absorbs smoothly" in t.value for t in app.text)
     assert any("analysis unavailable" in i.value.lower() for i in app.info)
     assert not any("private model error" in i.value for i in app.info)

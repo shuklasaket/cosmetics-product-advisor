@@ -262,7 +262,13 @@ def _render_detail(
         with st.container(border=True, key=f"fact_{product.product_id}_{field}"):
             _render_fact(catalog, product.product_id, field, policy)
     render_ingredient_screening(catalog, product.product_id)
-    render_reviews(product.product_id, Settings(database_path=service.repository.path))
+    request = st.session_state.get("active_search_request")
+    with st.tabs(["Review analysis"])[0]:
+        render_reviews(
+            product.product_id,
+            Settings(database_path=service.repository.path),
+            request.skin_type if isinstance(request, UserRequirements) else None,
+        )
 
 
 def render_catalog_results(

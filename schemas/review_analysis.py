@@ -36,7 +36,7 @@ class ModelAttempt(Contract):
     model_digest: str | None = None
     role: Literal["review-evidence"] = "review-evidence"
     protocol_version: Literal["review-evidence-v1"] = "review-evidence-v1"
-    prompt_version: Literal["review-extraction-v2"] = "review-extraction-v2"
+    prompt_version: Literal["review-extraction-v1", "review-extraction-v2", "review-extraction-v3"] = "review-extraction-v3"
     schema_version: Literal["review-candidate-v1"] = "review-candidate-v1"
     started_at: str
     duration_ms: Count
