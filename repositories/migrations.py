@@ -163,4 +163,28 @@ SCHEMA_V3 = (
     ),
 )
 
-MIGRATIONS: tuple[tuple[str, ...], ...] = (SCHEMA_V1, SCHEMA_V2, SCHEMA_V3)
+SCHEMA_V4 = (
+    """CREATE TABLE review_samples (
+        sample_id TEXT PRIMARY KEY,
+        payload TEXT NOT NULL CHECK(json_valid(payload)),
+        collection_date TEXT GENERATED ALWAYS AS (
+            json_extract(payload, '$.collection_date')) STORED NOT NULL,
+        CHECK(collection_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]')
+    )""",
+    """CREATE TABLE reviews (
+        payload TEXT NOT NULL CHECK(json_valid(payload)),
+        review_id TEXT GENERATED ALWAYS AS (json_extract(payload, '$.review_id')) STORED NOT NULL,
+        sample_id TEXT GENERATED ALWAYS AS (json_extract(payload, '$.sample_id')) STORED NOT NULL,
+        product_id TEXT GENERATED ALWAYS AS (
+            json_extract(payload, '$.product_id')) STORED NOT NULL,
+        variant_id TEXT GENERATED ALWAYS AS (
+            json_extract(payload, '$.variant_id')) STORED NOT NULL,
+        UNIQUE(review_id),
+        FOREIGN KEY(sample_id) REFERENCES review_samples(sample_id) ON DELETE CASCADE,
+        FOREIGN KEY(product_id) REFERENCES products(product_id),
+        CHECK(variant_id = product_id)
+    )""",
+    "CREATE INDEX reviews_product_idx ON reviews(product_id, review_id)",
+)
+
+MIGRATIONS: tuple[tuple[str, ...], ...] = (SCHEMA_V1, SCHEMA_V2, SCHEMA_V3, SCHEMA_V4)

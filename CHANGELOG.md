@@ -12,6 +12,11 @@ has been delivered by this work.
 
 ### Added
 
+- A typed, source-linked local review sample contract and transactional importer with
+  exact-variant mapping, identifier removal, duplicate/count reconciliation, and
+  repetitive-sample limits. The genuine eight-review test sample remains ignored
+  local data and is not redistributed. ([#64](https://github.com/shuklasaket/cosmetics-product-advisor/issues/64))
+
 - A bounded, source-reviewed India ingredient rule manifest and product-detail
   screening panel. It shows exact regulatory citations and limitations, recomputes
   session-only personal exclusions, keeps malformed rule updates from replacing the

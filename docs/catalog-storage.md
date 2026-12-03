@@ -31,12 +31,13 @@ existing database (`mode=rw`). Missing, inaccessible, corrupt, unsupported, or
 inconsistent storage raises a fixed `CatalogStorageError`. Display its message
 without logging exception context, SQL, or record payloads.
 
-Schema v3 uses `PRAGMA application_id = 0x43504131` and `PRAGMA user_version = 3`.
+Schema v4 uses `PRAGMA application_id = 0x43504131` and `PRAGMA user_version = 4`.
 Version 1 contains the PRD 01 catalog tables; version 2 adds the PRD 02
 [`approved_sources` registry](approved-source-registry.md) without rewriting catalog
 records. Version 3 adds reviewed variant mappings and append-only refresh outcomes;
-it preserves the v2 catalog and source registry. A valid v2 database receives a
-validated v2 backup before the v3 transaction.
+it preserves the v2 catalog and source registry. Version 4 adds the current
+variant-mapped review sample. A valid older database receives a validated backup
+before the upgrade transaction.
 Only an empty, unversioned database can be initialized. Nonempty unversioned,
 foreign, or newer databases are refused without schema/data changes. There is no
 implicit downgrade or overwrite. Repeated migration of a valid current schema is
@@ -144,8 +145,8 @@ live database or deleting its WAL/journal files.
 
 Databases, journals, and `*.backups/` directories are ignored. Do not commit or
 redistribute generated files; genuine evidence and source permission remain separate
-release requirements under the [data policy](../data/README.md). Storage and refresh
-tests use synthetic evidence and temporary SQLite files, including a v2-to-v3 backup
-and upgrade check.
+release requirements under the [data policy](../data/README.md). Storage, refresh,
+and review import tests use synthetic evidence and temporary SQLite files, including
+forward backup and upgrade checks.
 
 Implementation references: [Python 3.12 SQLite transaction control and backup API](https://docs.python.org/3.12/library/sqlite3.html).
