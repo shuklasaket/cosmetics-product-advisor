@@ -1,8 +1,10 @@
 """Validated local configuration with no side effects or secret diagnostics."""
 
 from pathlib import Path
+from typing import Annotated
+from urllib.parse import urlsplit
 
-from pydantic import field_validator
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -22,6 +24,39 @@ class Settings(BaseSettings):
     database_path: Path = Path("database/advisor.db")
     export_dir: Path = Path("exports")
     hosted_enabled: bool = False
+    ollama_endpoint: str = "http://127.0.0.1:11434"
+    ollama_model: (
+        Annotated[str, Field(max_length=128, pattern=r"^[A-Za-z0-9][A-Za-z0-9._:/-]*$")] | None
+    ) = None
+    review_context_tokens: Annotated[int, Field(strict=True, ge=4096, le=32768)] = 8192
+    review_output_tokens: Annotated[int, Field(strict=True, ge=1, le=1000)] = 1000
+    review_timeout_seconds: Annotated[int, Field(strict=True, ge=1, le=60)] = 45
+
+    @field_validator(
+        "review_context_tokens", "review_output_tokens", "review_timeout_seconds", mode="before"
+    )
+    @classmethod
+    def environment_integer(cls, value: object) -> object:
+        if isinstance(value, str) and value.isascii() and value.isdecimal():
+            return int(value)
+        return value
+
+    @field_validator("ollama_endpoint")
+    @classmethod
+    def local_endpoint(cls, value: str) -> str:
+        parsed = urlsplit(value)
+        if (
+            parsed.scheme != "http"
+            or parsed.hostname not in {"localhost", "127.0.0.1", "::1"}
+            or parsed.username
+            or parsed.password
+            or parsed.path not in {"", "/"}
+            or parsed.query
+            or parsed.fragment
+        ):
+            raise ValueError("Use an HTTP loopback Ollama origin without credentials or paths.")
+        _ = parsed.port
+        return value.rstrip("/")
 
     @field_validator("data_dir", "database_path", "export_dir", mode="before")
     @classmethod

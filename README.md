@@ -84,3 +84,5 @@ For a pip-only runtime installation, create a Python 3.12 virtual environment, a
 - [Data intake, provenance, and fixture policy](data/README.md)
 
 The supported MVP is single-user and local. Each PRD adds a usable increment with its own acceptance evidence. PRD 01 remains a review candidate until the maintainer merges its final story.
+
+Local review extraction: see the [Ollama setup and bounded analysis guide](docs/review-analysis.md).

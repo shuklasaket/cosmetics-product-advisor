@@ -1,5 +1,5 @@
 @startuml
-title 02  |  Bounded review analysis
+title 02  |  Bounded review analysis (cache/validation/display planned)
 
 skinparam backgroundColor #FFFFFF
 skinparam defaultFontName Arial
@@ -32,9 +32,11 @@ alt Valid cache hit
 else Cache miss
   loop Bounded batches and remaining call budget
     Review -> Adapter: Extract structured findings from sample
+    Adapter -> Store: Reserve started attempt (unknown usage)
+    Store --> Adapter: Accounting available or stop dispatch
     Adapter -> Ollama: Bounded local model call
     Ollama --> Adapter: Output and token status
-    Adapter -> Store: Append redacted actual-call usage event
+    Adapter -> Store: Finalize redacted actual-call usage event
     Store --> Adapter: Event status
     Adapter --> Review: Schema-checked result or failure
   end
