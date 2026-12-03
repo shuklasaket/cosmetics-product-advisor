@@ -52,6 +52,12 @@ beside the dataset.
 
 Tests use temporary directories/databases and labeled synthetic profiles or recorded responses. Synthetic product/review fixtures must stay in test fixtures and never appear as genuine catalog entries. Raw user conversations, current budgets, avoid lists, and medical details must not enter committed fixtures, databases, logs, or exports.
 
+Local review samples belong in ignored `data/local/` and are imported with the
+[review import guide](../docs/review-import.md). The eight-review Nykaa sample used
+for US-064 is a maintainer-authorized private test input, not a source-wide
+redistribution approval or committed seed. Keep source links and dates, remove
+reviewer identifiers, and do not put raw review excerpts in Git history.
+
 ## Local persistence
 
 The [catalog storage and recovery guide](../docs/catalog-storage.md) documents schema v1,
