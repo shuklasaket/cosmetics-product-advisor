@@ -2,8 +2,9 @@
 
 US-065 implements the local dispatch boundary for [PRD 04](requirements/04-review-analysis.md).
 Sourced reviews remain readable without Ollama. Extraction produces **untrusted candidates**;
-evidence-support validation, one authorized repair, caching, aggregation, confidence, and the
-final findings view are dependent stories #66–67. Candidates are never displayed or persisted.
+US-066 validates support, permits one caller-authorized repair and caches validated public
+extraction. Aggregation, confidence and findings display belong to US-067. Unvalidated
+candidates are never displayed or persisted.
 
 ## Setup and health
 
@@ -25,26 +26,27 @@ Run `make run`, search for a product, and open its details. **Read sourced revie
 no model configured. **Check local analysis** checks `/api/tags` for the exact configured model.
 **Run local review extraction** makes bounded `/api/chat` requests on explicit action only;
 ordinary rendering sends no model request. On failures the raw evidence stays readable.
-Model responses are not printed in the UI or logs. The health list verifies the configured
-tag, not a model digest; attempt digest remains unknown because `/api/chat` supplies no digest.
-Exact model revision is therefore not established by this increment.
+Model responses are not printed in the UI or logs. When caching is enabled, `/api/tags` resolves the installed model digest before cache lookup.
+Missing digest disables caching for that run. The digest and inference settings participate
+in cache identity; model attempts record the resolved digest when available.
 
 ## Contract and limits
 
 `services/review_analysis.py` directly composes the local adapter, reviews-v1 sample and usage
-repository. The protocol is `review-evidence-v1`, prompt `review-extraction-v1`, candidate schema
+repository. The protocol is `review-evidence-v1`, prompt `review-extraction-v2`, candidate schema
 `review-candidate-v1`, role `review-evidence`. Only review ID, permitted excerpt and explicit
 skin types are dispatched. Each candidate has a review ID, sentiment, positive/negative aspects
 and explicit skin types. Schema, complete batch ID coverage and duplicate IDs are checked;
-this is not semantic claim validation. Tools are neither supplied nor executed.
+support is independently checked against a conservative vocabulary (see below). Tools are neither supplied nor executed.
 
 Python deduplicates source/text and stable IDs, sorts by review ID, and selects at most 60 unique
 reviews per product. It greedily packs at most 20 reviews per batch within the configured context.
 A conservative UTF-8 byte allowance includes schema, prompts and framing plus reserved output;
 it is an input-bound estimate, never reported as measured usage. Oversized individual excerpts
-are excluded rather than silently truncated. At most six batches are dispatched per product run;
-remaining batches are unprocessed. There are no automatic retries in this increment. A later
-repair must consume the same run's remaining six-call budget rather than start a new run.
+are excluded rather than silently truncated. At most six calls are dispatched per product run, including repairs; remaining batches
+are unprocessed. `authorize_repair=True` allows one repair per entire product run after invalid
+output, with the same fixed prompt and evidence. It never includes the rejected response.
+The default permits no repair. Failed HTTP calls and timeouts are not retried.
 Every explicit extraction action creates a new run with a five-minute deadline. The service also
 accepts a cancellation signal, stops new dispatch and discards cancelled or late candidates.
 
@@ -79,3 +81,22 @@ general reuse/redistribution remains a release prerequisite.
 
 Protocol reference: [Ollama chat API](https://docs.ollama.com/api/chat) and
 [structured outputs](https://docs.ollama.com/capabilities/structured-outputs).
+
+## Validated public extraction cache
+
+Schema v6 adds `review_extractions`; migration backs up the v5 database before upgrading.
+Only schema- and support-validated public candidates enter this table. Cache keys hash the
+complete permitted review artifacts plus model identity/settings, prompt, schema, role, protocol
+and support-policy versions. Cached findings are revalidated on read; corrupt entries miss.
+Cache hits produce no usage events. Cache write failure preserves validated in-memory results.
+Delete derived rows with the app stopped to rebuild; retain model-attempt history. No shopper
+text, exclusions or allergy fields are accepted by this API or stored in the cache/usage tables.
+
+The support policy intentionally favors precision over recall: canonical positive labels are
+absorbs smoothly, lightweight, moisturizing, hydrating and non-greasy; negative labels are
+sticky, greasy, drying, irritation and strong fragrance. A label must occur verbatim in a
+non-negated, non-conditional, non-instructional sentence. Ambiguous wording and other labels
+are rejected, including medical/safety claims. Sentiment must agree with supported aspects
+or remain unknown; missing evidence cannot become neutral. Skin types must be a subset of
+explicit imported metadata. This vocabulary limits recall; it is not general semantic proof.
+Adding vocabulary requires reviewed support rules, tests and a support-policy version bump.

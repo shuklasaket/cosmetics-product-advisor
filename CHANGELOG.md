@@ -12,6 +12,8 @@ has been delivered by this work.
 
 ### Added
 
+- Validate review findings against supported evidence, allow one authorized bounded repair, and cache only versioned public extraction in SQLite schema v6 ([US-066](https://github.com/shuklasaket/cosmetics-product-advisor/issues/66)).
+
 - Add bounded local Ollama review extraction, optional health controls, raw review access,
   and schema-v5 redacted attempt accounting ([US-065](https://github.com/shuklasaket/cosmetics-product-advisor/issues/65)).
   Evidence validation and findings display remain dependent work.
