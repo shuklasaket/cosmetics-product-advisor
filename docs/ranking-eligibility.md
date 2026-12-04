@@ -63,4 +63,5 @@ not establish genuine catalog freshness or release acceptance. Run
 `uv run --frozen pytest tests/test_ranking_eligibility.py` and `make check`.
 No migration or rollback is needed: callers can stop using this boundary while the
 existing discovery, ingredient detail and review services continue independently.
-Scoring and comparison remain dependent stories #74 and #75.
+The [scoring service](ranking-scoring.md) now consumes this boundary in #74;
+comparison/UI and audit persistence remain dependent story #75.
