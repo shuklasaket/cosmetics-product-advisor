@@ -1,9 +1,10 @@
 """Deterministic aggregation of validated public review evidence."""
 
 from dataclasses import dataclass
+from typing import Literal
 
 from schemas.common import SkinType
-from schemas.review_analysis import ReviewFinding
+from schemas.review_analysis import ReviewCandidate, ReviewFinding
 from schemas.reviews import ReviewSample
 from services.review_analysis import AnalysisRun
 from services.review_import import near_duplicate_pairs, normalized_text
@@ -29,7 +30,7 @@ class ReviewSummary:
     analyzed_count: int
     failed_count: int
     unprocessed_count: int
-    confidence: str
+    confidence: Literal["unavailable", "low", "medium", "high"]
     repetitive: bool
     aspects: tuple[AspectSummary, ...]
     relevant_review_ids: tuple[str, ...]
@@ -42,13 +43,31 @@ def summarize_reviews(
     run: AnalysisRun | None,
     skin_type: SkinType | None = None,
 ) -> ReviewSummary:
+    return summarize_findings(
+        sample,
+        product_id,
+        run.candidates if run else (),
+        skin_type,
+        failed_count=run.failed_count if run else 0,
+    )
+
+
+def summarize_findings(
+    sample: ReviewSample,
+    product_id: str,
+    candidates: tuple[ReviewCandidate, ...],
+    skin_type: SkinType | None = None,
+    *,
+    failed_count: int = 0,
+) -> ReviewSummary:
+    """Reuse validation and coverage without constructing a model run or dispatching one."""
     records = tuple(r for r in sample.reviews if r.product_id == product_id)
     by_id = {r.review_id: r for r in records}
     unique_texts = {normalized_text(r.text) for r in records}
     findings: dict[str, ReviewFinding] = {}
-    if run is not None:
+    if candidates:
         # Validate again at publication, including sample changes and duplicate candidates.
-        for candidate in run.candidates:
+        for candidate in candidates:
             batch = tuple(by_id[f.review_id] for f in candidate.findings if f.review_id in by_id)
             validate_candidate(candidate, batch)
             for finding in candidate.findings:
@@ -84,7 +103,7 @@ def summarize_reviews(
         if totals and all(t is not None for t in totals)
         else None
     )
-    failed = min(run.failed_count, len(unique_texts) - analyzed) if run else 0
+    failed = min(failed_count, len(unique_texts) - analyzed)
     return ReviewSummary(
         total,
         len(records),
@@ -92,7 +111,13 @@ def summarize_reviews(
         analyzed,
         failed,
         len(unique_texts) - analyzed - failed,
-        ("low", "medium", "high")[band] if analyzed else "unavailable",
+        "unavailable"
+        if not analyzed
+        else "low"
+        if band == 0
+        else "medium"
+        if band == 1
+        else "high",
         repetitive,
         tuple(
             AspectSummary(label, polarity, tuple(sorted(ids)))

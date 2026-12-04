@@ -12,6 +12,12 @@ has been delivered by this work.
 
 ### Added
 
+- Rank eligible products with a frozen proposed Decimal scoring policy, inspectable
+  evidence/components, stable top-three selection and a separate allowlisted audit
+  handoff. Missing review analysis contributes zero; sponsorship never affects
+  scores. Policy calibration and the comparison UI remain release work.
+  ([#74](https://github.com/shuklasaket/cosmetics-product-advisor/issues/74))
+
 - Add a session-only hard eligibility handoff before ranking, with inclusive INR
   budgets, critical freshness/conflict checks, ingredient/personal exclusions and
   separate verification reasons. Forged or outdated handoffs are rejected before
