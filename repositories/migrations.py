@@ -202,6 +202,15 @@ SCHEMA_V6 = (
     )""",
 )
 
+SCHEMA_V7 = (
+    """CREATE TABLE ranking_audits (
+        artifact_id TEXT PRIMARY KEY CHECK(length(artifact_id) = 64),
+        payload TEXT NOT NULL CHECK(json_valid(payload)),
+        CHECK(json_extract(payload, '$.contract_version') IS 'ranking-audit-v1'),
+        CHECK(json_extract(payload, '$.role') IS 'policy-and-ranking')
+    )""",
+)
+
 MIGRATIONS: tuple[tuple[str, ...], ...] = (
     SCHEMA_V1,
     SCHEMA_V2,
@@ -209,4 +218,5 @@ MIGRATIONS: tuple[tuple[str, ...], ...] = (
     SCHEMA_V4,
     SCHEMA_V5,
     SCHEMA_V6,
+    SCHEMA_V7,
 )

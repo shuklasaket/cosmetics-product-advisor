@@ -43,8 +43,12 @@ local/incremental rationale. None of these ADRs changes existing behavior.
 The [ranking eligibility boundary](../ranking-eligibility.md) now implements the
 first pure Python Policy and Ranking handoff over existing catalog, freshness and
 ingredient services. It stays in memory and introduces no new process or storage
-edge. Scoring, comparison UI and the controller remain dependent work. The target
-diagram and planned sequences retain their existing boundaries.
+edge. [Scoring and comparison](../ranking-comparison.md) now run directly from the
+structured form, with a schema-v7 public score/version audit in the same SQLite
+repository boundary. Review extraction is an explicit detail action; ranking reuses
+only current session analysis and never dispatches a model. The controller and
+generated explanations remain planned. The target diagram retains the same
+process/storage topology; this direct-call path does not introduce a new runtime.
 
 ## Interaction sequences
 

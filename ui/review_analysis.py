@@ -63,6 +63,7 @@ def render_reviews(product_id: str, settings: Settings, skin_type: SkinType | No
                 cache=ReviewCacheRepository(settings.database_path),
             ).analyze(sample, product_id, authorize_repair=allow_repair)
         st.session_state[state_key] = (identity, run)
+        st.rerun()
     try:
         summary = summarize_reviews(sample, product_id, run, skin_type)
     except ValueError:

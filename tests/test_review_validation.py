@@ -145,6 +145,7 @@ def test_v5_cache_upgrade_preserves_data_and_rolls_back_failure(tmp_path, monkey
     value = reviews(1)
     ReviewRepository(database).replace(value)
     with catalog.connection(database) as con:
+        con.execute("DROP TABLE ranking_audits")
         con.execute("DROP TABLE review_extractions")
         con.execute("PRAGMA user_version = 5")
     migrations = catalog.MIGRATIONS

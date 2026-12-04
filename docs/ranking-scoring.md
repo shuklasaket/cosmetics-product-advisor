@@ -102,8 +102,9 @@ at fixed time yield byte-equivalent numeric fields/order.
 explicit fields: role/contract identity, public catalog/review/rule versions,
 eligibility and scoring policies, product IDs and the five component/total values.
 It excludes the request fingerprint, eligibility findings, budget, skin type, raw
-preferences/exclusions and detailed reasons. There is no durable audit writer or
-migration here; US-075 owns persistence and recovery. Callers must not serialize a
+preferences/exclusions and detailed reasons. The [US-075 integration](ranking-comparison.md)
+adds the schema-v7 audit writer, shopper comparison, persistence and recovery.
+Callers must not serialize a
 whole result and redact it afterward.
 
 ## Verification and recovery

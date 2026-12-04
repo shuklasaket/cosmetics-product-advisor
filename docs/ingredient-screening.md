@@ -34,8 +34,11 @@ caller accidentally repeats a version string. Results are not persisted by this
 service. Validation errors must be converted to fixed, sanitized messages at a
 future import or UI boundary; never display raw source text as instructions.
 
-The product-detail panel displays regulatory findings separately from the editable
-session-only avoid list. Exact declaration matches and curated rule aliases exclude a
+The product-detail panel displays regulatory findings separately from personal
+findings. It uses the same submitted session-only exclusions as Find products;
+edit the form above and resubmit to update both ranking and detail screening.
+A standalone panel without an active request retains its session-only input.
+Exact declaration matches and curated rule aliases exclude a
 product for that session. An unmatched term is shown as needing clarification and does
 not become a regulatory or personal finding. Clear removes the avoid list and its
 in-memory rule cache. Neither personal terms nor personal results are stored in the

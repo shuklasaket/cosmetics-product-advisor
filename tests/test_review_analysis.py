@@ -279,6 +279,7 @@ def test_v4_upgrade_preserves_reviews_and_creates_backup(tmp_path):
     value = ReviewSample.model_validate(sample())
     ReviewRepository(database).replace(value)
     with connection(database) as con:
+        con.execute("DROP TABLE ranking_audits")
         con.execute("DROP TABLE review_extractions")
         con.execute("DROP TABLE model_attempts")
         con.execute("PRAGMA user_version = 4")

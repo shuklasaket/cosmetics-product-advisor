@@ -2,11 +2,12 @@
 
 A local application for comparing sunscreen and moisturiser available in India using sourced product facts, review evidence, ingredient screening, and transparent ranking.
 
-**Current stage:** PRD 01 review candidate. The local app validates private search
-filters, queries a loaded SQLite catalog, and displays sourced results and product
-details. It includes a permitted ten-product India starter catalog and offline release
-verification. The maintainer's review and merge remain pending.
-Later PRDs add analysis, recommendations, conversation, and memory.
+**Current stage:** PRD 05 integration review candidate. Find products applies hard
+eligibility checks, ranks up to three products with a frozen proposed scoring policy,
+and exposes source-linked cards and comparison. Discovery, ingredient screening and
+explicit local review analysis remain available. The permitted seed has 25 products;
+dated evidence may produce zero recommendations. Policy release approval and current
+genuine-evidence coverage remain pending; see the [integration report](docs/reports/prd-05-ranking-report.md).
 
 ## Quick start
 
@@ -40,9 +41,13 @@ The [catalog storage API and recovery guide](docs/catalog-storage.md) covers exp
 
 The form keeps its validated request, result, exclusions, preferences, and selected
 detail in the current Streamlit session. Clear removes them, and a new session starts
-empty. The app reads the configured database but does not create or migrate it, load
+empty. Ranking recomputes on each rerun and writes only an allowlisted public
+score/version artifact to an existing schema-v7 database. See the
+[shortlist and audit guide](docs/ranking-comparison.md) for migration and recovery.
+The app does not create or migrate the database, load
 product data, save preferences, put inputs in the URL, or start model/source
-connections. Hosted inference remains disabled. Streamlit is configured to listen on
+connections without explicit analysis/refresh actions. Ranking makes no model calls.
+Hosted inference remains disabled. Streamlit is configured to listen on
 loopback only.
 
 ## Development commands
@@ -80,9 +85,12 @@ For a pip-only runtime installation, create a Python 3.12 virtual environment, a
 - [Testing strategy and TDD workflow](docs/testing.md)
 - [Development foundation completion report](docs/reports/development-foundation-report.md)
 - [PRD 01 catalog release report](docs/reports/prd-01-catalog-release-report.md)
+- [Ranking comparison and audit](docs/ranking-comparison.md)
+- [PRD 05 integration report and pending gates](docs/reports/prd-05-ranking-report.md)
 - [Project skills, selection rationale, and usage](docs/skills.md)
 - [Data intake, provenance, and fixture policy](data/README.md)
 
-The supported MVP is single-user and local. Each PRD adds a usable increment with its own acceptance evidence. PRD 01 remains a review candidate until the maintainer merges its final story.
+The supported MVP is single-user and local. Each PRD adds a usable increment with
+its own acceptance evidence. An implementation PR does not certify every release gate.
 
 Local review extraction: see the [Ollama setup and bounded analysis guide](docs/review-analysis.md).
