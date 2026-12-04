@@ -50,6 +50,14 @@ checks citation identity and claim support. An empty eligible set skips generati
 returns the actual limiting reasons. The structured form calls the same services directly
 and must produce the same eligibility and numeric scores.
 
+The [implemented PRD 05 structured-form path](../ranking-comparison.md) bypasses
+the planned controller: validate form → read current catalog/rules/session review
+findings → deterministic eligibility/scoring → persist allowlisted score/version
+artifact → render comparison and withholding groups. Each full rerun repeats this
+path; invalid inputs or audit failure suppress the recommendation view. It performs
+no model dispatch or explanation generation. The conversational sequence below
+remains a target flow.
+
 [Open PlantUML diagram](recommendation-run.puml)
 
 ## 04 — Cancellation and supersession

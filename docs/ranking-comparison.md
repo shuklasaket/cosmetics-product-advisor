@@ -1,0 +1,95 @@
+# Ranked shortlist, comparison and audit
+
+[US-075](https://github.com/shuklasaket/cosmetics-product-advisor/issues/75)
+integrates [PRD 05](requirements/05-ranking-and-comparison.md) with the structured
+form. The [eligibility service](ranking-eligibility.md) and
+[frozen scoring policy](ranking-scoring.md) remain the only ranking authority.
+See the [observed integration report](reports/prd-05-ranking-report.md) for evidence
+and pending release gates.
+
+## Shopper workflow
+
+Select category, skin type, INR ceiling, optional exact ingredient exclusions and
+texture/finish preferences, then select **Find products**. The ranked shortlist
+contains at most three eligible products. One, two and zero are honest outcomes;
+the app keeps all constraints. Edit and resubmit the form to retry. Withheld
+products and products requiring verification have separate headings, reason codes
+and no recommendation number or score. They cannot be promoted by sponsorship or
+model text. The unranked discovery list remains available to inspect evidence and
+explicitly refresh/analyze individual products.
+
+Cards and comparison share one field mapping: identity/variant, pack, sourced INR
+price and verification date, declared claims/origins, rating/scale and source
+count, sampled/analyzed review coverage, benefits/drawbacks and supporting review
+references, ingredient status/limited rule set, sponsorship, S/R/I/P weights and
+total. Unknown facts remain Unknown. Original HTTPS sources have link buttons;
+other references and source text stay inert. Declared claims are attributed source
+statements, and single observations are distinguished from recurring findings.
+Scores mean comparative fit, review evidence, ingredient evidence and affordability;
+they do not establish effectiveness, safety probability or pack-normalized value.
+The proposed, uncalibrated policy remains visibly labeled.
+
+Ranking loads current complete catalog evidence and refreshes the public rule
+manifest on every full rerun. It recalculates at current UTC time without a shared
+cache or a saved ranking. Changed inputs received on a rerun invalidate the old
+view until resubmission. Source, rule, settings and freshness changes cannot reuse
+an earlier result. Clear removes the private request/results, inputs, selected
+detail and active review runs. Detail screening uses the same submitted exclusions.
+
+Review analysis remains an explicit product-detail action. Ranking consumes only
+the current session's evidence/settings-matched `AnalysisRun.candidates`, including
+validated cache hits or partial successful batches from that action. Findings are
+revalidated against actual imported review records at scoring and publication.
+A new session does not automatically rehydrate old extractions or contact Ollama.
+No, failed or invalid analysis gives factual eligible results with R=0 and explicit
+unavailable review findings. Changed review text cannot reuse an older extraction.
+
+## Audit and migration
+
+Stop the app and explicitly run the existing migration before using this revision:
+
+```sh
+uv run --frozen python -c 'from repositories.catalog import migrate; from schemas.settings import Settings; migrate(Settings().database_path)'
+```
+
+Schema v7 adds `ranking_audits` without changing catalog, review or cache payloads.
+The existing migration validates and backs up the older catalog before applying
+transactional DDL/version changes. Repeating it is a no-op. The app never migrates
+implicitly. Keep the returned pre-upgrade backup and follow the
+[storage recovery procedure](catalog-storage.md#back-up-and-restore).
+
+Only `result.audit_artifact()` crosses the persistence boundary. Its schema allows
+role/contract, public catalog/review/rule/eligibility/scoring-policy versions and
+product IDs with S/R/I/P/total numeric values. Decimal text remains exact; display
+rounding never changes ranking or storage. The repository revalidates this separate
+contract and rejects a full result. The content hash deduplicates identical public
+artifacts, including ordinary reruns. It is not a private request identity or a
+mechanism for replaying shopper requests.
+
+Budget, skin type, raw preferences/exclusions, conversation, request fingerprints
+and detailed personal reasons never enter this table, logs or exports. Failed
+ranking writes no successful audit; an audit-storage failure suppresses the current
+recommendation view and emits fixed recovery guidance. No previous success is
+published, and the catalog remains intact. Discovery remains independently usable.
+Do not log caught exception payloads or serialize full session state.
+
+## Checks and rollback
+
+```sh
+uv run --frozen pytest tests/test_ranking_ui.py tests/test_ranking_audit.py tests/test_ranking_release.py
+uv run --frozen python -m scripts.verify_ranking_release database/advisor.db
+make check
+```
+
+The replay command reads an existing database, evaluates four fixed public PRD
+examples twice, and emits allowed score/version artifacts plus aggregate counts.
+It accepts no private request input, performs no writes/model calls/source fetches,
+and never certifies release approval. `checks_passed: true` means the replay checks
+ran consistently; `release_certified: false` records outstanding policy/data gates.
+Synthetic edge vectors and genuine demonstrations remain separate.
+
+To roll back code, stop the app, preserve the v7 database and backup, and restore
+the pre-upgrade database with the matching prior application to a new path. Point
+`ADVISOR_DATABASE_PATH` at the verified recovery file and restart. Do not downgrade
+`user_version`, drop tables or overwrite a live database. No dependency or settings
+change is required by this integration; hosted inference remains disabled.

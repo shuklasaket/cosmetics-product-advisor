@@ -26,7 +26,9 @@ def test_detail_shows_limited_screening_and_recomputes_session_exclusions() -> N
     assert any("Ingredient screening" in item.value for item in page.markdown)
     assert "limited rule set" in " ".join(item.value for item in page.caption).lower()
 
-    page.text_area(key="screening_avoid_list").set_value("Glycerin").run()
+    page.text_area(key="search_exclusions").set_value("Glycerin")
+    page.form_submit_button[0].click().run()
+    page.button(key="detail_cerave-oil-control-gel-cream-52ml").click().run()
 
     assert not page.exception
     assert any("personal exclusion match: glycerin" in item.value.lower() for item in page.warning)

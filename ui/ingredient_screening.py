@@ -6,6 +6,7 @@ from urllib.parse import urlsplit
 import streamlit as st
 
 from schemas.catalog import CatalogEnvelope
+from schemas.requirements import UserRequirements
 from services.ingredient_rules import RULE_MANIFEST_PATH, RuleManifestStore
 from services.ingredient_screening import evaluate_ingredients, screening_input_from_catalog
 from services.personal_exclusions import evaluate_personal_exclusions
@@ -57,11 +58,16 @@ def render_ingredient_screening(catalog: CatalogEnvelope, product_id: str) -> No
         "This is a limited rule set. It does not establish safety, allergy suitability, "
         "or complete regulatory compliance."
     )
-    avoidance_text = st.text_area(
-        "Session-only ingredient exclusions",
-        placeholder="Enter one exact ingredient per line",
-        key="screening_avoid_list",
-    )
+    request = st.session_state.get("active_search_request")
+    if isinstance(request, UserRequirements):
+        st.caption("Personal exclusions use the submitted Find products form. Edit them above.")
+        avoidance_text = "\n".join(request.exclusions)
+    else:
+        avoidance_text = st.text_area(
+            "Session-only ingredient exclusions",
+            placeholder="Enter one exact ingredient per line",
+            key="screening_avoid_list",
+        )
     outcome = _store().refresh(RULE_MANIFEST_PATH)
     if outcome.rules is None:
         st.warning(outcome.message)

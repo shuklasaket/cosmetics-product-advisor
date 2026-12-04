@@ -65,6 +65,10 @@ class ReviewScoringEvidence(Contract):
     sample: ReviewSample
     candidates: tuple[ReviewCandidate, ...] = ()
 
+    def candidates_for(self, product_id: str) -> tuple[ReviewCandidate, ...]:
+        ids = {r.review_id for r in self.sample.reviews if r.product_id == product_id}
+        return tuple(c for c in self.candidates if all(f.review_id in ids for f in c.findings))
+
 
 class AttributeSupport(Contract):
     attribute: Literal["skin_type", "texture", "finish"]

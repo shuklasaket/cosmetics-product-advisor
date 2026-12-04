@@ -16,8 +16,9 @@ without dispatching a request. Correcting the value and resubmitting validates t
 new request.
 
 Ingredient exclusions accept one value per line. Texture and finish are optional.
-These personal inputs are collected for later screening and do not affect catalog
-eligibility yet. A successful submit hands an immutable `UserRequirements` instance
+Find products now uses these inputs for [hard eligibility and ranking](ranking-comparison.md).
+The separate unranked discovery query retains its original category/India/budget filters.
+A successful submit hands an immutable `UserRequirements` instance
 to the session-local result boundary; [US-018](https://github.com/shuklasaket/cosmetics-product-advisor/issues/18)
 connects it to one model-free query. Clear resets the form widgets and deletes the
 request, result, selected detail, error, and dispatch state. A new browser session
@@ -28,8 +29,9 @@ starts empty.
 A valid submit searches the configured SQLite database. Matching entries retain the
 service's case-sensitive name-then-ID order and show product name, India price, and pack
 size. **View details** opens the complete selected fact set for that product. The view
-does not add a suitability score, recommendation, ingredient screening, or review
-summary.
+does not rank its discovery entries. Product details include the limited ingredient
+screen and explicit review-analysis controls; the separate ranked shortlist includes
+score breakdowns and comparison. Discovery entries may need verification or fail ranking.
 
 Every non-null detail fact includes the attribution and explicit UTC verification
 timestamp from its selected evidence. Verified HTTPS observation references become
@@ -122,7 +124,8 @@ Ordering is `name COLLATE BINARY`, then `product_id COLLATE BINARY`: case-sensit
 UTF-8 byte order without locale or case folding. For example, `Alpha` precedes
 `Beta`, which precedes `alpha`. Tied names use the same rule on stable IDs.
 Skin type, declared skin claims, preferences, exclusions, sponsorship and freshness
-do not alter eligibility or order in this release. No suitability score is added;
+do not alter this discovery service's eligibility or order. The separate ranking
+service applies those checks before scoring. No suitability score is added by discovery;
 source ratings remain descriptive facts with their explicit scale.
 
 Use `catalog.resolved_value(product_id, field_name)` for the canonical fact.

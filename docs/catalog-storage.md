@@ -4,8 +4,9 @@
 records through [`CatalogRepository`](../repositories/catalog.py). This delivers
 storage. The [local importer](catalog-import.md),
 [search/detail service](catalog-search.md), genuine seed and Streamlit UI consume it.
-The application deliberately does not open a writable database or create storage at
-startup; follow the [release runbook](catalog-release.md) for explicit setup.
+The application does not create or migrate storage at startup; follow the
+[release runbook](catalog-release.md) for explicit setup. Ranking writes only the
+separate allowlisted [score/version audit](ranking-comparison.md) after validation.
 Do not store shopper requests, budgets, exclusions, medical details, or conversations.
 
 ## Initialize and inspect
@@ -31,14 +32,16 @@ existing database (`mode=rw`). Missing, inaccessible, corrupt, unsupported, or
 inconsistent storage raises a fixed `CatalogStorageError`. Display its message
 without logging exception context, SQL, or record payloads.
 
-Schema v6 uses `PRAGMA application_id = 0x43504131` and `PRAGMA user_version = 6`.
+Schema v7 uses `PRAGMA application_id = 0x43504131` and `PRAGMA user_version = 7`.
 Version 1 contains the PRD 01 catalog tables; version 2 adds the PRD 02
 [`approved_sources` registry](approved-source-registry.md) without rewriting catalog
 records. Version 3 adds reviewed variant mappings and append-only refresh outcomes;
 it preserves the v2 catalog and source registry. Version 4 adds the current
 variant-mapped review sample. Version 5 adds the redacted model-attempt ledger described in
 [local review extraction](review-analysis.md). Version 6 adds validated public review extraction
-cache entries. A valid older database receives a validated backup
+cache entries. Version 7 adds content-addressed `ranking_audits`, accepting only
+the `RankingAudit` score/version contract, with no private request or withholding details.
+A valid older database receives a validated backup
 before the upgrade transaction.
 Only an empty, unversioned database can be initialized. Nonempty unversioned,
 foreign, or newer databases are refused without schema/data changes. There is no
@@ -144,6 +147,14 @@ may require the matching older application before a forward migration. A failed
 restore can leave a partial new destination; retain the original/backup and choose
 another unused path after correcting the cause. Never restore by copying over a
 live database or deleting its WAL/journal files.
+
+For a v6 pre-upgrade backup, retain the original backup and copy it to a new
+working path with all apps stopped. Run `migrate` on that copy, verify it with
+`CatalogRepository.read()`, then use `restore` into another unused destination.
+The current `restore` API expects a current-schema backup; it does not silently
+migrate the source. Alternatively use the matching v6 application to restore before
+upgrading. The audit migration and fault-injection recovery are tested in
+`tests/test_ranking_audit.py`.
 
 Databases, journals, and `*.backups/` directories are ignored. Do not commit or
 redistribute generated files; genuine evidence and source permission remain separate

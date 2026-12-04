@@ -12,6 +12,13 @@ has been delivered by this work.
 
 ### Added
 
+- Find up to three eligible products with sourced cards, side-by-side comparison,
+  explicit verification/withholding groups and model-free factual fallback.
+  Recompute rankings on reruns; share submitted exclusions with detail screening.
+  Schema v7 adds only public score/version audit artifacts, with explicit backup
+  and recovery. Current genuine evidence and proposed-policy release approval
+  remain pending. ([#75](https://github.com/shuklasaket/cosmetics-product-advisor/issues/75))
+
 - Rank eligible products with a frozen proposed Decimal scoring policy, inspectable
   evidence/components, stable top-three selection and a separate allowlisted audit
   handoff. Missing review analysis contributes zero; sponsorship never affects

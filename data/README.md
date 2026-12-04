@@ -62,7 +62,9 @@ reviewer identifiers, and do not put raw review excerpts in Git history.
 
 The [catalog storage and recovery guide](../docs/catalog-storage.md) documents schema v1,
 complete snapshot writes, immutable evidence history, explicit migrations and backup/restore.
-Only validated public catalog evidence belongs there. The
+Validated public catalog/review evidence and separately allowlisted usage/score
+artifacts belong there; requests and detailed personal reasons remain in memory.
+See the [ranking audit guide](../docs/ranking-comparison.md) for schema v7. The
 [JSON importer](../docs/catalog-import.md) validates and merges local batches;
 the CSV templates are collection aids. Storage/import tests use synthetic temporary
 databases and do not establish a genuine seed.

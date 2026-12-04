@@ -94,7 +94,8 @@ def render_search_form() -> UserRequirements | None:
     st.subheader("Find products")
     st.caption(
         "Ingredient exclusions and preferences stay only in this browser session. "
-        "They are collected for later screening and do not filter results yet."
+        "Find products applies hard ingredient checks before ranking. "
+        "The separate discovery list remains available for inspecting evidence."
     )
 
     with st.form("catalog_search"):
@@ -134,7 +135,7 @@ def render_search_form() -> UserRequirements | None:
             placeholder="For example, matte",
             key="search_finish",
         )
-        submitted = st.form_submit_button("Validate search", icon=":material/search:")
+        submitted = st.form_submit_button("Find products", icon=":material/search:")
 
     st.button(
         "Clear",
