@@ -46,8 +46,11 @@ ingredient services. It stays in memory and introduces no new process or storage
 edge. [Scoring and comparison](../ranking-comparison.md) now run directly from the
 structured form, with a schema-v7 public score/version audit in the same SQLite
 repository boundary. Review extraction is an explicit detail action; ranking reuses
-only current session analysis and never dispatches a model. The controller and
-generated explanations remain planned. The target diagram retains the same
+only current session analysis and never dispatches a model. The
+[explanation claim boundary](../explanation-claims.md) now validates constrained
+choices and renders factual fallback as another pure service. It adds no model
+dispatch, I/O or storage edge. The controller, generated explanation dispatch and
+explanation-card integration remain planned. The target diagram retains the same
 process/storage topology; this direct-call path does not introduce a new runtime.
 
 ## Interaction sequences
