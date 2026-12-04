@@ -1,5 +1,5 @@
 @startuml
-title 02  |  Bounded review analysis (cache/validation/display planned)
+title 02  |  Bounded review analysis (validated cache; display planned)
 
 skinparam backgroundColor #FFFFFF
 skinparam defaultFontName Arial
@@ -40,7 +40,10 @@ else Cache miss
     Store --> Adapter: Event status
     Adapter --> Review: Schema-checked result or failure
   end
-  Review -> Review: Validate supporting review IDs
+  Review -> Review: Validate IDs, canonical aspect support and explicit metadata
+  opt One caller-authorized repair, within six-call cap
+    Review -> Adapter: Repeat fixed extraction once after invalid output
+  end
   opt Validated public extraction exists
     Review -> Store: Cache findings by evidence and versions
     Store --> Review: Cache write status

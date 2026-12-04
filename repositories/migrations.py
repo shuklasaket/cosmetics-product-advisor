@@ -195,10 +195,18 @@ SCHEMA_V5 = (
     )""",
 )
 
+SCHEMA_V6 = (
+    """CREATE TABLE review_extractions (
+        cache_key TEXT PRIMARY KEY CHECK(length(cache_key) = 64),
+        payload TEXT NOT NULL CHECK(json_valid(payload))
+    )""",
+)
+
 MIGRATIONS: tuple[tuple[str, ...], ...] = (
     SCHEMA_V1,
     SCHEMA_V2,
     SCHEMA_V3,
     SCHEMA_V4,
     SCHEMA_V5,
+    SCHEMA_V6,
 )
