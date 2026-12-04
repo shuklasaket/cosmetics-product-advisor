@@ -7,6 +7,7 @@ from repositories.catalog import CatalogRepository
 from schemas.settings import Settings
 from services.catalog_search import CatalogSearchService
 from ui.catalog_results import execute_search, render_catalog_results
+from ui.explanations import clear_explanations
 from ui.ranking import render_ranking
 from ui.refresh_status import render_operator_status, session_refresh_service
 from ui.search_form import render_search_form
@@ -20,6 +21,7 @@ def main() -> None:
     try:
         settings = Settings()
     except ValidationError:
+        clear_explanations(st.session_state)
         st.error(
             "Configuration is invalid. Check the documented ADVISOR_ settings in .env.example. "
             "Configuration values have been omitted from this message."

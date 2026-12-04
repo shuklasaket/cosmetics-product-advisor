@@ -12,6 +12,14 @@ has been delivered by this work.
 
 ### Added
 
+- Explain each ranked recommendation with supported fit/benefit/drawback claims,
+  ingredient limitations and original claim-level citations. Explicit bounded local
+  AI generation preserves factual cards on failure; changed searches/evidence discard
+  session explanations. Compact the model handoff for an 8 GB Mac, default context
+  to 12,288 tokens and timeout to 60 seconds; retain two calls and 1,500 tokens/call.
+  Add frozen adversarial replay and target-Mac model evidence.
+  ([#84](https://github.com/shuklasaket/cosmetics-product-advisor/issues/84))
+
 - Generate constrained explanation choices through local Ollama with two-call/one
   authorized repair limits, 1,500 output tokens per call, shared budgets, timeout
   and cancellation checks, useful factual fallback, and redacted role-specific usage.

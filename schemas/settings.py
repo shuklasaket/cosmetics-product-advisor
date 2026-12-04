@@ -32,9 +32,9 @@ class Settings(BaseSettings):
     review_output_tokens: Annotated[int, Field(strict=True, ge=1, le=1000)] = 1000
     review_timeout_seconds: Annotated[int, Field(strict=True, ge=1, le=60)] = 45
 
-    explanation_context_tokens: Annotated[int, Field(strict=True, ge=4096, le=32768)] = 32768
+    explanation_context_tokens: Annotated[int, Field(strict=True, ge=4096, le=32768)] = 12288
     explanation_output_tokens: Annotated[int, Field(strict=True, ge=1, le=1500)] = 1500
-    explanation_timeout_seconds: Annotated[int, Field(strict=True, ge=1, le=60)] = 45
+    explanation_timeout_seconds: Annotated[int, Field(strict=True, ge=1, le=60)] = 60
 
     @field_validator(
         "review_context_tokens",

@@ -34,7 +34,8 @@ class ExplanationInputError(ValueError):
 
 
 def _id(*parts: str) -> str:
-    return "exp-" + sha256("\0".join(parts).encode()).hexdigest()
+    # Session-only opaque citation IDs; retain 128 bits and the original evidence mapping.
+    return "exp-" + sha256("\0".join(parts).encode()).hexdigest()[:32]
 
 
 def _selected(catalog: CatalogEnvelope, pid: str, field: FactName) -> tuple[FactObservation, ...]:
