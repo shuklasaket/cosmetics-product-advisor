@@ -12,6 +12,12 @@ has been delivered by this work.
 
 ### Added
 
+- Generate constrained explanation choices through local Ollama with two-call/one
+  authorized repair limits, 1,500 output tokens per call, shared budgets, timeout
+  and cancellation checks, useful factual fallback, and redacted role-specific usage.
+  Explanation payloads stay in memory; card integration remains subsequent work.
+  ([#82](https://github.com/shuklasaket/cosmetics-product-advisor/issues/82))
+
 - Validate constrained explanation choices against an immutable selected-product
   evidence manifest, preserve mixed-review drawbacks and original citations, and
   render truthful factual fallback in Python. This session-only service rejects

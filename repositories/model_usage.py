@@ -1,10 +1,21 @@
 """Durable pre-dispatch reservations and terminal redacted model attempt events."""
 
+import json
 import sqlite3
 from pathlib import Path
 
 from repositories.catalog import SCHEMA_VERSION, _version, connection
+from schemas.explanation_generation import ExplanationAttempt
 from schemas.review_analysis import ModelAttempt
+
+type UsageAttempt = ModelAttempt | ExplanationAttempt
+
+
+def parse_attempt(raw: str) -> UsageAttempt:
+    data = json.loads(raw)
+    if isinstance(data, dict) and data.get("role") == "explanation-and-citation":
+        return ExplanationAttempt.model_validate(data)
+    return ModelAttempt.model_validate(data)
 
 
 class UsageStorageError(Exception):
@@ -15,8 +26,8 @@ class ModelUsageRepository:
     def __init__(self, path: Path) -> None:
         self.path = path
 
-    def save(self, event: ModelAttempt) -> None:
-        value = ModelAttempt.model_validate_json(event.model_dump_json())
+    def save(self, event: UsageAttempt) -> None:
+        value = parse_attempt(event.model_dump_json())
         try:
             with connection(self.path) as con:
                 if _version(con) != SCHEMA_VERSION:
@@ -31,11 +42,11 @@ class ModelUsageRepository:
                 "Usage recording unavailable. Local analysis stopped."
             ) from None
 
-    def read(self, run_id: str) -> tuple[ModelAttempt, ...]:
+    def read(self, run_id: str) -> tuple[UsageAttempt, ...]:
         try:
             with connection(self.path, readonly=True) as con:
                 return tuple(
-                    ModelAttempt.model_validate_json(row[0])
+                    parse_attempt(row[0])
                     for row in con.execute(
                         "SELECT payload FROM model_attempts "
                         "WHERE json_extract(payload, '$.run_id') "

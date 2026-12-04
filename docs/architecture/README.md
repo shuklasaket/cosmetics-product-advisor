@@ -49,9 +49,11 @@ repository boundary. Review extraction is an explicit detail action; ranking reu
 only current session analysis and never dispatches a model. The
 [explanation claim boundary](../explanation-claims.md) now validates constrained
 choices and renders factual fallback as another pure service. It adds no model
-dispatch, I/O or storage edge. The controller, generated explanation dispatch and
-explanation-card integration remain planned. The target diagram retains the same
-process/storage topology; this direct-call path does not introduce a new runtime.
+dispatch, I/O or storage edge itself. The separate bounded explanation generation
+service reuses the existing loopback Ollama transport and redacted usage JSON table;
+request-specific manifests/results remain session-only. No new process or store is
+introduced. The controller and explanation-card integration remain planned. The
+target diagram retains the same process/storage topology; this direct-call path does not introduce a new runtime.
 
 ## Interaction sequences
 
