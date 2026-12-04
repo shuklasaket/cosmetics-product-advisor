@@ -6,15 +6,18 @@ from pathlib import Path
 
 from repositories.catalog import SCHEMA_VERSION, _version, connection
 from schemas.explanation_generation import ExplanationAttempt
+from schemas.intake import IntakeAttempt
 from schemas.review_analysis import ModelAttempt
 
-type UsageAttempt = ModelAttempt | ExplanationAttempt
+type UsageAttempt = ModelAttempt | ExplanationAttempt | IntakeAttempt
 
 
 def parse_attempt(raw: str) -> UsageAttempt:
     data = json.loads(raw)
     if isinstance(data, dict) and data.get("role") == "explanation-and-citation":
         return ExplanationAttempt.model_validate(data)
+    if isinstance(data, dict) and data.get("role") == "intake-and-clarification":
+        return IntakeAttempt.model_validate(data)
     return ModelAttempt.model_validate(data)
 
 

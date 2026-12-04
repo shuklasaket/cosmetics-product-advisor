@@ -12,6 +12,13 @@ has been delivered by this work.
 
 ### Added
 
+- Validate private conversational intake against the form's requirements with
+  exact current-message quotes, missing-field/exclusion clarification, session
+  corrections and cheaper-budget handling. Bound local extraction/repair and keep
+  sensitive drafts in memory with monotonic reset/cancellation and redacted usage.
+  Add installed-model replay evidence; graph and conversation UI follow separately.
+  ([#87](https://github.com/shuklasaket/cosmetics-product-advisor/issues/87))
+
 - Explain each ranked recommendation with supported fit/benefit/drawback claims,
   ingredient limitations and original claim-level citations. Explicit bounded local
   AI generation preserves factual cards on failure; changed searches/evidence discard

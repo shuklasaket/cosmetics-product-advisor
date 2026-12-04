@@ -88,6 +88,8 @@ For a pip-only runtime installation, create a Python 3.12 virtual environment, a
 - [Ranking comparison and audit](docs/ranking-comparison.md)
 - [Grounded explanation cards, citations and bounded local generation](docs/explanation-claims.md)
 - [PRD 05 integration report and pending gates](docs/reports/prd-05-ranking-report.md)
+- [Private conversational intake service](docs/conversation-intake.md)
+- [Intake implementation and installed-model evidence](docs/reports/prd-07-intake-report.md)
 - [Project skills, selection rationale, and usage](docs/skills.md)
 - [Data intake, provenance, and fixture policy](data/README.md)
 

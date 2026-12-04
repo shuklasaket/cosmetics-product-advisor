@@ -54,6 +54,10 @@ service reuses the existing loopback Ollama transport and redacted usage JSON ta
 request-specific manifests/results remain session-only. No new process or store is
 introduced. Ranked recommendation cards now invoke generation explicitly and keep
 validated explanations in session state with snapshot invalidation and factual fallback.
+The [private intake service](../conversation-intake.md) now adds the tool-free
+Intake and Clarification handoff and controller-authorized local extraction using
+that same transport/usage store. Drafts and current turns remain in memory; no
+conversation UI or LangGraph runtime is introduced yet.
 The PRD 07 controller remains planned. The
 target diagram retains the same process/storage topology; this direct-call path does not introduce a new runtime.
 
