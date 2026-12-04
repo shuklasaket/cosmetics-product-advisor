@@ -12,6 +12,13 @@ has been delivered by this work.
 
 ### Added
 
+- Validate constrained explanation choices against an immutable selected-product
+  evidence manifest, preserve mixed-review drawbacks and original citations, and
+  render truthful factual fallback in Python. This session-only service rejects
+  unrelated citations and changed facts; model dispatch and card integration
+  remain subsequent work.
+  ([#80](https://github.com/shuklasaket/cosmetics-product-advisor/issues/80))
+
 - Find up to three eligible products with sourced cards, side-by-side comparison,
   explicit verification/withholding groups and model-free factual fallback.
   Recompute rankings on reruns; share submitted exclusions with detail screening.
