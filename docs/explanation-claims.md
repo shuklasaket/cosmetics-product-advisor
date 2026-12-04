@@ -88,8 +88,9 @@ reference, exact section, version and checked date. Review citations include the
 original review reference/date, sample ID, supporting unique IDs/count, collected
 and analyzed counts, and source total (null when unknown). A computed score citation
 is explicitly a `document:ranking-proposed-v1` application reference, not an
-external product endorsement. All external strings remain data; a future UI must
-use escaped/plain-text display rather than executing HTML or source instructions.
+external product endorsement. Session-only opaque citation IDs retain 128 bits of SHA-256 and resolve to the
+unchanged original evidence IDs. All external strings remain data; the UI uses plain-text display rather than
+executing HTML or source instructions.
 
 `explain(manifest)` returns factual fallback with `validation_code=unavailable`.
 Invalid candidate output returns the same product facts/claims/limitations with
@@ -106,7 +107,8 @@ not become invented balance or a claim of no drawbacks.
 
 The pure `services.explanations` service still performs no I/O. The separate
 [bounded generation service](../services/explanation_generation.py) now uses it
-before publishing any generated choices. It does not wire generation into the UI.
+before publishing any generated choices. The ranked shortlist now invokes this
+service only through its explicit **Generate AI explanations** button.
 
 ## Bounded local generation
 
@@ -124,8 +126,11 @@ and [structured-output contract](https://docs.ollama.com/capabilities/structured
 using `/api/chat` with `stream=false`, `think=false`, temperature
 zero and `ExplanationCandidate` JSON schema. System instructions are static and
 separate from the JSON evidence message; no tools or source-following capability is
-sent. Fact citations are represented by IDs into the product's evidence table,
-avoiding duplicate citation objects on the wire. Immutable facts, selected order,
+sent. Only optional fit/benefit choices and their supporting evidence are sent to the
+model; Python retains all mandatory drawback/screening/score claims and complete
+original citations for rendering. The schema is supplied once through structured
+output. The selector asks for one optional claim per product. This smaller projection preserves the evidence/authority boundary while
+reducing local context memory. Immutable facts, selected order,
 supported options, original evidence and limitations remain available. Raw model
 output and diagnostic text are never echoed into a repair prompt.
 
@@ -134,14 +139,14 @@ only when the trusted caller sets `authorize_repair=True`. Timeout/HTTP failures
 are not retried. Remaining caller allowances can reduce the call count and total
 reserved output tokens, never expand the limits. Each dispatch reserves its full
 output allowance even when measured counts are missing. Defaults are
-`ADVISOR_EXPLANATION_CONTEXT_TOKENS=32768` (4096–32768),
+`ADVISOR_EXPLANATION_CONTEXT_TOKENS=12288` (4096–32768),
 `ADVISOR_EXPLANATION_OUTPUT_TOKENS=1500` (1–1500), and
-`ADVISOR_EXPLANATION_TIMEOUT_SECONDS=45` (1–60). The local model/endpoint use the
+`ADVISOR_EXPLANATION_TIMEOUT_SECONDS=60` (1–60). The local model/endpoint use the
 existing `ADVISOR_OLLAMA_MODEL` and loopback-only endpoint. A conservative UTF-8
 byte allowance for the full request/schema/framing plus reserved output must fit
 context; oversized evidence yields `input_limit` fallback without truncating facts.
 This bound is not measured token usage. Tune context against actual target hardware;
-32768 is a configured ceiling, not a measured model-capacity/performance claim.
+12288 is the default; higher settings require target-Mac evaluation.
 
 The earlier of the caller's monotonic deadline and five minutes governs the service.
 Timeouts are tightened to the remaining deadline; cancellation/deadline checks run
@@ -154,7 +159,7 @@ bounded repair or factual fallback. Check `run.status` for the reason and
 Every attempted model call first stores a redacted reservation and then its terminal
 event in the existing `model_attempts` JSON table. Explanation events have role
 `explanation-and-citation`, protocol `explanation-claims-v1`, prompt
-`explanation-selection-v1` and schema `explanation-candidate-v1`. Only random run/call
+`explanation-selection-v2` (legacy v1 usage remains readable) and schema `explanation-candidate-v1`. Only random run/call
 IDs, model identity, timings, repair/dispatch/validation status and nullable measured
 token counts/provenance persist. No manifest, choices, product selection, prompt,
 response, preference, exclusion, or exception payload is stored. Exact model digest
@@ -184,3 +189,76 @@ late publication, redacted accounting failure and mixed review/explanation histo
 Routine tests prohibit outbound network access. Run `make check` for all existing
 regressions and repository checks. No genuine data refresh, clinical validation,
 local-model quality or full PRD 06 release is established by these fixtures.
+
+
+## Recommendation cards and session lifecycle
+
+Find products builds a fresh manifest alongside the current ranking. Every selected
+card shows reasons for fit, supported benefits, observed drawbacks, ingredient
+considerations, comparative score context and missing-information/uncertainty
+limitations. Without generation, these sections use deterministic factual explanations.
+No products means no generation control. The side-by-side comparison retains its
+existing application facts and scores.
+
+Select **Generate AI explanations** to ask the configured local model to choose
+supported claims for the full shortlist. This trusted UI action authorizes one
+validation repair within the existing two-call/1,500-output-token-per-call bounds.
+A visible status distinguishes validated AI choices from unavailable factual fallback;
+timeout, unavailable model, invalid choices, context/budget limits and accounting
+failure retain useful factual cards. Ordinary page reruns do not make model calls.
+An unconfigured model offers factual cards plus setup guidance; no automatic model
+installation, source fetch or review extraction occurs.
+
+Expand **Original evidence** inside a recommendation to inspect each claim beside
+its original evidence ID, origin, date, version and reference. Review evidence adds
+sample ID, source total (Unknown when absent), collected/analyzed/supporting counts
+and supporting review IDs. Rule evidence adds the exact section. Product identity
+and price evidence are listed separately. HTTPS references use the existing safe
+link policy; document references remain plain text. Model output/source strings
+never enter executable HTML or generated Markdown.
+
+Explanations and their input identity live only in Streamlit session state. New
+search submissions (including invalid submissions), Clear, changed evidence/rules/
+review handoffs/settings or changed current eligibility remove the previous result.
+The manifest is rebuilt at each assessment; timestamp-only reruns with unchanged
+facts do not trigger regeneration. The complete request participates only in the
+session-local invalidation key and is never sent wholesale to the model. The UI
+signals cancellation on supersession and rechecks catalog/rules/reviews/configuration
+and current-time eligibility after generation before publication. Changed snapshots
+rerun into current factual cards; late choices are discarded.
+
+## Reproducible acceptance replay
+
+The frozen [synthetic evaluation fixture](../data/evaluation/README.md) contains
+three explicitly fictional products, manufacturer-origin facts, mixed customer
+observations and reviewed synthetic rule cases. It is separate from genuine seeds.
+Run the offline matrix without a model or database:
+
+```sh
+uv run --frozen python -m scripts.verify_explanation_release
+```
+
+Opt into the installed model on the target Mac; this does not download anything:
+
+```sh
+uv run --frozen python -m scripts.verify_explanation_release --live-model qwen3:4b
+```
+
+Optionally add `--database database/advisor.db` to read an existing, migrated
+catalog with the fixed published oily-skin sunscreen/₹800 example. No private
+requirements or review sample are consumed by this check, and source dates are
+never rewritten. Zero genuine selections are reported truthfully. The command
+requires existing compatible storage; use the [storage guide](catalog-storage.md)
+for explicit migration/recovery, or a fresh ignored database with the committed
+permitted seed. It does not migrate or repair the supplied database.
+
+The JSON report includes fixture hash/version, 3/1/0 coverage, citation/selection
+invariants, adversarial cases and optional redacted local-model attempts/digest/
+parameters/timing. Model runs require validated nonempty results for checks_passed;
+an unavailable model still retains safe cards but fails this positive-model gate.
+It saves no manifest or raw output. Prior-PRD data/policy approval and browser
+layout checks remain separately assessed. See the [executed report](reports/prd-06-explanation-report.md).
+
+Rollback the UI changes to remove the button/explanations; no schema/configuration
+migration, dependency change or saved personal output needs recovery. Existing
+redacted model-attempt history remains readable.

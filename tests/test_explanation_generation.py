@@ -382,7 +382,7 @@ def test_ac2_deadline_and_timeout_cover_response_validation_time(tmp_path):
     state = [0.0]
 
     def handler(req):
-        state[0] = 46.0
+        state[0] = 61.0
         return response(value)
 
     service, _ = runner(tmp_path, handler)
@@ -417,7 +417,7 @@ def test_ac2_lowered_output_and_timeout_settings_reach_transport(tmp_path):
     def handler(req):
         body = json.loads(req.content)
         assert body["options"]["num_predict"] == 100
-        assert body["options"]["num_ctx"] == 32768
+        assert body["options"]["num_ctx"] == 12288
         assert req.extensions["timeout"]["read"] == 7
         return response(value)
 
@@ -481,3 +481,37 @@ def test_ac1_explanation_environment_limits_are_validated(monkeypatch):
     ):
         with pytest.raises(ValidationError):
             Settings(**kwargs)
+
+
+def test_ui_model_handoff_fits_target_mac_context_without_redundant_claims():
+    from scripts.verify_explanation_release import frozen_manifests
+    from services.explanation_generation import payload
+
+    value = frozen_manifests()[0]
+    body = payload(value, "qwen3:4b", 12288, 1500)
+    assert len(json.dumps(body, ensure_ascii=False).encode()) + 256 + 1500 <= 12288
+    data = json.loads(body["messages"][1]["content"])
+    for product in data["products"]:
+        assert all(c["code"] in ("skin_type_claim", "review_positive") for c in product["options"])
+        needed = {eid for c in product["options"] for eid in c["evidence_ids"]}
+        assert {e["evidence_id"] for e in product["evidence"]} == needed
+        assert product["facts"]["screening_status"] == "eligible_within_checks"
+    assert value.products[0].facts.citations
+    assert any(c.code == "review_negative" for c in value.products[0].options)
+
+
+def test_compact_prompt_version_preserves_legacy_usage_history(tmp_path):
+    value, _ = manifest()
+    service, database = runner(tmp_path, lambda req: response(value))
+    run = service.generate(value)
+    assert run.attempts[0].prompt_version == "explanation-selection-v2"
+    legacy = run.attempts[0].model_copy(
+        update={
+            "attempt_id": "legacy-attempt",
+            "run_id": "legacy-run",
+            "prompt_version": "explanation-selection-v1",
+        }
+    )
+    ledger = ModelUsageRepository(database)
+    ledger.save(legacy)
+    assert ledger.read("legacy-run") == (legacy,)

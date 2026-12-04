@@ -52,7 +52,9 @@ choices and renders factual fallback as another pure service. It adds no model
 dispatch, I/O or storage edge itself. The separate bounded explanation generation
 service reuses the existing loopback Ollama transport and redacted usage JSON table;
 request-specific manifests/results remain session-only. No new process or store is
-introduced. The controller and explanation-card integration remain planned. The
+introduced. Ranked recommendation cards now invoke generation explicitly and keep
+validated explanations in session state with snapshot invalidation and factual fallback.
+The PRD 07 controller remains planned. The
 target diagram retains the same process/storage topology; this direct-call path does not introduce a new runtime.
 
 ## Interaction sequences

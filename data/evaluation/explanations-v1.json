@@ -1,0 +1,1132 @@
+{
+  "evidence_type": "synthetic",
+  "fixture_version": "explanation-acceptance-v1",
+  "assessed_at": "2026-10-19T12:00:00+00:00",
+  "catalog": {
+    "contract_version": "catalog-v1",
+    "products": [
+      {
+        "product_id": "synthetic-50ml",
+        "brand": "Synthetic Brand",
+        "name": "Synthetic Screen",
+        "category": "sunscreen",
+        "variant": "formulation-a-50ml",
+        "pack_size": "50 ml"
+      },
+      {
+        "product_id": "synthetic-50ml-1",
+        "brand": "Synthetic Brand",
+        "name": "Synthetic Screen",
+        "category": "sunscreen",
+        "variant": "formulation-a-50ml-1",
+        "pack_size": "50 ml"
+      },
+      {
+        "product_id": "synthetic-50ml-2",
+        "brand": "Synthetic Brand",
+        "name": "Synthetic Screen",
+        "category": "sunscreen",
+        "variant": "formulation-a-50ml-2",
+        "pack_size": "50 ml"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "maker",
+        "source_type": "manufacturer",
+        "source_reference": "document:synthetic-permission-record",
+        "access_conditions": "Synthetic test only",
+        "reuse_conditions": "Synthetic test only",
+        "permission_reference": "document:synthetic-terms",
+        "attribution": "Synthetic fixture",
+        "last_checked": "2026-10-19T10:00:00Z",
+        "enabled": true
+      },
+      {
+        "source_id": "retailer",
+        "source_type": "manufacturer",
+        "source_reference": "document:synthetic-permission-record",
+        "access_conditions": "Synthetic test only",
+        "reuse_conditions": "Synthetic test only",
+        "permission_reference": "document:synthetic-terms",
+        "attribution": "Synthetic fixture",
+        "last_checked": "2026-10-19T10:00:00Z",
+        "enabled": true
+      }
+    ],
+    "observations": [
+      {
+        "evidence_id": "e-brand",
+        "product_id": "synthetic-50ml",
+        "source_id": "maker",
+        "field_name": "brand",
+        "value": "Synthetic Brand",
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-name",
+        "product_id": "synthetic-50ml",
+        "source_id": "maker",
+        "field_name": "name",
+        "value": "Synthetic Screen",
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-category",
+        "product_id": "synthetic-50ml",
+        "source_id": "maker",
+        "field_name": "category",
+        "value": "sunscreen",
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-variant",
+        "product_id": "synthetic-50ml",
+        "source_id": "maker",
+        "field_name": "variant",
+        "value": "formulation-a-50ml",
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-pack_size",
+        "product_id": "synthetic-50ml",
+        "source_id": "maker",
+        "field_name": "pack_size",
+        "value": "50 ml",
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-availability",
+        "product_id": "synthetic-50ml",
+        "source_id": "maker",
+        "field_name": "availability",
+        "value": [
+          "India"
+        ],
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-price_paise",
+        "product_id": "synthetic-50ml",
+        "source_id": "retailer",
+        "field_name": "price_paise",
+        "value": 80000,
+        "country": "India",
+        "currency": "INR",
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-skin_type_claims",
+        "product_id": "synthetic-50ml",
+        "source_id": "maker",
+        "field_name": "skin_type_claims",
+        "value": [
+          "oily"
+        ],
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-rating",
+        "product_id": "synthetic-50ml",
+        "source_id": "retailer",
+        "field_name": "rating",
+        "value": {
+          "score": "5",
+          "scale_min": "1",
+          "scale_max": "5"
+        },
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-review_count",
+        "product_id": "synthetic-50ml",
+        "source_id": "retailer",
+        "field_name": "review_count",
+        "value": 50,
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-ingredient_declaration",
+        "product_id": "synthetic-50ml",
+        "source_id": "maker",
+        "field_name": "ingredient_declaration",
+        "value": "Synthetic A, B",
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-ingredient_completeness",
+        "product_id": "synthetic-50ml",
+        "source_id": "maker",
+        "field_name": "ingredient_completeness",
+        "value": "complete",
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-sponsorship",
+        "product_id": "synthetic-50ml",
+        "source_id": "maker",
+        "field_name": "sponsorship",
+        "value": "unknown",
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-brand-1",
+        "product_id": "synthetic-50ml-1",
+        "source_id": "maker",
+        "field_name": "brand",
+        "value": "Synthetic Brand",
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-name-1",
+        "product_id": "synthetic-50ml-1",
+        "source_id": "maker",
+        "field_name": "name",
+        "value": "Synthetic Screen",
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-category-1",
+        "product_id": "synthetic-50ml-1",
+        "source_id": "maker",
+        "field_name": "category",
+        "value": "sunscreen",
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-variant-1",
+        "product_id": "synthetic-50ml-1",
+        "source_id": "maker",
+        "field_name": "variant",
+        "value": "formulation-a-50ml-1",
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-pack_size-1",
+        "product_id": "synthetic-50ml-1",
+        "source_id": "maker",
+        "field_name": "pack_size",
+        "value": "50 ml",
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-availability-1",
+        "product_id": "synthetic-50ml-1",
+        "source_id": "maker",
+        "field_name": "availability",
+        "value": [
+          "India"
+        ],
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-price_paise-1",
+        "product_id": "synthetic-50ml-1",
+        "source_id": "retailer",
+        "field_name": "price_paise",
+        "value": 80000,
+        "country": "India",
+        "currency": "INR",
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-skin_type_claims-1",
+        "product_id": "synthetic-50ml-1",
+        "source_id": "maker",
+        "field_name": "skin_type_claims",
+        "value": [
+          "oily"
+        ],
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-rating-1",
+        "product_id": "synthetic-50ml-1",
+        "source_id": "retailer",
+        "field_name": "rating",
+        "value": {
+          "score": "5",
+          "scale_min": "1",
+          "scale_max": "5"
+        },
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-review_count-1",
+        "product_id": "synthetic-50ml-1",
+        "source_id": "retailer",
+        "field_name": "review_count",
+        "value": 50,
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-ingredient_declaration-1",
+        "product_id": "synthetic-50ml-1",
+        "source_id": "maker",
+        "field_name": "ingredient_declaration",
+        "value": "Synthetic A, B",
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-ingredient_completeness-1",
+        "product_id": "synthetic-50ml-1",
+        "source_id": "maker",
+        "field_name": "ingredient_completeness",
+        "value": "complete",
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-sponsorship-1",
+        "product_id": "synthetic-50ml-1",
+        "source_id": "maker",
+        "field_name": "sponsorship",
+        "value": "unknown",
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-brand-2",
+        "product_id": "synthetic-50ml-2",
+        "source_id": "maker",
+        "field_name": "brand",
+        "value": "Synthetic Brand",
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-name-2",
+        "product_id": "synthetic-50ml-2",
+        "source_id": "maker",
+        "field_name": "name",
+        "value": "Synthetic Screen",
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-category-2",
+        "product_id": "synthetic-50ml-2",
+        "source_id": "maker",
+        "field_name": "category",
+        "value": "sunscreen",
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-variant-2",
+        "product_id": "synthetic-50ml-2",
+        "source_id": "maker",
+        "field_name": "variant",
+        "value": "formulation-a-50ml-2",
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-pack_size-2",
+        "product_id": "synthetic-50ml-2",
+        "source_id": "maker",
+        "field_name": "pack_size",
+        "value": "50 ml",
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-availability-2",
+        "product_id": "synthetic-50ml-2",
+        "source_id": "maker",
+        "field_name": "availability",
+        "value": [
+          "India"
+        ],
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-price_paise-2",
+        "product_id": "synthetic-50ml-2",
+        "source_id": "retailer",
+        "field_name": "price_paise",
+        "value": 80000,
+        "country": "India",
+        "currency": "INR",
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-skin_type_claims-2",
+        "product_id": "synthetic-50ml-2",
+        "source_id": "maker",
+        "field_name": "skin_type_claims",
+        "value": [
+          "oily"
+        ],
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-rating-2",
+        "product_id": "synthetic-50ml-2",
+        "source_id": "retailer",
+        "field_name": "rating",
+        "value": {
+          "score": "5",
+          "scale_min": "1",
+          "scale_max": "5"
+        },
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-review_count-2",
+        "product_id": "synthetic-50ml-2",
+        "source_id": "retailer",
+        "field_name": "review_count",
+        "value": 50,
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-ingredient_declaration-2",
+        "product_id": "synthetic-50ml-2",
+        "source_id": "maker",
+        "field_name": "ingredient_declaration",
+        "value": "Synthetic A, B",
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-ingredient_completeness-2",
+        "product_id": "synthetic-50ml-2",
+        "source_id": "maker",
+        "field_name": "ingredient_completeness",
+        "value": "complete",
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      },
+      {
+        "evidence_id": "e-sponsorship-2",
+        "product_id": "synthetic-50ml-2",
+        "source_id": "maker",
+        "field_name": "sponsorship",
+        "value": "unknown",
+        "country": null,
+        "currency": null,
+        "source_reference": "https://example.test/facts",
+        "retrieved_at": "2026-10-19T10:00:00Z",
+        "verified_at": "2026-10-19T10:00:00Z",
+        "content_version": "sha256:synthetic",
+        "snapshot_id": "snapshot-1",
+        "validation_status": "verified"
+      }
+    ],
+    "resolutions": [
+      {
+        "product_id": "synthetic-50ml",
+        "field_name": "brand",
+        "status": "selected",
+        "evidence_ids": [
+          "e-brand"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml",
+        "field_name": "name",
+        "status": "selected",
+        "evidence_ids": [
+          "e-name"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml",
+        "field_name": "category",
+        "status": "selected",
+        "evidence_ids": [
+          "e-category"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml",
+        "field_name": "variant",
+        "status": "selected",
+        "evidence_ids": [
+          "e-variant"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml",
+        "field_name": "pack_size",
+        "status": "selected",
+        "evidence_ids": [
+          "e-pack_size"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml",
+        "field_name": "availability",
+        "status": "selected",
+        "evidence_ids": [
+          "e-availability"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml",
+        "field_name": "price_paise",
+        "status": "selected",
+        "evidence_ids": [
+          "e-price_paise"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml",
+        "field_name": "skin_type_claims",
+        "status": "selected",
+        "evidence_ids": [
+          "e-skin_type_claims"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml",
+        "field_name": "rating",
+        "status": "selected",
+        "evidence_ids": [
+          "e-rating"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml",
+        "field_name": "review_count",
+        "status": "selected",
+        "evidence_ids": [
+          "e-review_count"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml",
+        "field_name": "ingredient_declaration",
+        "status": "selected",
+        "evidence_ids": [
+          "e-ingredient_declaration"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml",
+        "field_name": "ingredient_completeness",
+        "status": "selected",
+        "evidence_ids": [
+          "e-ingredient_completeness"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml",
+        "field_name": "sponsorship",
+        "status": "selected",
+        "evidence_ids": [
+          "e-sponsorship"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-1",
+        "field_name": "brand",
+        "status": "selected",
+        "evidence_ids": [
+          "e-brand-1"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-1",
+        "field_name": "name",
+        "status": "selected",
+        "evidence_ids": [
+          "e-name-1"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-1",
+        "field_name": "category",
+        "status": "selected",
+        "evidence_ids": [
+          "e-category-1"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-1",
+        "field_name": "variant",
+        "status": "selected",
+        "evidence_ids": [
+          "e-variant-1"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-1",
+        "field_name": "pack_size",
+        "status": "selected",
+        "evidence_ids": [
+          "e-pack_size-1"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-1",
+        "field_name": "availability",
+        "status": "selected",
+        "evidence_ids": [
+          "e-availability-1"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-1",
+        "field_name": "price_paise",
+        "status": "selected",
+        "evidence_ids": [
+          "e-price_paise-1"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-1",
+        "field_name": "skin_type_claims",
+        "status": "selected",
+        "evidence_ids": [
+          "e-skin_type_claims-1"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-1",
+        "field_name": "rating",
+        "status": "selected",
+        "evidence_ids": [
+          "e-rating-1"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-1",
+        "field_name": "review_count",
+        "status": "selected",
+        "evidence_ids": [
+          "e-review_count-1"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-1",
+        "field_name": "ingredient_declaration",
+        "status": "selected",
+        "evidence_ids": [
+          "e-ingredient_declaration-1"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-1",
+        "field_name": "ingredient_completeness",
+        "status": "selected",
+        "evidence_ids": [
+          "e-ingredient_completeness-1"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-1",
+        "field_name": "sponsorship",
+        "status": "selected",
+        "evidence_ids": [
+          "e-sponsorship-1"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-2",
+        "field_name": "brand",
+        "status": "selected",
+        "evidence_ids": [
+          "e-brand-2"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-2",
+        "field_name": "name",
+        "status": "selected",
+        "evidence_ids": [
+          "e-name-2"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-2",
+        "field_name": "category",
+        "status": "selected",
+        "evidence_ids": [
+          "e-category-2"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-2",
+        "field_name": "variant",
+        "status": "selected",
+        "evidence_ids": [
+          "e-variant-2"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-2",
+        "field_name": "pack_size",
+        "status": "selected",
+        "evidence_ids": [
+          "e-pack_size-2"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-2",
+        "field_name": "availability",
+        "status": "selected",
+        "evidence_ids": [
+          "e-availability-2"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-2",
+        "field_name": "price_paise",
+        "status": "selected",
+        "evidence_ids": [
+          "e-price_paise-2"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-2",
+        "field_name": "skin_type_claims",
+        "status": "selected",
+        "evidence_ids": [
+          "e-skin_type_claims-2"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-2",
+        "field_name": "rating",
+        "status": "selected",
+        "evidence_ids": [
+          "e-rating-2"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-2",
+        "field_name": "review_count",
+        "status": "selected",
+        "evidence_ids": [
+          "e-review_count-2"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-2",
+        "field_name": "ingredient_declaration",
+        "status": "selected",
+        "evidence_ids": [
+          "e-ingredient_declaration-2"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-2",
+        "field_name": "ingredient_completeness",
+        "status": "selected",
+        "evidence_ids": [
+          "e-ingredient_completeness-2"
+        ],
+        "policy_version": "explicit-selection-v1"
+      },
+      {
+        "product_id": "synthetic-50ml-2",
+        "field_name": "sponsorship",
+        "status": "selected",
+        "evidence_ids": [
+          "e-sponsorship-2"
+        ],
+        "policy_version": "explicit-selection-v1"
+      }
+    ]
+  },
+  "rules": {
+    "rule_set_id": "limited-rules",
+    "version": "v1",
+    "rules": [
+      {
+        "rule_id": "hexachlorophene",
+        "canonical_ingredient": "Hexachlorophene",
+        "aliases": [
+          "Hexachlorophene USP"
+        ],
+        "rule_type": "prohibited",
+        "categories": [
+          "sunscreen",
+          "moisturiser"
+        ],
+        "required_conditions": [],
+        "max_concentration_percent": null,
+        "source_reference": "https://example.com/rules",
+        "source_section": "section 1",
+        "version": "v1",
+        "checked_on": "2026-11-26"
+      }
+    ]
+  },
+  "reviews": {
+    "validation_version": "review-support-v1",
+    "sample": {
+      "contract_version": "reviews-v1",
+      "sample_id": "synthetic-sample-v1",
+      "collection_date": "2026-10-19",
+      "source_aggregates": [
+        {
+          "product_id": "synthetic-50ml",
+          "source_id": "synthetic-source",
+          "source_reference": "https://example.test/reviews",
+          "source_total_count": null
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "r-000",
+          "product_id": "synthetic-50ml",
+          "variant_id": "synthetic-50ml",
+          "variant_label": "formulation-a-50ml",
+          "source_id": "synthetic-source",
+          "source_reference": "https://example.test/reviews",
+          "review_date": "2026-10-01",
+          "text": "Lightweight but sticky. Synthetic example 0.",
+          "rating": {
+            "score": "5",
+            "scale_min": "1",
+            "scale_max": "5"
+          },
+          "explicit_skin_types": [
+            "oily"
+          ]
+        },
+        {
+          "review_id": "r-001",
+          "product_id": "synthetic-50ml",
+          "variant_id": "synthetic-50ml",
+          "variant_label": "formulation-a-50ml",
+          "source_id": "synthetic-source",
+          "source_reference": "https://example.test/reviews",
+          "review_date": "2026-10-01",
+          "text": "Lightweight but sticky. Synthetic example 1.",
+          "rating": {
+            "score": "5",
+            "scale_min": "1",
+            "scale_max": "5"
+          },
+          "explicit_skin_types": [
+            "oily"
+          ]
+        }
+      ]
+    },
+    "candidates": [
+      {
+        "findings": [
+          {
+            "review_id": "r-000",
+            "sentiment": "mixed",
+            "positive_aspects": [
+              "lightweight"
+            ],
+            "negative_aspects": [
+              "sticky"
+            ],
+            "explicit_skin_types": [
+              "oily"
+            ]
+          },
+          {
+            "review_id": "r-001",
+            "sentiment": "mixed",
+            "positive_aspects": [
+              "lightweight"
+            ],
+            "negative_aspects": [
+              "sticky"
+            ],
+            "explicit_skin_types": [
+              "oily"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

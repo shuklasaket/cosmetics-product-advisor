@@ -9,17 +9,26 @@ from repositories.catalog import CatalogRepository, CatalogStorageError
 from repositories.ranking_audit import RankingAuditError, RankingAuditRepository
 from repositories.reviews import ReviewRepository, ReviewStorageError
 from schemas.catalog import CatalogEnvelope, FactName
+from schemas.explanations import ExplanationManifest
 from schemas.ranking_scores import ProductScore, RankingResult, ReviewScoringEvidence
 from schemas.requirements import UserRequirements
 from schemas.review_analysis import ReviewCandidate
 from schemas.settings import Settings
 from services.catalog_policy import CatalogPolicyResult, evaluate_catalog
+from services.explanations import ExplanationInputError, build_manifest
 from services.ingredient_rules import RULE_MANIFEST_PATH
 from services.ranking_scores import RankingInputError, rank_products
 from services.review_analysis import AnalysisRun
 from services.review_summary import summarize_findings
 from services.review_validation import cache_key
 from ui.catalog_results import _fact_text, _selected_evidence, safe_https_reference
+from ui.explanations import (
+    cancel_explanation_work,
+    clear_explanations,
+    explanation_controls,
+    render_explanation,
+    snapshot_identity,
+)
 from ui.ingredient_screening import _store
 from ui.search_form import build_search_request
 
@@ -147,10 +156,13 @@ def comparison_fields(
 
 
 def render_ranking(settings: Settings) -> None:
+    cancel_explanation_work(st.session_state)
     request = st.session_state.get("active_search_request")
     if not isinstance(request, UserRequirements):
+        clear_explanations(st.session_state)
         return
     if st.session_state.get("catalog_search_error"):
+        clear_explanations(st.session_state)
         return
     try:
         current = build_search_request(
@@ -164,6 +176,7 @@ def render_ranking(settings: Settings) -> None:
     except ValueError:
         current = None
     if current != request:
+        clear_explanations(st.session_state)
         st.info("Inputs changed. Select Find products to update your shortlist.")
         return
     st.subheader("Ranked shortlist")
@@ -176,6 +189,7 @@ def render_ranking(settings: Settings) -> None:
         catalog = CatalogRepository(settings.database_path).read()
         outcome = _store().refresh(RULE_MANIFEST_PATH)
         if outcome.rules is None:
+            clear_explanations(st.session_state)
             st.warning(outcome.message)
             return
         if outcome.message:
@@ -202,6 +216,7 @@ def render_ranking(settings: Settings) -> None:
             result = rank_products(request, catalog, outcome.rules, now=now)
         RankingAuditRepository(settings.database_path).save(result.audit_artifact())
     except (CatalogStorageError, RankingInputError, RankingAuditError):
+        clear_explanations(st.session_state)
         st.error(
             "Ranking unavailable. Check database migration, evidence and recovery, then try again. "
             "No previous recommendation is reused."
@@ -212,6 +227,69 @@ def render_ranking(settings: Settings) -> None:
     elif len(result.shortlist) < 3:
         st.info(f"Only {len(result.shortlist)} eligible products; constraints were kept.")
     st.caption(f"Assessed at {result.assessed_at.isoformat()} · {result.policy.version}")
+    rules = outcome.rules
+    explanation = None
+    try:
+        manifest = build_manifest(request, catalog, rules, result, now=now, review_evidence=review)
+
+        def identity_for(current_manifest: ExplanationManifest) -> str:
+            return snapshot_identity(
+                request.model_dump_json(),
+                catalog.model_dump_json(),
+                rules.model_dump_json(),
+                review.model_dump_json() if review else "",
+                settings.model_dump_json(),
+                current_manifest.model_dump_json(exclude={"assessed_at"}),
+            )
+
+        identity = identity_for(manifest)
+
+        def still_current() -> bool:
+            try:
+                latest_catalog = CatalogRepository(settings.database_path).read()
+                latest_rules = _store().refresh(RULE_MANIFEST_PATH).rules
+                latest_review = session_review_evidence(
+                    settings,
+                    {k: st.session_state[k] for k in st.session_state if isinstance(k, str)},
+                )
+                check_time = assessment_time()
+                try:
+                    latest_ranking = rank_products(
+                        request,
+                        latest_catalog,
+                        rules,
+                        now=check_time,
+                        review_evidence=latest_review,
+                    )
+                except RankingInputError:
+                    latest_review = None
+                    latest_ranking = rank_products(request, latest_catalog, rules, now=check_time)
+                if (
+                    latest_catalog != catalog
+                    or latest_rules != rules
+                    or latest_review != review
+                    or Settings() != settings
+                    or st.session_state.get("active_search_request") != request
+                ):
+                    return False
+                latest = build_manifest(
+                    request,
+                    catalog,
+                    rules,
+                    latest_ranking,
+                    now=check_time,
+                    review_evidence=review,
+                )
+                return identity_for(latest) == identity
+            except (CatalogStorageError, ReviewStorageError, ValueError):
+                return False
+
+        explanation = explanation_controls(
+            manifest, identity, settings, still_current=still_current
+        )
+    except ExplanationInputError:
+        clear_explanations(st.session_state)
+        st.info("Explanation evidence unavailable. Current factual recommendations remain below.")
     comparison: dict[str, list[str]] = {}
     for index, score in enumerate(result.shortlist, 1):
         fields = comparison_fields(catalog, result, score, review)
@@ -222,6 +300,8 @@ def render_ranking(settings: Settings) -> None:
             for label, value in fields.items():
                 st.caption(label)
                 st.text(value)
+            if explanation is not None:
+                render_explanation(explanation, score.product_id)
             references = sorted(
                 {
                     o.source_reference

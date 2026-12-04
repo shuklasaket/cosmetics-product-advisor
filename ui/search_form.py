@@ -7,6 +7,7 @@ import streamlit as st
 from pydantic import ValidationError
 
 from schemas.requirements import Preferences, UserRequirements
+from ui.explanations import clear_explanations
 
 CATEGORY_LABELS: Final = {"Sunscreen": "sunscreen", "Moisturiser": "moisturiser"}
 SKIN_TYPE_LABELS: Final = {
@@ -38,6 +39,7 @@ SEARCH_TRANSIENT_KEYS: Final = (
 
 def clear_search_state(state: MutableMapping[str, object]) -> None:
     """Remove only state owned by the search form."""
+    clear_explanations(state)
     state.update(SEARCH_WIDGET_DEFAULTS)
     for key in SEARCH_TRANSIENT_KEYS:
         state.pop(key, None)
@@ -147,6 +149,7 @@ def render_search_form() -> UserRequirements | None:
 
     validated_request = None
     if submitted:
+        clear_explanations(st.session_state)
         st.session_state.pop("active_search_request", None)
         st.session_state.pop("active_search_result", None)
         st.session_state.pop("search_validation_messages", None)
