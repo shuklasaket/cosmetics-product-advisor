@@ -250,6 +250,7 @@ class ReviewAnalysisService:
         *,
         cancelled: Callable[[], bool] = lambda: False,
         authorize_repair: bool = False,
+        allow_fresh: bool = True,
     ) -> AnalysisRun:
         settings = self.adapter.settings
         plan = plan_reviews(sample, product_id, settings)
@@ -295,6 +296,8 @@ class ReviewAnalysisService:
                     submitted += len(batch)
                     cache_hits += 1
                     continue
+                if not allow_fresh:
+                    continue  # Still inspect later cached batches without reserving model work.
                 if len(attempts) >= 6:
                     break
                 if cancelled() or self.clock() >= deadline:
@@ -351,6 +354,7 @@ class ReviewAnalysisService:
                     if (
                         response.get("done") is not True
                         or response.get("done_reason") == "length"
+                        or response.get("model", settings.ollama_model) != settings.ollama_model
                         or not isinstance(message, dict)
                         or message.get("tool_calls")
                         or measured_out is not None

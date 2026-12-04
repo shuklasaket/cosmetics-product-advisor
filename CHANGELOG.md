@@ -12,6 +12,14 @@ has been delivered by this work.
 
 ### Added
 
+- Orchestrate the five fixed recommendation roles through in-process LangGraph,
+  preserving deterministic eligibility/scores with shared nested call/token/deadline
+  bounds, stable five-product fresh review coverage and valid-cache reuse. Suppress
+  cancelled/superseded output and persist only redacted controller events. Requires
+  explicit backed-up schema-v8 migration and updated locked dependencies; conversation
+  UI/release verification follows in US-089.
+  ([#88](https://github.com/shuklasaket/cosmetics-product-advisor/issues/88))
+
 - Validate private conversational intake against the form's requirements with
   exact current-message quotes, missing-field/exclusion clarification, session
   corrections and cheaper-budget handling. Bound local extraction/repair and keep

@@ -52,6 +52,14 @@ This is a bounded role workflow, not a swarm or a set of independent autonomous
 agents. There are no subgraphs created from model output, role-to-role messages,
 general tool registries, durable raw checkpoints, or new services/processes.
 
+## Implementation evidence
+
+US-088 now implements the in-process fixed LangGraph controller and versioned
+minimum views, central nested bounds, redacted schema-v8 events and independent
+cancellation/publication boundary. See the [controller guide](../recommendation-controller.md).
+Conversation UI, full release calibration and preference isolation remain subsequent
+increments. This records partial implementation evidence and preserves Proposed status.
+
 ## Alternatives considered
 
 | Option | Benefit | Cost or risk |

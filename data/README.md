@@ -69,3 +69,7 @@ See the [ranking audit guide](../docs/ranking-comparison.md) for schema v7. The
 the CSV templates are collection aids. Storage/import tests use synthetic temporary
 databases and do not establish a genuine seed.
 Generated databases, journals and backup directories must remain uncommitted.
+
+The [recommendation controller](../docs/recommendation-controller.md) adds schema-v8
+redacted stage/counter events only. Request payloads, conversations, budgets,
+exclusions and raw graph checkpoints remain forbidden in persistent stores.
