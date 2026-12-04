@@ -1,5 +1,5 @@
 @startuml
-title 02  |  Bounded review analysis (validated cache; display planned)
+title 02  |  Bounded review analysis (validated findings and coverage)
 
 skinparam backgroundColor #FFFFFF
 skinparam defaultFontName Arial
@@ -51,7 +51,7 @@ else Cache miss
 end
 
 Review -> Review: Aggregate validated findings in Python
-Review --> UI: Findings, coverage, or explicit unavailability
+Review --> UI: Linked recurring/single findings, coverage,\nconfidence heuristic, explicit skin feedback or unavailability
 
 note over Review, Store
   A cache hit creates no model-call event.

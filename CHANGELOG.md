@@ -12,6 +12,8 @@ has been delivered by this work.
 
 ### Added
 
+- Show linked review findings, recurring/single observations, explicit skin-type feedback and honest coverage/confidence limits in product details ([US-067](https://github.com/shuklasaket/cosmetics-product-advisor/issues/67)).
+
 - Validate review findings against supported evidence, allow one authorized bounded repair, and cache only versioned public extraction in SQLite schema v6 ([US-066](https://github.com/shuklasaket/cosmetics-product-advisor/issues/66)).
 
 - Add bounded local Ollama review extraction, optional health controls, raw review access,

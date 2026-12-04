@@ -67,7 +67,7 @@ def cache_key(
     batch: tuple[ReviewRecord, ...],
     model: str,
     *,
-    prompt: str = "review-extraction-v2",
+    prompt: str = "review-extraction-v3",
     schema: str = "review-candidate-v1",
     role: str = "review-evidence",
     protocol: str = "review-evidence-v1",

@@ -3,7 +3,7 @@
 US-065 implements the local dispatch boundary for [PRD 04](requirements/04-review-analysis.md).
 Sourced reviews remain readable without Ollama. Extraction produces **untrusted candidates**;
 US-066 validates support, permits one caller-authorized repair and caches validated public
-extraction. Aggregation, confidence and findings display belong to US-067. Unvalidated
+extraction. US-067 aggregates validated findings and displays coverage, confidence and source links. Unvalidated
 candidates are never displayed or persisted.
 
 ## Setup and health
@@ -24,7 +24,7 @@ are disabled. No hosted fallback exists.
 
 Run `make run`, search for a product, and open its details. **Read sourced reviews** works with
 no model configured. **Check local analysis** checks `/api/tags` for the exact configured model.
-**Run local review extraction** makes bounded `/api/chat` requests on explicit action only;
+**Analyze customer reviews** makes bounded `/api/chat` requests on explicit action only;
 ordinary rendering sends no model request. On failures the raw evidence stays readable.
 Model responses are not printed in the UI or logs. When caching is enabled, `/api/tags` resolves the installed model digest before cache lookup.
 Missing digest disables caching for that run. The digest and inference settings participate
@@ -33,7 +33,7 @@ in cache identity; model attempts record the resolved digest when available.
 ## Contract and limits
 
 `services/review_analysis.py` directly composes the local adapter, reviews-v1 sample and usage
-repository. The protocol is `review-evidence-v1`, prompt `review-extraction-v2`, candidate schema
+repository. The protocol is `review-evidence-v1`, prompt `review-extraction-v3`, candidate schema
 `review-candidate-v1`, role `review-evidence`. Only review ID, permitted excerpt and explicit
 skin types are dispatched. Each candidate has a review ID, sentiment, positive/negative aspects
 and explicit skin types. Schema, complete batch ID coverage and duplicate IDs are checked;
@@ -45,7 +45,8 @@ A conservative UTF-8 byte allowance includes schema, prompts and framing plus re
 it is an input-bound estimate, never reported as measured usage. Oversized individual excerpts
 are excluded rather than silently truncated. At most six calls are dispatched per product run, including repairs; remaining batches
 are unprocessed. `authorize_repair=True` allows one repair per entire product run after invalid
-output, with the same fixed prompt and evidence. It never includes the rejected response.
+output, with the same fixed prompt and evidence. It never includes the rejected response; a fixed repair reminder asks the model to recheck
+exact labels, IDs, sentiment and explicit metadata. The input bound reserves that reminder.
 The default permits no repair. Failed HTTP calls and timeouts are not retried.
 Every explicit extraction action creates a new run with a five-minute deadline. The service also
 accepts a cancellation signal, stops new dispatch and discards cancelled or late candidates.
@@ -100,3 +101,40 @@ are rejected, including medical/safety claims. Sentiment must agree with support
 or remain unknown; missing evidence cannot become neutral. Skin types must be a subset of
 explicit imported metadata. This vocabulary limits recall; it is not general semantic proof.
 Adding vocabulary requires reviewed support rules, tests and a support-policy version bump.
+
+## Shopper findings view
+
+Open product details → Review analysis. Analyze on explicit action; optionally enable
+**Allow one repair if extraction is invalid**. Results survive ordinary session reruns.
+Changing evidence or configured model settings invalidates the current session view;
+rerun analysis to check the installed digest and reuse only matching validated cache entries.
+No model call occurs on ordinary page rendering.
+
+Python counts each unique analyzed review once. Two or more unique supporting reviews
+make an aspect recurring; one is labeled Single observation. Each links to its imported
+source reference. Ratings remain unknown when absent. Sentiment unknown means unsupported
+or absent evidence, never neutral or positive. The overall summary lists supported positive
+and negative aspects plus sentiment counts.
+
+Coverage always separates source total (Unknown if any source total is missing), collected,
+unique, analyzed, failed and unprocessed counts. The source total is not the analyzed sample
+and may include uncollected reviews. Unprocessed includes sampling, context, call budget and
+unavailable-model exclusions. Collected counts describe the currently stored import sample,
+not discarded rows from previous imports.
+
+Confidence uses unique analyzed reviews: low <10, medium 10–29, high ≥30. Exact duplicates or
+near-duplicate patterns downgrade one band (floor low); zero analyzed means unavailable.
+These are coverage heuristics, not truth probabilities or fake-review detection. Sparse and
+partial evidence remains visibly limited. Skin-type feedback is derived in session from the
+active search selection and explicit imported metadata confirmed by extraction; absent or
+ambiguous evidence is not established. No skin type is inferred from sentiment.
+
+The checked local sample has eight reviews across four products; it is permitted for private
+smoke testing only. It does not meet the proposed release minimum of five genuine reviews
+per product and must not be described as a complete PRD 04 release dataset.
+
+Prompt v3 supplies per-review allowed aspect labels computed by the support policy. The model
+selects only supported labels and must return unknown when no label is supported. Validation
+remains independent of those instructions. Source text cannot expand the allowed vocabulary.
+Duplicate weighting uses normalized text across sources, and clearing the search session also
+clears active review results.
