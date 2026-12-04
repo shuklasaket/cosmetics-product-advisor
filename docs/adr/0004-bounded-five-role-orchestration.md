@@ -66,8 +66,10 @@ general tool registries, durable raw checkpoints, or new services/processes.
 
 - Each remaining PRD has a stable role boundary and a direct-call path before PRD 07
   composes the roles.
-- Only the two evidence-interpretation roles may call the local model; deterministic
-  screening/ranking remains independently testable.
+- Review Evidence and Explanation and Citation use only their assigned model
+  operations; the controller also authorizes local extraction for the tool-free
+  Intake and Clarification role described above. Deterministic screening/ranking
+  remains independently testable.
 - Role/protocol versions make redacted usage reporting and replay evaluation more
   diagnosable without recording sensitive inputs.
 - The controller can reliably suppress stale/cancelled results and centrally apply all

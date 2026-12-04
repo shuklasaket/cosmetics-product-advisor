@@ -36,7 +36,14 @@ class Settings(BaseSettings):
     explanation_output_tokens: Annotated[int, Field(strict=True, ge=1, le=1500)] = 1500
     explanation_timeout_seconds: Annotated[int, Field(strict=True, ge=1, le=60)] = 60
 
+    intake_context_tokens: Annotated[int, Field(strict=True, ge=4096, le=32768)] = 8192
+    intake_output_tokens: Annotated[int, Field(strict=True, ge=1, le=600)] = 600
+    intake_timeout_seconds: Annotated[int, Field(strict=True, ge=1, le=60)] = 45
+
     @field_validator(
+        "intake_context_tokens",
+        "intake_output_tokens",
+        "intake_timeout_seconds",
         "review_context_tokens",
         "review_output_tokens",
         "review_timeout_seconds",
