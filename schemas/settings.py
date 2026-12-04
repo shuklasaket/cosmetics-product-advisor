@@ -32,8 +32,18 @@ class Settings(BaseSettings):
     review_output_tokens: Annotated[int, Field(strict=True, ge=1, le=1000)] = 1000
     review_timeout_seconds: Annotated[int, Field(strict=True, ge=1, le=60)] = 45
 
+    explanation_context_tokens: Annotated[int, Field(strict=True, ge=4096, le=32768)] = 32768
+    explanation_output_tokens: Annotated[int, Field(strict=True, ge=1, le=1500)] = 1500
+    explanation_timeout_seconds: Annotated[int, Field(strict=True, ge=1, le=60)] = 45
+
     @field_validator(
-        "review_context_tokens", "review_output_tokens", "review_timeout_seconds", mode="before"
+        "review_context_tokens",
+        "review_output_tokens",
+        "review_timeout_seconds",
+        "explanation_context_tokens",
+        "explanation_output_tokens",
+        "explanation_timeout_seconds",
+        mode="before",
     )
     @classmethod
     def environment_integer(cls, value: object) -> object:
