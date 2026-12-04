@@ -12,6 +12,11 @@ has been delivered by this work.
 
 ### Added
 
+- Add a session-only hard eligibility handoff before ranking, with inclusive INR
+  budgets, critical freshness/conflict checks, ingredient/personal exclusions and
+  separate verification reasons. Forged or outdated handoffs are rejected before
+  scoring. ([#73](https://github.com/shuklasaket/cosmetics-product-advisor/issues/73))
+
 - Show linked review findings, recurring/single observations, explicit skin-type feedback and honest coverage/confidence limits in product details ([US-067](https://github.com/shuklasaket/cosmetics-product-advisor/issues/67)).
 
 - Validate review findings against supported evidence, allow one authorized bounded repair, and cache only versioned public extraction in SQLite schema v6 ([US-066](https://github.com/shuklasaket/cosmetics-product-advisor/issues/66)).

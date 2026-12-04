@@ -38,6 +38,14 @@ controller/role decision. [ADR-0001](../adr/0001-local-modular-architecture.md) 
 [ADR-0003](../adr/0003-incremental-remaining-implementation.md) retain their historical
 local/incremental rationale. None of these ADRs changes existing behavior.
 
+## Implemented eligibility service
+
+The [ranking eligibility boundary](../ranking-eligibility.md) now implements the
+first pure Python Policy and Ranking handoff over existing catalog, freshness and
+ingredient services. It stays in memory and introduces no new process or storage
+edge. Scoring, comparison UI and the controller remain dependent work. The target
+diagram and planned sequences retain their existing boundaries.
+
 ## Interaction sequences
 
 The [PlantUML sequence guide](sequences.md) retains detailed planned paths for
