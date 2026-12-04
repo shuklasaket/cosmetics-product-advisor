@@ -211,6 +211,16 @@ SCHEMA_V7 = (
     )""",
 )
 
+SCHEMA_V8 = (
+    """CREATE TABLE controller_events (
+        event_id TEXT PRIMARY KEY,
+        payload TEXT NOT NULL CHECK(json_valid(payload)),
+        CHECK(json_extract(payload, '$.event_id') = event_id),
+        CHECK(json_extract(payload, '$.protocol_version') IS 'five-role-v1')
+    )""",
+    "CREATE INDEX controller_run_idx ON controller_events(json_extract(payload, '$.run_id'))",
+)
+
 MIGRATIONS: tuple[tuple[str, ...], ...] = (
     SCHEMA_V1,
     SCHEMA_V2,
@@ -219,4 +229,5 @@ MIGRATIONS: tuple[tuple[str, ...], ...] = (
     SCHEMA_V5,
     SCHEMA_V6,
     SCHEMA_V7,
+    SCHEMA_V8,
 )

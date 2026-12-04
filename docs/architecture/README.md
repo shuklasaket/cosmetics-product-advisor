@@ -57,9 +57,13 @@ validated explanations in session state with snapshot invalidation and factual f
 The [private intake service](../conversation-intake.md) now adds the tool-free
 Intake and Clarification handoff and controller-authorized local extraction using
 that same transport/usage store. Drafts and current turns remain in memory; no
-conversation UI or LangGraph runtime is introduced yet.
-The PRD 07 controller remains planned. The
-target diagram retains the same process/storage topology; this direct-call path does not introduce a new runtime.
+conversation UI is introduced by intake. The [bounded five-role controller](../recommendation-controller.md)
+now composes those direct services using in-process LangGraph with immutable
+minimum views, shared limits and cancellation. Its graph state holds only a halt
+flag; sensitive artifacts remain ephemeral and raw checkpoints/tracing are disabled.
+Schema v8 adds redacted controller events inside the existing SQLite boundary.
+The target diagram retains the same process/storage topology. The conversation
+UI, worker panel and full PRD 07 release journeys remain US-089.
 
 ## Interaction sequences
 

@@ -42,7 +42,7 @@ The [catalog storage API and recovery guide](docs/catalog-storage.md) covers exp
 The form keeps its validated request, result, exclusions, preferences, and selected
 detail in the current Streamlit session. Clear removes them, and a new session starts
 empty. Ranking recomputes on each rerun and writes only an allowlisted public
-score/version artifact to an existing schema-v7 database. See the
+score/version artifact to an existing migrated database. See the
 [shortlist and audit guide](docs/ranking-comparison.md) for migration and recovery.
 The app does not create or migrate the database, load
 product data, save preferences, put inputs in the URL, or start model/source
@@ -88,6 +88,7 @@ For a pip-only runtime installation, create a Python 3.12 virtual environment, a
 - [Ranking comparison and audit](docs/ranking-comparison.md)
 - [Grounded explanation cards, citations and bounded local generation](docs/explanation-claims.md)
 - [PRD 05 integration report and pending gates](docs/reports/prd-05-ranking-report.md)
+- [Bounded five-role recommendation controller](docs/recommendation-controller.md)
 - [Private conversational intake service](docs/conversation-intake.md)
 - [Intake implementation and installed-model evidence](docs/reports/prd-07-intake-report.md)
 - [Project skills, selection rationale, and usage](docs/skills.md)

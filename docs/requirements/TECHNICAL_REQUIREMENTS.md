@@ -125,8 +125,10 @@ PRD 01's implemented in-memory request/evidence boundaries and initial
 [storage](../catalog-storage.md), [import](../catalog-import.md) and
 [search/detail service](../catalog-search.md) consume them. PRD 02's implemented
 [approved-source and refresh-result contracts](../approved-source-registry.md) constrain
-future adapters; live retrieval and the remaining tool/model/graph contracts are still
-pending.
+source adapters. The [bounded recommendation controller](../recommendation-controller.md)
+now composes the existing services with versioned role views/results, controller-owned
+grants, shared nested bounds and redacted events; conversation UI integration remains
+US-089.
 
 **TR-10 — Tool surface.** Expose the existing search/detail services and later review,
 screening, ranking, and preference operations as typed Python calls when their PRDs
