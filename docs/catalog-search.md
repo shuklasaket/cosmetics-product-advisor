@@ -22,7 +22,9 @@ A successful submit hands an immutable `UserRequirements` instance
 to the session-local result boundary; [US-018](https://github.com/shuklasaket/cosmetics-product-advisor/issues/18)
 connects it to one model-free query. Clear resets the form widgets and deletes the
 request, result, selected detail, error, and dispatch state. A new browser session
-starts empty.
+starts with no private request and only the visibly attributed defaults from any
+explicitly saved [local preferences](preference-storage.md). An explicit current
+finish overrides that default without saving it.
 
 ## Result and evidence display
 

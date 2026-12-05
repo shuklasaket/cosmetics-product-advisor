@@ -2,7 +2,7 @@
 
 Select **Conversation** in the application's Recommendation input control. The
 existing Form path remains available. Use `make setup`, explicitly migrate to the
-existing schema v8 as described in [catalog storage](catalog-storage.md), configure
+existing schema v9 as described in [catalog storage](catalog-storage.md), configure
 the already installed local model with `ADVISOR_OLLAMA_MODEL=qwen3:4b`, and `make run`.
 There are no new dependencies, settings, source permissions or database changes.
 
@@ -12,6 +12,13 @@ validated shortlist and expand Execution details. “Show cheaper options” pre
 category/skin type and asks for a new maximum; “600.25” applies that maximum using
 the same exact decimal validation as the form. Optional preferences may be omitted.
 Exclusions are clarified when ambiguous; no model can relax ingredient eligibility.
+
+The [preferences sidebar](preference-storage.md) separately saves only the three
+reviewed fields. A new conversation visibly attributes saved India/INR/finish
+defaults; an explicit current-turn finish overrides the default without writing
+memory. Neither roles nor model output can trigger a preference operation.
+**Clear current session** cancels and resets the conversation/form while keeping
+the saved profile. Delete/disable controls affect saved preferences separately.
 
 ## Progress, correction and cancellation
 

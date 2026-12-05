@@ -7,7 +7,9 @@ from threading import RLock, Thread
 
 from schemas.controller import ControllerEvent, ControllerResult, IntakeView
 from schemas.ingredient_screening import IngredientRuleSet
-from schemas.intake import IntakeSession
+from schemas.intake import IntakeDraft, IntakeSession
+from schemas.preferences import PRODUCT_FINISHES, ProductFinish
+from schemas.requirements import Preferences
 from schemas.settings import Settings
 from services.intake import valid_turn
 from services.recommendation_controller import RecommendationController
@@ -85,9 +87,13 @@ class ConversationWorker:
         ):
             self._session = result.intake.session
 
-    def submit(self, text: str, rules: IngredientRuleSet) -> None:
+    def submit(
+        self, text: str, rules: IngredientRuleSet, *, default_finish: ProductFinish | None = None
+    ) -> None:
         if not valid_turn(text):
             raise ValueError("Enter a non-empty request of at most 2,048 UTF-8 bytes.")
+        if default_finish is not None and default_finish not in PRODUCT_FINISHES:
+            raise ValueError("Unsupported preference default.")
         checked_rules = IngredientRuleSet.model_validate_json(rules.model_dump_json())
         with self._lock:
             self._adopt()
@@ -95,6 +101,13 @@ class ConversationWorker:
                 self._signal.cancel()
             if self._active:
                 self._active.cancel()
+            # Only initialize an untouched conversation. Python-validated current-turn
+            # quotes override this ordinary draft value; no memory tool enters a role.
+            if not self._turns and default_finish is not None:
+                self._session = IntakeSession(
+                    request_version=self._session.request_version,
+                    draft=IntakeDraft(preferences=Preferences(finish=default_finish)),
+                )
             view = IntakeView(text=text, session=self._session)
             signal = RunSignal(view.request_version)
             self._session = IntakeSession(

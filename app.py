@@ -9,6 +9,7 @@ from services.catalog_search import CatalogSearchService
 from ui.catalog_results import execute_search, render_catalog_results
 from ui.conversation import cancel_conversation, render_conversation
 from ui.explanations import clear_explanations
+from ui.preferences import render_preferences
 from ui.ranking import render_ranking
 from ui.refresh_status import render_operator_status, session_refresh_service
 from ui.search_form import render_search_form
@@ -30,6 +31,7 @@ def main() -> None:
         )
         st.stop()
 
+    preferences = render_preferences(settings)
     mode = st.segmented_control(
         "Recommendation input", ["Form", "Conversation"], default="Form", key="input_mode"
     )
@@ -39,7 +41,7 @@ def main() -> None:
         return
     cancel_conversation(st.session_state)
     service = CatalogSearchService(CatalogRepository(settings.database_path))
-    request = render_search_form()
+    request = render_search_form(preferences)
     if request is not None:
         execute_search(service, request)
     refresh_service = session_refresh_service(settings.database_path)

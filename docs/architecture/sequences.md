@@ -77,6 +77,11 @@ fields and model-claimed consent. A later session reads validated defaults. Dele
 or disabling memory removes stored values. Clearing the current session is a
 separate action that removes volatile personal input.
 
+The [US-095 implementation](../preference-storage.md) follows this sequence using
+the trusted Streamlit handler and its session-owned service outside the graph.
+The “Trusted controller” participant here represents that save-action authority,
+not an extra LangGraph role or process. The sequence topology is unchanged.
+
 [Open PlantUML diagram](preference-memory.puml)
 
 ## Traceability and editing

@@ -138,7 +138,8 @@ saving tied to a controller-issued confirmation of an actual reviewed user actio
 outside every role capability set. The implemented
 [preference storage boundary](../preference-storage.md) uses one-use in-memory
 save-action identities bound to reviewed INR/India/matte, natural or dewy values;
-its UI/default integration follows in US-095. App-managed catalog backups exclude
+its US-095 sidebar exposes reviewed save/delete/disable and visible form/conversation
+defaults with a separate session reset. App-managed catalog backups exclude
 preferences, including pre-upgrade copies, so recovery cannot undo deletion.
 A REST API, MCP server, generic tool registry, and
 dynamic model-selected dispatch are unnecessary.
