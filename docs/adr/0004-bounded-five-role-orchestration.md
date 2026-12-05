@@ -104,6 +104,12 @@ increments. This records partial implementation evidence and preserves Proposed 
 
 ## References
 
+US-089 adds the [conversation UI and single session worker](../conversation-ui.md)
+over the existing graph. [Executed verification](../reports/prd-07-conversation-report.md)
+covers paired scores, corrections, bounds, cancellation and Mac visual journeys.
+This records implementation evidence; the ADR remains Proposed and does not certify
+prior release gates or the still-future preference/usage increments.
+
 - [PRD index](../requirements/README.md)
 - [Technical requirements](../requirements/TECHNICAL_REQUIREMENTS.md)
 - [PRD 07 workflow](../requirements/07-conversational-workflow.md)

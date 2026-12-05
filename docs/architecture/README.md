@@ -62,8 +62,12 @@ now composes those direct services using in-process LangGraph with immutable
 minimum views, shared limits and cancellation. Its graph state holds only a halt
 flag; sensitive artifacts remain ephemeral and raw checkpoints/tracing are disabled.
 Schema v8 adds redacted controller events inside the existing SQLite boundary.
-The target diagram retains the same process/storage topology. The conversation
-UI, worker panel and full PRD 07 release journeys remain US-089.
+The target diagram retains the same process/storage topology. The
+[conversation UI and session worker](../conversation-ui.md) now expose that graph
+with actual redacted transitions, independent cancellation and current-version
+publication. The daemon stays in the existing Streamlit process; no new store,
+service, role or topology is introduced. Earlier data/policy release gates remain
+open as recorded in the [PRD 07 report](../reports/prd-07-conversation-report.md).
 
 ## Interaction sequences
 

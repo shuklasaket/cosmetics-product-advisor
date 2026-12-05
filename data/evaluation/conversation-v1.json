@@ -1,0 +1,20 @@
+{
+  "fixture_version": "conversation-acceptance-v1",
+  "evidence_type": "synthetic",
+  "evidence_fixture": "explanations-v1.json",
+  "scenarios": [
+    {"case": "oily", "turn": "I need sunscreen for oily skin. My maximum is INR 800.", "quotes": {"category": "sunscreen", "skin_type": "oily", "budget_inr": "INR 800"}},
+    {"case": "dry", "turn": "I need sunscreen for dry skin. My maximum is INR 900.", "quotes": {"category": "sunscreen", "skin_type": "dry", "budget_inr": "INR 900"}},
+    {"case": "sensitive", "turn": "I need sunscreen for sensitive skin. My maximum is INR 1000.", "quotes": {"category": "sunscreen", "skin_type": "sensitive", "budget_inr": "INR 1000"}},
+    {"case": "combination", "turn": "I need sunscreen for combination skin. My maximum is INR 850.", "quotes": {"category": "sunscreen", "skin_type": "combination", "budget_inr": "INR 850"}},
+    {"case": "normal", "turn": "I need sunscreen for normal skin. My maximum is INR 1200.", "quotes": {"category": "sunscreen", "skin_type": "normal", "budget_inr": "INR 1200"}}
+  ],
+  "followups": [
+    {"case": "clarify", "turn": "I need sunscreen for oily skin.", "quotes": {"category": "sunscreen", "skin_type": "oily"}, "status": "awaiting_input"},
+    {"case": "maximum", "turn": "My maximum is INR 800.", "quotes": {"budget_inr": "INR 800"}, "status": "partial"},
+    {"case": "cheaper", "turn": "Show cheaper options.", "quotes": {}, "status": "awaiting_input"},
+    {"case": "lower_maximum", "turn": "600.25", "quotes": {"budget_inr": "600.25"}, "status": "empty"},
+    {"case": "ambiguous", "turn": "Avoid harsh chemicals.", "quotes": {"ambiguous_exclusions": "harsh chemicals"}, "status": "awaiting_input"},
+    {"case": "clarified_exclusion", "turn": "Exclude fragrance.", "quotes": {"exclusions": ["fragrance"]}, "status": "empty"}
+  ]
+}

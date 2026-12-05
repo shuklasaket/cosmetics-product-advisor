@@ -30,7 +30,10 @@ SYSTEM = (
     "are category, skin_type and budget_inr; India/INR are Python defaults, leave them null "
     "unless explicitly stated. category: sunscreen/moisturiser/moisturizer. skin_type: "
     "oily/dry/combination/normal/sensitive. budget_inr: quote the numeric maximum with any "
-    "currency/sign, including zero; a bare numeric answer is a budget. Rejecting an "
+    "currency/sign, including zero; a bare numeric answer is a budget. Copy its digits "
+    "character for character: never increment, round, convert or change a maximum. "
+    "For example, the text 'INR 750.50' has budget_inr 'INR 750.50', never '751'. "
+    "Rejecting an "
     "unsupported value is Python's job: quote it rather than substituting a supported one. "
     "exclusions: exact ingredient names explicitly to avoid; use null if absent, never []. "
     "ambiguous_exclusions: quote vague exclusions (e.g. harsh chemicals), do not guess "
@@ -121,7 +124,14 @@ class IntakeService:
                     {
                         "role": "system",
                         "content": SYSTEM
-                        + (" Validation failed. Recheck exact quotes and schema." if index else ""),
+                        + (
+                            " The previous extraction failed validation. Every supplied quote "
+                            "must match this turn exactly, including every budget digit. "
+                            "Re-read the original turn and copy it; do not correct or estimate it. "
+                            "Use null for absent fields. Return only the candidate JSON."
+                            if index
+                            else ""
+                        ),
                     },
                     {"role": "user", "content": text},
                 ],

@@ -12,6 +12,14 @@ has been delivered by this work.
 
 ### Added
 
+- Converse privately with the five-role controller, correct requirements, ask for
+  cheaper options, inspect actual execution/coverage and cancel or reset without
+  waiting for inference. Suppress obsolete results, keep the form available and
+  add frozen paired replay plus installed-model/Mac visual acceptance evidence.
+  Strengthen exact budget quoting in intake prompt v2; old redacted v1 attempts
+  remain readable. No new settings, dependencies or database migration.
+  ([#89](https://github.com/shuklasaket/cosmetics-product-advisor/issues/89))
+
 - Orchestrate the five fixed recommendation roles through in-process LangGraph,
   preserving deterministic eligibility/scores with shared nested call/token/deadline
   bounds, stable five-product fresh review coverage and valid-cache reuse. Suppress
