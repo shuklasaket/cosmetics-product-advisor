@@ -73,7 +73,9 @@ The [preference storage service](../preference-storage.md) now adds the schema-v
 single profile inside the same SQLite boundary. An explicit session-recorded save
 action authorizes only three reviewed fields; all role grants continue to deny
 preference operations. Catalog backups strip this profile before writing to disk.
-Preference UI/default reuse follows in US-095. No process, role, store or diagram
+The US-095 sidebar now exposes reviewed saves, visible form/conversation defaults,
+separate session clear and delete/disable with truthful failure status.
+No process, role, store or diagram
 topology changes are needed.
 
 ## Interaction sequences

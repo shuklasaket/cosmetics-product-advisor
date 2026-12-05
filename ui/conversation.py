@@ -12,6 +12,7 @@ from services.conversation_worker import ConversationWorker, WorkerSnapshot
 from services.ingredient_rules import RULE_MANIFEST_PATH, RuleManifestStore
 from services.intake import QUESTIONS
 from ui.explanations import STATUS, render_explanation
+from ui.preferences import current_preferences
 from ui.search_form import clear_search_state
 
 
@@ -168,6 +169,14 @@ def render_conversation(settings: Settings) -> None:
         "Visible defaults: India / INR. Requests, exclusions and corrections stay only in this "
         "browser session. Reset clears them. Optional preferences may be skipped."
     )
+    defaults = current_preferences(settings)
+    if defaults is not None:
+        st.caption(
+            f"Saved defaults from this device: {defaults.preferred_purchase_country} / "
+            f"{defaults.preferred_currency} / {defaults.preferred_product_finish}. "
+            "An explicit current finish overrides this default; only a separate reviewed save "
+            "changes memory."
+        )
     worker = st.session_state.get("conversation_worker")
     if not isinstance(worker, ConversationWorker):
         worker = new_worker(settings)
@@ -183,7 +192,11 @@ def render_conversation(settings: Settings) -> None:
     )
     if turn:
         try:
-            worker.submit(turn, load_rules())
+            worker.submit(
+                turn,
+                load_rules(),
+                default_finish=defaults.preferred_product_finish if defaults else None,
+            )
             st.session_state.pop("conversation_error", None)
         except ValueError:
             worker.cancel()
@@ -204,6 +217,9 @@ def render_conversation(settings: Settings) -> None:
         with st.chat_message("user"):
             st.text(text)
     snapshot = worker.snapshot()
+    preferences = worker.session.draft.preferences
+    if preferences is not None and preferences.finish is not None:
+        st.text(f"Current request finish: {preferences.finish} (session only).")
     if snapshot.status == "idle":
         return
     if snapshot.status in {"running", "queued"}:

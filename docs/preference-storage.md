@@ -2,11 +2,44 @@
 
 [US-094](https://github.com/shuklasaket/cosmetics-product-advisor/issues/94)
 implements the storage and trusted save boundary for
-[PRD 08](requirements/08-preference-memory.md). The preferences panel, visible form
-and conversation defaults, and full restart/release journeys follow in
-[US-095](https://github.com/shuklasaket/cosmetics-product-advisor/issues/95).
-The current app does not expose preference saving yet. This increment requires no
+[PRD 08](requirements/08-preference-memory.md).
+[US-095](https://github.com/shuklasaket/cosmetics-product-advisor/issues/95) integrates
+the sidebar, visible form/conversation defaults, and restart/privacy verification.
+This increment requires no
 model call, source permission, account, new setting or new dependency.
+
+## Using the controls
+
+On a fresh installation **Remember preferences on this device** starts off. Enable
+it to inspect the three fields and click **Save reviewed preferences** to save.
+Enable/edit alone performs no write. All three widget values are revalidated even
+though currency/country controls are disabled and finish offers a closed list.
+The panel distinguishes currently saved values, unsaved edits and actual storage
+outcomes. Every new session reads SQLite; a stored profile represents prior opt-in
+and sets the control on. There is no separate consent flag or preference cache.
+
+A later Form opens with India/INR and the saved finish, attributed to this device.
+Current request finish remains editable, including request-only free text. A new
+Conversation seeds its first submitted draft with the saved finish; a validated
+explicit current-turn finish overrides it. Subsequent turns preserve that current
+draft. The five roles receive ordinary request fields and no preference service,
+save action, storage access or hidden profile. Saving an edited profile never
+rewrites an already active request; start a new session/conversation to reuse it.
+
+**Clear current session** cancels/reset workers, drops turns/drafts/results, budget,
+exclusions, texture, finish and detail/review/explanation state, and revokes pending
+save authority. Saved preferences remain for later requests. The existing Form
+Clear and Reset conversation controls retain their session-only reset behavior.
+**Delete saved preferences** or turning the toggle off revokes authority and deletes
+the row; new sessions cannot recover it. Already entered current-request values
+remain session-only until cleared. These actions are separate and clearly labeled.
+
+On storage failure the panel explains that the action could not complete and shows
+any still-stored values from a fresh read. Failed deletion must be retried after
+storage is repaired; it never claims deletion succeeded. Corrupt preference values
+are ignored. A missing preference table does not block the separate conversation;
+if the entire catalog/accounting database is corrupt, the existing recommendation
+recovery rules still apply. The session interface stays usable without saving.
 
 ## Allowed profile
 
@@ -63,8 +96,8 @@ from invoking save-click handlers or receiving the service/action at all.
 
 `get_preferences()` always reads current SQLite; it does not enable memory, mutate
 the current request, create a file, migrate storage, or retain a result cache.
-A new session can use its `saved` values as visible defaults once US-095 integrates
-them. Explicit request overrides must never call save implicitly.
+A new session uses its `saved` values as visible defaults. Explicit request
+overrides never call save implicitly.
 
 ## Results and failures
 
@@ -116,6 +149,8 @@ cannot read v9 directly. Retain the original until catalog recovery is verified.
 
 ```sh
 uv run --frozen pytest tests/test_preferences.py tests/test_catalog_repository.py tests/test_controller_storage.py tests/test_ranking_audit.py
+uv run --frozen pytest tests/test_preference_ui.py
+uv run --frozen python -m scripts.verify_preference_release
 make check
 ```
 
@@ -125,8 +160,13 @@ validation, session/replay/edit/reset authority, all-role capability denial,
 corrupt/missing/unavailable storage, failed writes/deletion/upgrade, preservation of
 all existing evidence/audit tables and preference-free backup/restore. Sentinel
 scans inspect generated database/backup bytes and captured logs; no exports or
-preference caches are created. These are storage/story checks, not a completed
-PRD 08 UI release or certification of prior genuine-data/policy releases.
+preference caches are created. The release verifier creates a temporary real
+schema-v9 database and starts a fresh app process for each of nine UI stages.
+It exports only fixed stage outcomes and platform/Python metadata, and removes
+temporary stores afterward. It never opens the operator's profile or exports
+widget values, child output, sensitive sentinels or raw exceptions. See the
+[executed acceptance report](reports/prd-08-preference-report.md); prior
+genuine-data/policy release certification remains separate.
 
 API references: [Python 3.12 SQLite transaction control](https://docs.python.org/3.12/library/sqlite3.html#transaction-control),
 [Pydantic model validation](https://docs.pydantic.dev/latest/concepts/models/),

@@ -67,6 +67,8 @@ for the local demonstration.
 [reviewed preference storage](../preference-storage.md) through the existing
 SQLite repository boundary with no new dependency/process/store. The save action
 is session-owned and outside every specialist role. Catalog backups intentionally
-omit preferences to prevent deleted values from returning during recovery. UI and
-full restart/default verification remain US-095. This evidence does not accept this
+omit preferences to prevent deleted values from returning during recovery. US-095
+integrates the existing Streamlit sidebar/form/conversation with the same service;
+fresh-process restart/default, override, deletion and privacy checks are recorded in
+the [PRD 08 report](../reports/prd-08-preference-report.md). This evidence does not accept this
 Proposed ADR or change the original product scope.

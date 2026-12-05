@@ -40,22 +40,31 @@ Defaults work without a `.env` file. To override local data paths, copy [.env.ex
 The [catalog storage API and recovery guide](docs/catalog-storage.md) covers explicit SQLite initialization, evidence persistence, migrations and backup/restore. The [local JSON import command](docs/catalog-import.md) loads validated batches with atomic writes and sanitized reports. The [catalog search and detail guide](docs/catalog-search.md) documents the private form, exact service filters, stable result ordering, evidence display, and empty/error recovery. The [release runbook](docs/catalog-release.md) combines them with the reviewed genuine seed and deterministic verifier. The [ingredient screening guide](docs/ingredient-screening.md) describes the synthetic-first evaluator and its provenance boundary.
 
 The form keeps its validated request, result, exclusions, preferences, and selected
-detail in the current Streamlit session. Clear removes them, and a new session starts
-empty. Ranking recomputes on each rerun and writes only an allowlisted public
+detail in the current Streamlit session. Clear removes them; a new session starts
+with only explicitly saved, visibly attributed defaults. Ranking recomputes on
+each rerun and writes only an allowlisted public
 score/version artifact to an existing migrated database. See the
 [shortlist and audit guide](docs/ranking-comparison.md) for migration and recovery.
 The app does not create or migrate the database, load
-product data, save preferences, put inputs in the URL, or start model/source
-connections without explicit analysis/refresh actions. Ranking makes no model calls.
+product data or put inputs in the URL. Preference saving requires an explicit
+reviewed save; model/source connections require analysis/refresh actions.
+Ranking makes no model calls.
 Hosted inference remains disabled. Streamlit is configured to listen on
 loopback only.
 
 The [preference storage guide](docs/preference-storage.md) describes schema v9,
 the strict three-field local profile and session-authorized save/get/delete service.
-The preferences panel and visible default reuse are the next increment; the current
-UI still saves no preferences. Catalog backups now omit preferences so recovery
+The sidebar starts with memory disabled on a fresh installation. Enable **Remember
+preferences on this device**, review INR/India/matte, natural or dewy, and click
+**Save reviewed preferences**. Enabling or editing alone saves nothing. Later
+sessions reuse and label these defaults in Form and Conversation; an explicit
+current finish changes only that request. **Clear current session** cancels work
+and removes private inputs/results while retaining saved preferences. **Delete
+saved preferences** or turning memory off removes the profile. Catalog backups omit preferences so recovery
 cannot restore deleted memory. Stop the app and run the existing explicit migration
-before using the new storage service.
+before using memory. Run `uv run --frozen python -m scripts.verify_preference_release`
+for the isolated fresh-process restart/deletion checks; see the
+[PRD 08 acceptance report](docs/reports/prd-08-preference-report.md).
 
 ## Development commands
 

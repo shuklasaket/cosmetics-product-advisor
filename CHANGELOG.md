@@ -12,6 +12,13 @@ has been delivered by this work.
 
 ### Added
 
+- Review, save, reuse, edit and delete the three allowed preferences from a local
+  sidebar. Attribute defaults in Form and Conversation, preserve explicit request
+  overrides, and separate private session clearing from memory deletion/disable.
+  Report storage failures truthfully and add fresh-process restart/privacy checks.
+  Uses the existing schema-v9 store without new settings or dependencies.
+  ([#95](https://github.com/shuklasaket/cosmetics-product-advisor/issues/95))
+
 - Store one reviewed local profile containing only INR, India and matte/natural/dewy
   finish through a session-authorized, one-use save action outside every role.
   Reject sensitive/unknown fields, preserve prior values on failure and support

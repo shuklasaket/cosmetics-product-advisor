@@ -6,6 +6,7 @@ from typing import Final
 import streamlit as st
 from pydantic import ValidationError
 
+from schemas.preferences import SavedPreferences
 from schemas.requirements import Preferences, UserRequirements
 from ui.explanations import clear_explanations
 
@@ -91,7 +92,7 @@ def _accept_validated_request(request: UserRequirements) -> None:
     st.session_state["search_dispatch_count"] = st.session_state.get("search_dispatch_count", 0) + 1
 
 
-def render_search_form() -> UserRequirements | None:
+def render_search_form(defaults: SavedPreferences | None = None) -> UserRequirements | None:
     """Render the inputs and return a newly validated request for one dispatch."""
     st.subheader("Find products")
     st.caption(
@@ -99,6 +100,14 @@ def render_search_form() -> UserRequirements | None:
         "Find products applies hard ingredient checks before ranking. "
         "The separate discovery list remains available for inspecting evidence."
     )
+    if defaults is not None:
+        st.session_state.setdefault("search_finish", defaults.preferred_product_finish)
+        st.caption(
+            f"Saved defaults from this device: {defaults.preferred_purchase_country} / "
+            f"{defaults.preferred_currency} / {defaults.preferred_product_finish}. "
+            "Your current finish can override the saved default; only a separate reviewed save "
+            "changes memory."
+        )
 
     with st.form("catalog_search"):
         category_label = st.segmented_control(

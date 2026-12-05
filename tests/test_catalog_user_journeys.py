@@ -103,7 +103,7 @@ def test_user_journey_finds_and_inspects_sourced_product(
     visible_text = [element.value for element in page.text]
     expected_attributions = {sources[item.source_id].attribution for item in observations}
     assert not page.exception
-    assert page.subheader[-1].value == "Product details"
+    assert any(s.value == "Product details" for s in page.subheader)
     assert product.name in visible_text
     assert expected_attributions.intersection(visible_text)
     assert any(link.label == "Open original HTTPS source" for link in page.link_button)

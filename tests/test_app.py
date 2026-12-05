@@ -175,7 +175,7 @@ def test_search_renders_ordered_entries_and_inspectable_detail_evidence() -> Non
     page.button(key="detail_alpha-a").click().run()
 
     assert not page.exception
-    assert page.subheader[-1].value == "Product details"
+    assert any(s.value == "Product details" for s in page.subheader)
     detail_text = [item.value for item in page.text]
     assert "Alpha" in detail_text
     assert "₹800.00" in detail_text
