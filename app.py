@@ -7,6 +7,7 @@ from repositories.catalog import CatalogRepository
 from schemas.settings import Settings
 from services.catalog_search import CatalogSearchService
 from ui.catalog_results import execute_search, render_catalog_results
+from ui.conversation import cancel_conversation, render_conversation
 from ui.explanations import clear_explanations
 from ui.ranking import render_ranking
 from ui.refresh_status import render_operator_status, session_refresh_service
@@ -21,6 +22,7 @@ def main() -> None:
     try:
         settings = Settings()
     except ValidationError:
+        cancel_conversation(st.session_state)
         clear_explanations(st.session_state)
         st.error(
             "Configuration is invalid. Check the documented ADVISOR_ settings in .env.example. "
@@ -28,6 +30,14 @@ def main() -> None:
         )
         st.stop()
 
+    mode = st.segmented_control(
+        "Recommendation input", ["Form", "Conversation"], default="Form", key="input_mode"
+    )
+    if mode == "Conversation":
+        with st.container():
+            render_conversation(settings)
+        return
+    cancel_conversation(st.session_state)
     service = CatalogSearchService(CatalogRepository(settings.database_path))
     request = render_search_form()
     if request is not None:

@@ -3,8 +3,8 @@
 [US-088](https://github.com/shuklasaket/cosmetics-product-advisor/issues/88)
 implements the service portion of [PRD 07](requirements/07-conversational-workflow.md).
 `RecommendationController` composes the existing services using LangGraph 1.2.25.
-The structured form remains available. Conversation widgets, the worker/execution
-panel and full installed-model/visual release journeys belong to US-089.
+The structured form remains available. [US-089's conversation UI](conversation-ui.md)
+adds a session-owned worker, execution panel and installed-model/visual release checks.
 
 ## Fixed protocol and authority
 
@@ -126,8 +126,8 @@ result = RecommendationController(settings).run(
 # A worker/UI consumes signal.result only while this request version remains current.
 ```
 
-The controller is opt-in service code; it does not automatically run on a form
-rerender. Roll back application code and restore the validated pre-v8 backup with
+The conversation dispatches only on explicit submitted turns; fragment/form
+rerenders do not start work. Roll back code and restore the validated pre-v8 backup with
 the application stopped; do not lower `user_version` by hand. Raw sensitive state
 cannot be recovered because it is never persisted.
 

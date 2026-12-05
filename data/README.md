@@ -4,6 +4,12 @@ Genuine consumer-facing records must have permitted use and traceable provenance
 
 ## Intake templates
 
+Conversation turns, drafts, exclusions and results live only in the current
+Streamlit session, with no history/checkpoint export. See the
+[conversation privacy and reset guide](../docs/conversation-ui.md). Frozen
+[synthetic acceptance cases](evaluation/README.md) must stay separate from genuine
+catalog evidence.
+
 The CSV files in [templates/](templates/) contain headers only; they are collection aids, not a loaded seed catalog or an implemented import API.
 
 | Template | Purpose |

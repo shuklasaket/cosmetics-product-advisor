@@ -1,5 +1,22 @@
 # Explanation acceptance fixtures
 
+## Conversation acceptance
+
+`conversation-v1.json` freezes five synthetic complete requests and six follow-up
+turns with controlled exact-quote responses. It reuses `explanations-v1.json` public
+fictional catalog/review/rule evidence and the fixed assessment time below. The
+five requests cover all supported skin types; shared catalog peers preserve the
+structured ranking mean. This is acceptance test data, never genuine shopper data.
+
+Run `uv run --frozen python -m scripts.verify_conversation_release` for controlled
+offline replay, or add `--live-model qwen3:4b` for an installed local-model replay.
+Both reports include SHA-256 identities and redacted outcomes; the live replay
+must derive real extraction artifacts, never substitute the recorded quote map.
+Optional `--database PATH` reads genuine catalog evidence with fixed synthetic
+requirements. See [PRD 07 report](../../docs/reports/prd-07-conversation-report.md).
+
+## Explanation evidence
+
 `explanations-v1.json` is **synthetic**, frozen as `explanation-acceptance-v1`.
 All products, manufacturer claims, review observations and rule cases are fictional
 test vectors, generated from the existing synthetic acceptance builders. They are

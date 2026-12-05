@@ -62,6 +62,33 @@ def test_ac3_fixed_quote_dispatch_then_python_validation(tmp_path):
     assert ModelUsageRepository(database).read(run.run_id) == run.attempts
 
 
+def test_invented_budget_digit_requires_bounded_exact_repair_and_legacy_usage_reads(tmp_path):
+    attempts = []
+
+    def handler(req):
+        attempts.append(req)
+        return response(
+            {
+                "category": "sunscreen",
+                "skin_type": "normal",
+                "budget_inr": "1201" if len(attempts) == 1 else "INR 1200",
+            }
+        )
+
+    service, database = runner(tmp_path, handler)
+    run = service.interpret(
+        "I need sunscreen for normal skin. My maximum is INR 1200.", authorize_repair=True
+    )
+    assert [a.outcome for a in run.attempts] == ["invalid_output", "validated"]
+    assert run.result.requirements.budget_paise == 120000
+    assert len(attempts) == 2
+    assert all(a.prompt_version == "intake-extraction-v2" for a in run.attempts)
+    legacy = run.attempts[0].model_copy(update={"prompt_version": "intake-extraction-v1"})
+    ledger = ModelUsageRepository(database)
+    ledger.save(legacy)
+    assert ledger.read(run.run_id)[0] == legacy
+
+
 def test_ac4_cancel_during_call_denies_late_publication_and_repair(tmp_path):
     cancelled = False
     calls = []

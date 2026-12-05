@@ -107,7 +107,7 @@ class IntakeAttempt(Contract):
     model: Annotated[str, Field(min_length=1, max_length=128)]
     role: Literal["intake-and-clarification"] = "intake-and-clarification"
     protocol_version: Literal["intake-quotes-v1"] = "intake-quotes-v1"
-    prompt_version: Literal["intake-extraction-v1"] = "intake-extraction-v1"
+    prompt_version: Literal["intake-extraction-v1", "intake-extraction-v2"] = "intake-extraction-v2"
     schema_version: Literal["intake-candidate-v1"] = "intake-candidate-v1"
     started_at: str
     duration_ms: Count
