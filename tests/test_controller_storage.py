@@ -22,6 +22,8 @@ def test_v7_to_v8_preserves_data_and_recovers_failed_migration(tmp_path, monkeyp
     attempts = ModelUsageRepository(database).read(first.run_id)
     with storage.connection(database) as con:
         caches = con.execute("SELECT * FROM review_extractions").fetchall()
+        # Recreate an actual v7 layout, including removal of later PRD 08 storage.
+        con.execute("DROP TABLE local_preferences")
         con.execute("DROP TABLE controller_events")
         con.execute("PRAGMA user_version = 7")
     migrations = storage.MIGRATIONS

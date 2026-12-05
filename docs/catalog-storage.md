@@ -32,7 +32,7 @@ existing database (`mode=rw`). Missing, inaccessible, corrupt, unsupported, or
 inconsistent storage raises a fixed `CatalogStorageError`. Display its message
 without logging exception context, SQL, or record payloads.
 
-Schema v8 uses `PRAGMA application_id = 0x43504131` and `PRAGMA user_version = 8`.
+Schema v9 uses `PRAGMA application_id = 0x43504131` and `PRAGMA user_version = 9`.
 Version 1 contains the PRD 01 catalog tables; version 2 adds the PRD 02
 [`approved_sources` registry](approved-source-registry.md) without rewriting catalog
 records. Version 3 adds reviewed variant mappings and append-only refresh outcomes;
@@ -43,6 +43,9 @@ cache entries. Version 7 adds content-addressed `ranking_audits`, accepting only
 the `RankingAudit` score/version contract, with no private request or withholding details.
 Version 8 adds the redacted [controller event ledger](recommendation-controller.md)
 without changing catalog, review, extraction, usage or score records.
+Version 9 adds the three-column [reviewed local profile](preference-storage.md)
+outside all role capabilities. There is no preferences panel yet; saving requires
+the trusted session action service. Requests remain forbidden in persistence.
 A valid older database receives a validated backup
 before the upgrade transaction.
 Only an empty, unversioned database can be initialized. Nonempty unversioned,
@@ -109,7 +112,10 @@ Foreign keys are enabled on every connection. No database/source data enters log
 Stop all application/import processes before migration, backup, or restoration.
 A forward upgrade first validates the old catalog and uses SQLite's backup API
 (including committed journal contents) to write a unique backup under
-`DATABASE_NAME.backups/vVERSION-UUID.db` beside the database. A backup error stops
+`DATABASE_NAME.backups/vVERSION-UUID.db` beside the database. App-managed backups omit saved preferences: the helper removes the profile from
+an in-memory snapshot before writing any backup file. Active preferences remain
+unchanged; restored catalogs require a new reviewed preference save. This prevents
+deleted/disabled memory from returning through catalog recovery. A backup error stops
 the upgrade. Initial empty initialization has no prior catalog to back up. Failed
 DDL/version changes roll back; the pre-upgrade backup remains available. Do not
 remove the database or journals after an error; first inspect using the matching

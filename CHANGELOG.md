@@ -12,6 +12,14 @@ has been delivered by this work.
 
 ### Added
 
+- Store one reviewed local profile containing only INR, India and matte/natural/dewy
+  finish through a session-authorized, one-use save action outside every role.
+  Reject sensitive/unknown fields, preserve prior values on failure and support
+  deletion with truthful corrupt/unavailable status. Requires explicit schema-v9
+  migration; catalog backups omit preferences to prevent deletion replay.
+  Preferences panel and default reuse follow separately.
+  ([#94](https://github.com/shuklasaket/cosmetics-product-advisor/issues/94))
+
 - Converse privately with the five-role controller, correct requirements, ask for
   cheaper options, inspect actual execution/coverage and cancel or reset without
   waiting for inference. Suppress obsolete results, keep the form available and

@@ -50,6 +50,13 @@ connections without explicit analysis/refresh actions. Ranking makes no model ca
 Hosted inference remains disabled. Streamlit is configured to listen on
 loopback only.
 
+The [preference storage guide](docs/preference-storage.md) describes schema v9,
+the strict three-field local profile and session-authorized save/get/delete service.
+The preferences panel and visible default reuse are the next increment; the current
+UI still saves no preferences. Catalog backups now omit preferences so recovery
+cannot restore deleted memory. Stop the app and run the existing explicit migration
+before using the new storage service.
+
 ## Development commands
 
 | Command | Purpose |
