@@ -115,3 +115,17 @@ The supported MVP is single-user and local. Each PRD adds a usable increment wit
 its own acceptance evidence. An implementation PR does not certify every release gate.
 
 Local review extraction: see the [Ollama setup and bounded analysis guide](docs/review-analysis.md).
+
+## Usage reports and reproducible demonstration
+
+Select **Usage** in the running app to inspect actual model attempts, partial token totals,
+controller transitions and a redacted JSON download. Local API cost is $0; device cost is
+unmeasured. See [usage reporting](docs/usage-reporting.md).
+
+Run `uv run --frozen python -m scripts.verify_usage_release` for the frozen offline pack;
+opt into an already installed model with `--live-model qwen3:4b`. The separate
+`uv run --frozen streamlit run evaluation_demo.py --server.address 127.0.0.1` entry uses
+explicitly fictional evidence and a disposable database, preserving the normal catalog.
+See [startup/evaluation/recovery](docs/evaluation.md), the
+[11-minute demo](docs/demo-guide.md), [project overview](docs/project-overview.md), and
+[executed report](docs/reports/prd-09-usage-report.md).

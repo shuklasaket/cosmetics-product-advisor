@@ -72,3 +72,13 @@ integrates the existing Streamlit sidebar/form/conversation with the same servic
 fresh-process restart/default, override, deletion and privacy checks are recorded in
 the [PRD 08 report](../reports/prd-08-preference-report.md). This evidence does not accept this
 Proposed ADR or change the original product scope.
+
+## PRD 09 implementation evidence
+
+US-099/100 aggregate existing redacted attempt/controller records, expose a local
+usage/export view and execute a frozen seven-case replay plus cold/warm review-cache
+A/B. No new role, provider, schema or persistent private state is required. The
+[usage guide](../usage-reporting.md), [evaluation guide](../evaluation.md) and
+[executed report](../reports/prd-09-usage-report.md) record the implemented boundary.
+This evidence does not change this ADR's Proposed status or certify prior genuine
+catalog/review/rule release gates.

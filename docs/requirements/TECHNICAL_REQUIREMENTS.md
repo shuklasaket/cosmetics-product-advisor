@@ -258,3 +258,14 @@ Controls apply when their capability first ships, even when a later release adds
 | Optional hosted provider/task policy, dated rates, token bounds | Engineering/product; before any paid dispatch is enabled |
 
 Unresolved inputs do not authorize fabricated data, unsupported compatibility claims, a broader market, persistent sensitive memory, or an automatic paid fallback.
+
+## PRD 09 implemented reporting boundary
+
+US-099/100 consume schema-v9 redacted attempts/controller events without a migration.
+`redacted-run-v1` exports explicit public identifiers, versions, usage/validation and
+redacted constraint-publication outcomes. Current session selection metadata is not
+reconstructed from historical private state. Pending reservations, missing measurements
+or controller/dispatch mismatches prevent complete token totals. Cache reuse adds no
+model call; local API expenditure is $0 and device cost unmeasured. Hosted dispatch
+and its conditional TR-26 ledger remain disabled. See [usage contracts](../usage-reporting.md),
+[frozen replay](../evaluation.md) and [executed evidence](../reports/prd-09-usage-report.md).

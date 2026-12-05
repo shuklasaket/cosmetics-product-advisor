@@ -102,3 +102,11 @@ storage, not this repository. These sequence diagrams do not require Graphviz.
 Review each diagram for clipped text and truthful `alt`/`opt` conditions before
 running `make docs` and `make check`. The numeric limits shown in source documents
 remain proposed until the corresponding release validates them.
+
+## Usage reporting after execution
+
+After a controller run, the Usage view reads existing redacted attempts/transitions
+and the current session's validated publication metadata. It never re-enters the role
+chain or grants a model capability. A browser download contains only the typed report
+allowlist. Historical request-specific metadata remains unknown after session clear;
+there is no new persistence flow. See [usage reporting](../usage-reporting.md).
