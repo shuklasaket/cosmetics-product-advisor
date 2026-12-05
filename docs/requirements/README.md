@@ -1,6 +1,6 @@
 # AI Cosmetic Product Advisor — PRD Index
 
-Status: PRD 01 delivered; PRD 02 review-ready pending user merge; PRDs 03–09 planned · Updated: 26 November 2026
+Status: PRD 01 delivered; PRD 02–08 implementations merged with release evidence tracked separately; PRD 09 in review · Updated: 5 December 2026
 
 These PRDs turn the supplied technical report into nine small, cumulative product releases. Each release adds a usable screen or workflow to the same application and includes a deployment boundary and observable acceptance checks. The documents contain requirements, not user stories or an implementation backlog.
 
@@ -56,13 +56,15 @@ Recommended order is 01 through 09. Releases 03 and 04 can be developed independ
 
 ## Delivery baseline and remaining path
 
-| Boundary | Verified repository baseline | Next work |
+| Boundary | Verified repository baseline | Acceptance / next work |
 | --- | --- | --- |
-| PRD 01 | The genuine ten-product catalog, search/detail UI, SQLite evidence import, and offline release checks are implemented; see the [release report](../reports/prd-01-catalog-release-report.md). | Preserve the existing contracts and regression checks. |
-| PRD 02 | The approved-source registry, bounded Open Beauty Facts adapter, transactional evidence merge, manual refresh UI, conflict/freshness policy, 25-product reviewed India catalog, and five payload-free reviewed mapping/outcome records are verified in PR #60; see the [source contract guide](../approved-source-registry.md) and [release report](../reports/prd-02-catalog-release-report.md). | Await user review and merge, then preserve source, freshness, conflict, and last-valid-catalog boundaries for later releases. |
-| PRDs 03–04 | No ingredient screen or review-model analysis is claimed here. | Add typed screening and review-evidence roles behind the same small verified rule dataset and permitted review sample path, each with an inspectable product-detail view. |
-| PRDs 05–06 | No recommendation ranking or generated explanation is claimed here. | Add deterministic policy/ranking and constrained explanation roles, retaining a factual fallback and evidence checks. |
-| PRDs 07–09 | No graph, persistent preferences, or final usage/evaluation view is claimed here. | Compose exactly five fixed roles under one controller, add the three-field opt-in store outside those roles, then expose role-attributed usage and run the final replay pack. |
+| PRD 01 | Sourced ten-product catalog, search/detail UI, transactional SQLite import and offline release checks; [report](../reports/prd-01-catalog-release-report.md). | Preserve verified catalog contracts. |
+| PRD 02 | Source registry, bounded Open Beauty Facts adapter, transactional merge, manual refresh, conflict/freshness and expanded catalog implementations are in the merged baseline. | Genuine source/data release acceptance remains tracked in parent #33 and story #35; software implementation is not renewed evidence. |
+| PRDs 03–04 | Deterministic ingredient/exclusion screening, bounded local review analysis, validated extraction cache and coverage UI are merged. | Authoritative policy approval and permitted genuine review/source evidence remain separate release gates in parents #55/#63. |
+| PRDs 05–06 | Hard eligibility, versioned decimal ranking/comparison and grounded explanation cards with bounded local generation/factual fallback are merged. | Preserve determinism and claim support; earlier evidence gates and final acceptance remain in parents #72/#79 and stories #75/#84. |
+| PRD 07 | Typed five-role controller, private intake/corrections, responsive conversation/progress/cancellation are merged through PR #92; [report](../reports/prd-07-conversation-report.md). | All three implementation stories are Done; parent #86 retains integrated genuine evidence limitations. |
+| PRD 08 | Reviewed three-field local preference storage, attributed restart defaults, edit/delete/disable and separate session clear merged through PR #97 (`aa3d7b7`); [report](../reports/prd-08-preference-report.md). | Parent #93 and stories #94/#95 accepted after verified maintainer merges and full MEM checks. |
+| PRD 09 | US-099/100 add the Usage/report download, seven-case frozen replay, measured A/B, isolated demo and guides in one maintainer-requested PR; [report](../reports/prd-09-usage-report.md). | Keep both stories In review until the maintainer merges. Synthetic replay does not certify prior genuine-data/policy release gates. |
 
 Use the existing catalog repository, request schema, and source contracts as the starting
 point. Add a table, service, adapter, or dependency only when the next PRD needs it.

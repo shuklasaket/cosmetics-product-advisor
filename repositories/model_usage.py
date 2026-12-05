@@ -4,7 +4,7 @@ import json
 import sqlite3
 from pathlib import Path
 
-from repositories.catalog import SCHEMA_VERSION, _version, connection
+from repositories.catalog import SCHEMA_VERSION, CatalogStorageError, _version, connection
 from schemas.explanation_generation import ExplanationAttempt
 from schemas.intake import IntakeAttempt
 from schemas.review_analysis import ModelAttempt
@@ -40,7 +40,7 @@ class ModelUsageRepository:
                     "ON CONFLICT(attempt_id) DO UPDATE SET payload=excluded.payload",
                     (value.attempt_id, value.model_dump_json()),
                 )
-        except (sqlite3.Error, OSError, ValueError):
+        except (sqlite3.Error, OSError, ValueError, CatalogStorageError):
             raise UsageStorageError(
                 "Usage recording unavailable. Local analysis stopped."
             ) from None
@@ -57,7 +57,27 @@ class ModelUsageRepository:
                         (run_id,),
                     )
                 )
-        except (sqlite3.Error, OSError, ValueError):
+        except (sqlite3.Error, OSError, ValueError, CatalogStorageError):
             raise UsageStorageError(
                 "Usage history unavailable. Keep the database for recovery."
             ) from None
+
+    def recent_runs(self) -> tuple[str, ...]:
+        """Bounded identifiers only, including controller runs that made no model calls."""
+        from pydantic import TypeAdapter
+
+        from schemas.common import Identifier
+
+        try:
+            with connection(self.path, readonly=True) as con:
+                rows = con.execute(
+                    "SELECT run_id, MAX(position) FROM ("
+                    "SELECT json_extract(payload, '$.run_id') AS run_id, rowid AS position "
+                    "FROM model_attempts UNION ALL "
+                    "SELECT json_extract(payload, '$.run_id'), rowid FROM controller_events"
+                    ") GROUP BY run_id ORDER BY MAX(position) DESC, run_id LIMIT 50"
+                )
+                adapter = TypeAdapter(Identifier)
+                return tuple(adapter.validate_python(row[0]) for row in rows)
+        except (sqlite3.Error, OSError, ValueError, CatalogStorageError):
+            raise UsageStorageError("Usage history unavailable. Check database recovery.") from None

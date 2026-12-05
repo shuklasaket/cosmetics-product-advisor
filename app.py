@@ -13,6 +13,7 @@ from ui.preferences import render_preferences
 from ui.ranking import render_ranking
 from ui.refresh_status import render_operator_status, session_refresh_service
 from ui.search_form import render_search_form
+from ui.usage_reporting import render_usage
 
 
 def main() -> None:
@@ -33,8 +34,11 @@ def main() -> None:
 
     preferences = render_preferences(settings)
     mode = st.segmented_control(
-        "Recommendation input", ["Form", "Conversation"], default="Form", key="input_mode"
+        "Recommendation input", ["Form", "Conversation", "Usage"], default="Form", key="input_mode"
     )
+    if mode == "Usage":
+        render_usage(settings)
+        return
     if mode == "Conversation":
         with st.container():
             render_conversation(settings)

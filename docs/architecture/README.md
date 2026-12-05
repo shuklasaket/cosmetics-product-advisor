@@ -92,3 +92,14 @@ Edit `cosmetic-advisor-architecture.drawio` as the source. The
 same layout, inspect the preview for clipping and misleading arrows, then run `make
 docs` and `make check`. The `.puml` files are editable sources for the sequence diagrams.
 Keep diagram changes aligned with the PRDs and technical requirements.
+
+## PRD 09 reporting and replay
+
+The Usage view now reads the existing redacted attempt/controller repositories and
+builds a typed, allowlisted JSON download. Consumer selection/version metadata is read
+only from the current session result; historical private requests are not reconstructed.
+No new database, schema, checkpoint, runtime role or provider is introduced. The existing
+UI → service → repository topology and five-role sequence diagrams therefore remain
+accurate. See [report contracts](../usage-reporting.md) and
+[frozen replay/demo](../evaluation.md). The separate `evaluation_demo.py` entry isolates
+fictional evidence and a frozen clock from production `app.py`.
