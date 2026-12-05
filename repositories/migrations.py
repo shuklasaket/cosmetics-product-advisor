@@ -221,6 +221,16 @@ SCHEMA_V8 = (
     "CREATE INDEX controller_run_idx ON controller_events(json_extract(payload, '$.run_id'))",
 )
 
+SCHEMA_V9 = (
+    """CREATE TABLE local_preferences (
+        profile_id INTEGER PRIMARY KEY CHECK(profile_id = 1),
+        preferred_currency TEXT NOT NULL CHECK(preferred_currency = 'INR'),
+        preferred_purchase_country TEXT NOT NULL CHECK(preferred_purchase_country = 'India'),
+        preferred_product_finish TEXT NOT NULL
+            CHECK(preferred_product_finish IN ('matte','natural','dewy'))
+    )""",
+)
+
 MIGRATIONS: tuple[tuple[str, ...], ...] = (
     SCHEMA_V1,
     SCHEMA_V2,
@@ -230,4 +240,5 @@ MIGRATIONS: tuple[tuple[str, ...], ...] = (
     SCHEMA_V6,
     SCHEMA_V7,
     SCHEMA_V8,
+    SCHEMA_V9,
 )

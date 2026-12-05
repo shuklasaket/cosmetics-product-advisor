@@ -3,7 +3,7 @@
 import json
 import sqlite3
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from pathlib import Path
 from uuid import uuid4
 
@@ -77,8 +77,17 @@ def _backup(con: sqlite3.Connection, path: Path) -> Path:
     destination = (
         directory / f"v{con.execute('PRAGMA user_version').fetchone()[0]}-{uuid4().hex}.db"
     )
-    with connection(destination, create=True) as target:
-        con.backup(target)
+    # Redact in memory before any backup file is written. Catalog recovery must
+    # never resurrect preferences after the user deletes or disables memory.
+    with closing(sqlite3.connect(":memory:", autocommit=True)) as snapshot:
+        con.backup(snapshot)
+        if snapshot.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='local_preferences'"
+        ).fetchone():
+            snapshot.execute("PRAGMA secure_delete=ON")
+            snapshot.execute("DELETE FROM local_preferences")
+        with connection(destination, create=True) as target:
+            snapshot.backup(target)
     return destination
 
 

@@ -79,3 +79,10 @@ Generated databases, journals and backup directories must remain uncommitted.
 The [recommendation controller](../docs/recommendation-controller.md) adds schema-v8
 redacted stage/counter events only. Request payloads, conversations, budgets,
 exclusions and raw graph checkpoints remain forbidden in persistent stores.
+
+
+Schema v9 adds one [reviewed local preference profile](../docs/preference-storage.md)
+with only INR, India and matte/natural/dewy finish. Only an explicit session-recorded
+reviewed save action may write it; roles have no preference tools. App-managed
+catalog backups omit this profile to prevent deletion replay. All other personal
+inputs remain session-only. The preferences UI/release checks follow separately.

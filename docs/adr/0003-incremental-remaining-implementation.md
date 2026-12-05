@@ -59,3 +59,14 @@ for the local demonstration.
 - [PRD index and remaining path](../requirements/README.md#delivery-baseline-and-remaining-path)
 - [Technical requirements](../requirements/TECHNICAL_REQUIREMENTS.md)
 - [Architecture diagram](../architecture/cosmetic-advisor-architecture.drawio)
+
+
+## PRD 08 implementation evidence
+
+[US-094](https://github.com/shuklasaket/cosmetics-product-advisor/issues/94) adds
+[reviewed preference storage](../preference-storage.md) through the existing
+SQLite repository boundary with no new dependency/process/store. The save action
+is session-owned and outside every specialist role. Catalog backups intentionally
+omit preferences to prevent deleted values from returning during recovery. UI and
+full restart/default verification remain US-095. This evidence does not accept this
+Proposed ADR or change the original product scope.

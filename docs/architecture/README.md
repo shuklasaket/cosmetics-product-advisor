@@ -69,6 +69,13 @@ publication. The daemon stays in the existing Streamlit process; no new store,
 service, role or topology is introduced. Earlier data/policy release gates remain
 open as recorded in the [PRD 07 report](../reports/prd-07-conversation-report.md).
 
+The [preference storage service](../preference-storage.md) now adds the schema-v9
+single profile inside the same SQLite boundary. An explicit session-recorded save
+action authorizes only three reviewed fields; all role grants continue to deny
+preference operations. Catalog backups strip this profile before writing to disk.
+Preference UI/default reuse follows in US-095. No process, role, store or diagram
+topology changes are needed.
+
 ## Interaction sequences
 
 The [PlantUML sequence guide](sequences.md) retains detailed planned paths for

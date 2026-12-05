@@ -135,7 +135,12 @@ screening, ranking, and preference operations as typed Python calls when their P
 need them. The five roles use only their statically allocated calls through thin nodes,
 with validated arguments, results, and controller-owned run context. Keep preference
 saving tied to a controller-issued confirmation of an actual reviewed user action and
-outside every role capability set. A REST API, MCP server, generic tool registry, and
+outside every role capability set. The implemented
+[preference storage boundary](../preference-storage.md) uses one-use in-memory
+save-action identities bound to reviewed INR/India/matte, natural or dewy values;
+its UI/default integration follows in US-095. App-managed catalog backups exclude
+preferences, including pre-upgrade copies, so recovery cannot undo deletion.
+A REST API, MCP server, generic tool registry, and
 dynamic model-selected dispatch are unnecessary.
 
 **TR-11 — Retrieval contract.** The first live adapter is Open Beauty Facts; official brand evidence and a permitted retailer/review dataset may be imported manually. Resolve approved external IDs to catalog variants before accepting facts. Validate payloads, source references, and allowed reuse; missing fields remain missing. Enforce approved destinations on initial requests and redirects. Do not follow URLs suggested by retrieved text or a model.
