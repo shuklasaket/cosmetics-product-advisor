@@ -231,6 +231,11 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Changed
 
+- Align the isolated synthetic demo's post-generation configuration so validated
+  explanations publish; preserve production freshness checks and add native Mac
+  citation/fallback acceptance evidence
+  ([US-084](https://github.com/shuklasaket/cosmetics-product-advisor/issues/84)).
+
 - Rechecked all ten original India catalog products with append-only source and fact
   history. Selected regular prices now reflect ₹449 for Aqualogica Glow+ Dewy 50 g
   and ₹395 for Re'equil Ceramide & Hyaluronic Acid 100 g. The maintainer confirmed
@@ -284,10 +289,3 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
   ([#2](https://github.com/shuklasaket/cosmetics-product-advisor/pull/2))
 - Updated the CI uv setup action from 9.0.0 to 10.3.0.
   ([#1](https://github.com/shuklasaket/cosmetics-product-advisor/pull/1))
-
-### Fixed
-
-- Keep the isolated synthetic demo's post-generation configuration consistent so
-  validated explanations publish without changing production freshness checks; add
-  native Mac citation/fallback acceptance evidence
-  ([US-084](https://github.com/shuklasaket/cosmetics-product-advisor/issues/84)).
