@@ -12,10 +12,6 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Added
 
-- Verify five distinct approved-source fetch/cache journeys with stored provenance,
-  unchanged selections and actual Mac acceptance evidence
-  ([US-035](https://github.com/shuklasaket/cosmetics-product-advisor/issues/35)).
-
 - Inspect role-attributed local model usage, explicit partial/unknown totals, cache
   coverage and redacted JSON run reports without retaining consumer inputs
   ([US-099](https://github.com/shuklasaket/cosmetics-product-advisor/issues/99)).
@@ -292,4 +288,6 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 ### Fixed
 
 - Use populated default Open Beauty Facts text when localized fields are empty,
-  retaining exact formulation review ([#35](https://github.com/shuklasaket/cosmetics-product-advisor/issues/35)).
+  retaining exact formulation review. Add five-product live/cache provenance and
+  unchanged-selection verification with dated Mac evidence
+  ([US-035](https://github.com/shuklasaket/cosmetics-product-advisor/issues/35)).
