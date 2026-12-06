@@ -236,6 +236,11 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Changed
 
+- Align the isolated synthetic demo's post-generation configuration so validated
+  explanations publish; preserve production freshness checks and add native Mac
+  citation/fallback acceptance evidence
+  ([US-084](https://github.com/shuklasaket/cosmetics-product-advisor/issues/84)).
+
 - Rechecked all ten original India catalog products with append-only source and fact
   history. Selected regular prices now reflect ₹449 for Aqualogica Glow+ Dewy 50 g
   and ₹395 for Re'equil Ceramide & Hyaluronic Acid 100 g. The maintainer confirmed

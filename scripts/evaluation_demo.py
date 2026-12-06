@@ -53,6 +53,8 @@ def demo_main() -> None:
     # app.py always uses real time, reviewed rules and the configured user database.
     with (
         patch("app.Settings", return_value=settings),
+        # Post-generation freshness must compare the same isolated configuration.
+        patch("ui.ranking.Settings", return_value=settings),
         patch("ui.ranking.assessment_time", return_value=assessed),
         patch("ui.ranking.RULE_MANIFEST_PATH", rule_path),
         patch("ui.conversation.load_rules", return_value=rules),
