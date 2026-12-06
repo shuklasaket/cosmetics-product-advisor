@@ -1,4 +1,20 @@
-# Explanation acceptance fixtures
+# Frozen evaluation packs
+
+## Usage and final demonstration
+
+`usage-v1.json` is project-authored fictional public test evidence, reusable with this
+repository, not genuine reviews or regulatory rules. It freezes four product variants,
+two review IDs, a fixed assessment time and seven separately labeled synthetic profiles.
+It extends the explanation fixture with a moisturiser and exclusion/edge cases; no source
+collection or date renewal is implied. The runner reports its SHA-256 and actual pass/fail.
+
+Run `uv run --frozen python -m scripts.verify_usage_release`; add `--live-model qwen3:4b`
+only to explicitly measure an already installed local model. Both arms use identical
+review IDs, include cold summary creation and validate warm reuse. Offline token counts
+are controlled response values, never measured savings. See [evaluation](../../docs/evaluation.md)
+and [dated evidence](../../docs/reports/prd-09-usage-report.md). The separate synthetic
+Streamlit entry point and 11-minute demo never use the consumer database.
+
 
 ## Conversation acceptance
 

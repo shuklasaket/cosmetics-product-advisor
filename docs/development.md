@@ -1,8 +1,10 @@
 # Development readiness and completion
 
 This guide governs implementation of the [nine PRDs](requirements/README.md).
-PRD 01 has a verified catalog release, and the first PRD 02 source contracts are
-implemented. See the PRD index for the current baseline and remaining plan.
+PRD 01 has a verified catalog release; PRD 02–08 implementation increments are
+merged, with genuine source/policy release acceptance tracked separately. PRD 09
+reporting and evaluation are review-ready. See the PRD index for the current
+baseline and remaining acceptance boundaries.
 
 ## Before a PRD starts
 

@@ -7,10 +7,17 @@ Notable product and development-workflow changes are recorded here using the
 ## Unreleased
 
 No tagged or published releases have been recorded. The entries below describe the
-requirements, development foundation, and repository workflow; no PRD feature release
-has been delivered by this work.
+implemented capabilities, requirements, and development workflow. PRD acceptance
+evidence and genuine-data limitations remain recorded separately; no versioned release is implied.
 
 ### Added
+
+- Inspect role-attributed local model usage, explicit partial/unknown totals, cache
+  coverage and redacted JSON run reports without retaining consumer inputs
+  ([US-099](https://github.com/shuklasaket/cosmetics-product-advisor/issues/99)).
+- Rerun seven frozen evaluation scenarios and measured raw/cache A/B, with an isolated
+  synthetic demo, startup/recovery guide, project overview and timed demonstration
+  ([US-100](https://github.com/shuklasaket/cosmetics-product-advisor/issues/100)).
 
 - Review, save, reuse, edit and delete the three allowed preferences from a local
   sidebar. Attribute defaults in Form and Conversation, preserve explicit request
