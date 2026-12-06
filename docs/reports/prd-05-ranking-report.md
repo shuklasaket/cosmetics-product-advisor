@@ -83,3 +83,105 @@ review dataset.
 The parent PRD remains open. Keep this story In review for the maintainer; do not
 mark Done solely from the integration checks. Follow the
 [rollout and recovery guide](../ranking-comparison.md) before upgrading an existing database.
+
+## Acceptance recheck — 6 December 2026
+
+The prior implementation PR #78 was maintainer-merged as `554522e`. This follow-up
+resolves the genuine-positive, policy-review preparation and browser-evidence gaps
+against current `origin/main` (`22732d7`). It retains all five story ACs and the
+frozen policy. The final acceptance PR remains open for maintainer review and merge.
+
+### Current permitted genuine evidence
+
+A bounded manual recheck of two **existing** exact 50 ml Foxtale variants, under
+the existing factual-only source policy, is committed as the incremental
+[`catalog-recheck-20261206.json`](../../data/seed/catalog-recheck-20261206.json).
+The [seed guide](../../data/seed/README.md#bounded-ranking-recheck--6-december-2026)
+records the exact official pages, main price panels, pack and review timestamp.
+Ten new observations cover regular price, India cart availability, full declared
+ingredients/completeness, and the typed manufacturer skin-type claim. No ratings,
+review text/counts, marketing claims or new products are collected. Historical
+observations/dates remain unchanged. Every source retains permission/attribution.
+
+A fresh schema-v9 database loaded the original 25 products, then the incremental
+batch with explicit resolution approval: 52 accepted rows, 30 unchanged records,
+four changed selections, zero rejected/unresolved. Replay is unchanged. The base
+seed and other 23 variants are not silently renewed. This is dated evidence and
+expires under the unchanged freshness policy.
+
+The actual read-only fixed-example verifier ran at **05:23:21 UTC / 10:53:21 IST**:
+
+| Published example | Genuine shortlist | Exact unrounded total | Excluded / verification |
+| --- | --- | --- | --- |
+| Oily sunscreen ₹800 | Foxtale Glow 50 ml, regular ₹375 | 62.9687500 | 14 / 10 |
+| Dry moisturiser ₹600 | Foxtale Hydrating Ceramide 50 ml, regular ₹335 | 61.625 | 15 / 9 |
+| Sensitive sunscreen ₹800 with Parfum exclusion | 0; unresolved exclusion checks withheld | N/A | 14 / 11 |
+| Zero budget / fewer-than-three boundary | 0; no padded candidates | N/A | 25 / 0 |
+
+The explicit Niacinamide exclusion separately excludes the genuine Glow candidate.
+Both positive examples have S=100 from a labeled manufacturer claim, R=0 with no
+compatible review/rating data, I=100 from current complete declarations, and P from
+the fixed formula. Sunscreen P=53.125; moisturiser P=44.166666… under the recorded
+50-digit Decimal context. Repeated unchanged inputs produce byte-equivalent numeric
+fields/order. At eight days beyond the fixed review date both examples are withheld;
+no live application clock is frozen to retain eligibility.
+
+### Policy assessment and review ownership
+
+The [parameter-by-parameter review](prd-05-policy-review.md) checks RNK-01–07 against
+the exact `.35S + .30R + .20I + .15P` baseline, smoothing/coverage/zero-budget rules,
+hard-eligibility precedence, neutrality, provenance and privacy. Engineering
+recommends accepting the unchanged **uncalibrated comparative demo baseline**. This
+is the concrete policy decision included in the maintainer's final PR review; no
+maintainer approval, calibrated quality or clinical suitability is fabricated.
+The runtime policy/version/caveats remain unchanged.
+
+Genuine full-review-dataset and earlier-PRD certification remain with their parents.
+This story does not expand review rights or require invention of missing reviews;
+its required unavailable-review path is exercised explicitly with R=0 and unknown
+benefits/drawbacks/counts. Synthetic validated-review tests establish integration
+behavior separately from that genuine fallback demonstration.
+
+### Actual Mac visual journeys
+
+Apple M1 MacBookPro17,1 / 8 GiB / macOS 26.5.2 / Python 3.12.15 / Streamlit 1.66.0;
+real Chrome, local `127.0.0.1:8541`, actual current time and the genuine database.
+The 500-pixel window shows the single-result disclosure, sourced price/date/pack,
+manufacturer origin, unknown ratings/counts, analyzed 0 / R=0, ingredient/rule
+limitations and numeric components. The side-by-side table exposes the same fields
+with its native horizontal scrolling/fullscreen controls. No extra model request
+was made by ranking, comparison or reruns; AI generation remained unrequested.
+The dry/moisturiser journey, zero-result editing and Clear were inspected separately.
+
+![Actual genuine numeric score and manufacturer-origin limitation](assets/us075-score.png)
+
+![Actual side-by-side comparison](assets/us075-comparison.png)
+
+![Actual unavailable-review factual fallback](assets/us075-ranking.png)
+
+### Final AC evidence
+
+| Criterion | Rechecked evidence |
+| --- | --- |
+| AC-1 | Existing AppTest 0/1/2/3/5 vectors; real one-result examples, zero and exclusion paths; separate withheld/verification groups. |
+| AC-2 | Genuine source/price/date/pack/claim/rule/components and unknown reviews in real Chrome cards/table; synthetic validated mixed-review AppTests remain separate. |
+| AC-3 | Genuine dated expiry and Niacinamide exclusion integration; existing input/catalog/review/rule/policy/time/clear/failure suites; no ranking model dispatch. |
+| AC-4 | Existing real temporary SQLite allowlist/migration/recovery/privacy suite; no new persistence authority or schema. |
+| AC-5 | Current genuine 1/1/0/0 verifier, exact repeatability, unchanged frozen policy review; existing sponsorship/missing/stale/conflict/model-failure vectors, native Mac visual evidence and full regressions. |
+
+TDD: the incremental batch initially retained only old evidence; the genuine integration
+failed with no sunscreen shortlist. After the factual review/transcription, it passes
+positive examples, preserved history, idempotent import, exact exclusion and automatic
+expiry. The first administrative assertion also failed on `unchanged`; that was
+corrected before treating the missing positive shortlist as the behavioral Red.
+Refactored focused suite PASS: **77 tests**. Final `make check` PASS: **894 offline
+tests**, Ruff, strict mypy, docs/diagram structure, skill integrity, frozen lock and
+hashed exports. No application arithmetic or runtime behavior change was needed.
+
+Rollout: stop writers, back up, load base seed then the dated batch with
+`--update-resolutions`; keep all evidence dates. The report is reproducible at its
+recorded assessment date; current-time eligibility naturally expires. Rollback the
+optional recheck by restoring the verified pre-import backup; never delete historical
+observations or backdate current facts. No dependency/configuration/migration/ADR
+change is required. The final maintainer review/merge is the only acceptance action
+left on this PR; parent PRD certification is not falsely inferred.

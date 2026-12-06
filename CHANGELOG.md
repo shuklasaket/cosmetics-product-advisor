@@ -12,6 +12,11 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Added
 
+- Add a dated factual recheck of two existing Foxtale variants for genuine positive
+  ranking examples, preserving source history and review unknowns; record policy
+  assessment and native Mac comparison evidence
+  ([US-075](https://github.com/shuklasaket/cosmetics-product-advisor/issues/75)).
+
 - Inspect role-attributed local model usage, explicit partial/unknown totals, cache
   coverage and redacted JSON run reports without retaining consumer inputs
   ([US-099](https://github.com/shuklasaket/cosmetics-product-advisor/issues/99)).
@@ -289,3 +294,10 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
   ([#2](https://github.com/shuklasaket/cosmetics-product-advisor/pull/2))
 - Updated the CI uv setup action from 9.0.0 to 10.3.0.
   ([#1](https://github.com/shuklasaket/cosmetics-product-advisor/pull/1))
+
+### Fixed
+
+- Use populated default Open Beauty Facts text when localized fields are empty,
+  retaining exact formulation review. Add five-product live/cache provenance and
+  unchanged-selection verification with dated Mac evidence
+  ([US-035](https://github.com/shuklasaket/cosmetics-product-advisor/issues/35)).

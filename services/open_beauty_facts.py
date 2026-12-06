@@ -243,7 +243,16 @@ class OpenBeautyFactsClient:
         fields: list[RetrievedField] = []
         rejected = False
         for field_name, source_keys in _FIELDS:
-            matched = next((product.get(key) for key in source_keys if key in product), None)
+            # Localized fields may exist but be empty while the default field is valid.
+            # Preserve the original chosen text for the exact formulation review.
+            matched = next(
+                (
+                    value
+                    for key in source_keys
+                    if isinstance(value := product.get(key), str) and value.strip()
+                ),
+                None,
+            )
             present = any(key in product for key in source_keys)
             if not present:
                 fields.append(RetrievedField(field_name=field_name, status="missing"))
