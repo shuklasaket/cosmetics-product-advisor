@@ -289,3 +289,10 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
   ([#2](https://github.com/shuklasaket/cosmetics-product-advisor/pull/2))
 - Updated the CI uv setup action from 9.0.0 to 10.3.0.
   ([#1](https://github.com/shuklasaket/cosmetics-product-advisor/pull/1))
+
+### Fixed
+
+- Use populated default Open Beauty Facts text when localized fields are empty,
+  retaining exact formulation review. Add five-product live/cache provenance and
+  unchanged-selection verification with dated Mac evidence
+  ([US-035](https://github.com/shuklasaket/cosmetics-product-advisor/issues/35)).

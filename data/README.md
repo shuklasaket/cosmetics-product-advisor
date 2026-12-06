@@ -45,8 +45,9 @@ sections and review dates; it never contains personal exclusions or screening re
 The versioned [India genuine catalog](seed/README.md) contains 25 reviewed products:
 twelve sunscreens and thirteen moisturisers. The header-only templates do not add to
 these counts. Its separate payload-free release-evidence fixture records five exact
-reviewed Open Beauty Facts mappings and accepted outcomes. The PRD 02 gate remains
-complete after the selected catalog facts were reverified within its freshness window;
+reviewed Open Beauty Facts mappings and accepted outcomes. The original PRD 02 freshness gate passed on 26 November 2026; current-time checks
+expire old price/availability evidence as designed. Live refresh does not renew
+selected facts. For the five-product live/cache and dated freshness evidence,
 see the [PRD 02 release report](../docs/reports/prd-02-catalog-release-report.md).
 
 ## Storage and fixtures

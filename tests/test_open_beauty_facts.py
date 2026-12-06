@@ -236,3 +236,30 @@ def test_owned_http_client_is_closed_after_request(monkeypatch) -> None:
     adapter = OpenBeautyFactsClient(source())
     adapter.lookup(product_id="synthetic-50ml", external_id="8901234567890")
     assert clients and all(client.is_closed for client in clients)
+
+
+def test_empty_localized_fields_use_valid_reviewable_default_text() -> None:
+    """Real-source shape: empty English fields must not hide populated default fields."""
+    clock = Clock()
+    result = client(
+        lambda _: httpx.Response(
+            200,
+            json={
+                "status": "success",
+                "product": {
+                    "brands": "Synthetic Brand",
+                    "product_name_en": "  ",
+                    "product_name": "Synthetic Screen",
+                    "quantity": "50 ml",
+                    "ingredients_text_en": "",
+                    "ingredients_text": "Synthetic A, B",
+                },
+            },
+        ),
+        clock,
+    ).lookup(product_id="synthetic-50ml", external_id="8901234567890")
+    assert result.refresh.status == "fetched"
+    assert {o.field_name: o.value for o in result.observations}[
+        "ingredient_declaration"
+    ] == "Synthetic A, B"
+    assert {o.field_name: o.value for o in result.observations}["name"] == "Synthetic Screen"
