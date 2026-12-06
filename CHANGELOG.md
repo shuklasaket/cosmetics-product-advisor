@@ -12,6 +12,12 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Added
 
+- Verify the privately authorized 20-review/four-product genuine sample with
+  hash-bound permission/provenance metadata, supported recurring complaints and
+  benefits, local model/cache acceptance and text-free reports. Restricted excerpts
+  remain in ignored local storage
+  ([US-105](https://github.com/shuklasaket/cosmetics-product-advisor/issues/105)).
+
 - Add a dated factual recheck of two existing Foxtale variants for genuine positive
   ranking examples, preserving source history and review unknowns; record policy
   assessment and native Mac comparison evidence
@@ -296,6 +302,12 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
   ([#1](https://github.com/shuklasaket/cosmetics-product-advisor/pull/1))
 
 ### Fixed
+
+- Reconcile one product-count row across multiple review sources and keep missing
+  source totals unknown. Constrain review prompt v4 to supplied sentiment/aspect
+  options after genuine evidence exposed inferred synonyms; invalidate prior prompt
+  caches while retaining historical usage
+  ([US-105](https://github.com/shuklasaket/cosmetics-product-advisor/issues/105)).
 
 - Use populated default Open Beauty Facts text when localized fields are empty,
   retaining exact formulation review. Add five-product live/cache provenance and

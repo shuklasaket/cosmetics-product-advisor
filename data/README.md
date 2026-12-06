@@ -59,6 +59,16 @@ beside the dataset.
 
 Tests use temporary directories/databases and labeled synthetic profiles or recorded responses. Synthetic product/review fixtures must stay in test fixtures and never appear as genuine catalog entries. Raw user conversations, current budgets, avoid lists, and medical details must not enter committed fixtures, databases, logs, or exports.
 
+The PRD 04 genuine review sample is **private local evidence**, separately authorized
+by the maintainer on 6 December 2026. Its 20 excerpts and intake receipts stay under
+ignored `data/local/prd04/`; the original eight-review file remains intact. The
+text-free [acceptance manifest](seed/prd04-review-evidence-v1.json) is metadata, not
+a redistributable review dataset or a runtime source registration. It binds the local
+file hash, records the permission boundary and exact new source pack/review IDs, and
+defines expected supported findings. No reviewer names/profiles or review excerpts
+belong in that manifest, the public report or Git. See the
+[private intake and verification procedure](../docs/review-import.md).
+
 Local review samples belong in ignored `data/local/` and are imported with the
 [review import guide](../docs/review-import.md). The eight-review Nykaa sample used
 for US-064 is a maintainer-authorized private test input, not a source-wide

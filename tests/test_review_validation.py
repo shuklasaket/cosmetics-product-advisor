@@ -163,14 +163,54 @@ def test_v5_cache_upgrade_preserves_data_and_rolls_back_failure(tmp_path, monkey
     assert catalog.migrate(database) is None
 
 
-def test_previous_prompt_usage_events_remain_readable(tmp_path):
+@pytest.mark.parametrize(
+    "prompt", ["review-extraction-v1", "review-extraction-v2", "review-extraction-v3"]
+)
+def test_previous_prompt_usage_events_remain_readable(tmp_path, prompt):
     from repositories.model_usage import ModelUsageRepository
     from schemas.review_analysis import ModelAttempt
 
     runner, database = service(tmp_path, success)
     run = runner.analyze(reviews(1), "synthetic-50ml")
-    legacy = ModelAttempt.model_validate(
-        {**run.attempts[0].model_dump(), "prompt_version": "review-extraction-v1"}
-    )
+    legacy = ModelAttempt.model_validate({**run.attempts[0].model_dump(), "prompt_version": prompt})
     ModelUsageRepository(database).save(legacy)
     assert ModelUsageRepository(database).read(run.run_id) == (legacy,)
+
+
+def test_dispatch_bounds_unknown_sentiment_and_rejects_inferred_synonyms(tmp_path):
+    """Recorded boundary regression; live-model acceptance is verified separately."""
+    value = reviews(1)
+    value = value.model_copy(
+        update={
+            "reviews": (
+                value.reviews[0].model_copy(
+                    update={"text": "Lovely for dry skin.", "explicit_skin_types": ("dry",)}
+                ),
+            )
+        }
+    )
+    sent = []
+
+    def handler(request):
+        body = json.loads(request.content)
+        sent.extend(json.loads(body["messages"][1]["content"]))
+        # Reproduce the genuine failure when unknown-only evidence lacks a bound.
+        restricted = sent[-1].get("allowed_sentiments") == ["unknown"]
+        response = success(request).json()
+        response["message"]["content"] = candidate(
+            value.reviews[0],
+            sentiment="unknown" if restricted else "positive",
+            positive_aspects=[] if restricted else ["moisturizing"],
+            explicit_skin_types=["dry"],
+        ).model_dump_json()
+        return httpx.Response(200, json=response)
+
+    runner, _ = service(tmp_path, handler)
+    run = runner.analyze(value, "synthetic-50ml", authorize_repair=True)
+    assert run.candidate_count == 1 and run.failed_count == 0
+    assert run.candidates[0].findings[0].sentiment == "unknown"
+    assert run.candidates[0].findings[0].explicit_skin_types == ("dry",)
+    assert run.attempts[0].prompt_version == "review-extraction-v4"
+    assert cache_key(value.reviews, "model") != cache_key(
+        value.reviews, "model", prompt="review-extraction-v3"
+    )

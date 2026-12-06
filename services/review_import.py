@@ -119,9 +119,11 @@ def _count_rows(
     failed_by_product: dict[str, int],
 ) -> tuple[ProductReviewCounts, ...]:
     reports = []
-    for aggregate in aggregates:
-        collected = collected_by_product.get(aggregate.product_id, 0)
-        source_total = aggregate.source_total_count
+    for product_id in sorted({item.product_id for item in aggregates}):
+        collected = collected_by_product.get(product_id, 0)
+        source_total = _sum_known(
+            tuple(item.source_total_count for item in aggregates if item.product_id == product_id)
+        )
         unprocessed = (
             source_total - collected
             if source_total is not None and source_total >= collected
@@ -129,11 +131,11 @@ def _count_rows(
         )
         reports.append(
             ProductReviewCounts(
-                product_id=aggregate.product_id,
+                product_id=product_id,
                 source_total_count=source_total,
                 collected_count=collected,
-                unique_count=unique_by_product.get(aggregate.product_id, 0),
-                failed_count=failed_by_product.get(aggregate.product_id, 0),
+                unique_count=unique_by_product.get(product_id, 0),
+                failed_count=failed_by_product.get(product_id, 0),
                 unprocessed_count=unprocessed,
             )
         )
