@@ -284,3 +284,10 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
   ([#2](https://github.com/shuklasaket/cosmetics-product-advisor/pull/2))
 - Updated the CI uv setup action from 9.0.0 to 10.3.0.
   ([#1](https://github.com/shuklasaket/cosmetics-product-advisor/pull/1))
+
+### Fixed
+
+- Keep the isolated synthetic demo's post-generation configuration consistent so
+  validated explanations publish without changing production freshness checks; add
+  native Mac citation/fallback acceptance evidence
+  ([US-084](https://github.com/shuklasaket/cosmetics-product-advisor/issues/84)).

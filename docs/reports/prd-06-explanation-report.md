@@ -124,3 +124,138 @@ usage remains readable alongside v2. Roll back the UI/projection/default changes
 remove this increment; preserve the catalog and existing redacted usage history.
 The architecture topology is unchanged; the architecture/technical guides now mark
 direct explanation cards implemented while PRD 07 graph/controller remains planned.
+
+## Acceptance recheck — 6 December 2026
+
+The maintainer merged implementation PR #85 as `e5bbb0f`. This follow-up closes the
+previously unverified browser portion of AC-5 and fixes a defect found while using
+the already-merged isolated demo. All five ACs, model bounds, production eligibility,
+source dates and citation requirements remain unchanged. The final acceptance PR
+stays open for the maintainer's review and merge.
+
+### Actual Mac browser evidence
+
+Target: Apple M1 MacBookPro17,1, 8 GiB, macOS 26.5.2 arm64, Python 3.12.15,
+Streamlit 1.66.0. Native Chrome inspected the actual loopback demo at
+`127.0.0.1:8542` in a 500-pixel window. The bridge still reported unavailable; the
+existing native computer-use path supplied actual screenshots and interactions.
+
+The demo's persistent warning identifies fictional products/reviews/rules and its
+frozen 19 October assessment clock. Production `app.py` uses actual current time;
+no genuine evidence date or rule approval is renewed. The demo database stays in
+ignored `data/local/prd09-demo/`; no consumer database was changed.
+
+Observed journeys:
+
+- Sunscreen/oily/₹800: exactly three immediate factual cards, selected IDs
+  `synthetic-50ml`, `synthetic-50ml-1`, `synthetic-50ml-2`, regular price ₹800 each.
+  Each has S=100/R=0/I=100/P=0, total 55, and unavailable customer findings disclosed.
+  No generation occurs until the explicit button.
+- After explicit generation and a clean corrected server restart: **AI explanation
+  validated against the selected evidence**, one call, **17,149 ms**, measured
+  **1,595 input / 302 output tokens**, no repair. The same IDs/order/price/components
+  remain. Local API cost $0/device cost unmeasured is visible. Opening evidence and
+  changing search criteria added zero calls to the actual redacted attempt history.
+- Original evidence expansion exposes the manufacturer-origin fit claim, exact
+  original ID, 19 October date, version/reference, ingredient-declaration/completeness
+  support and the limited rule section. Computed scoring references are displayed as
+  inert `document:` text. Narrow layout retains readable claims, limitations and
+  reference controls; no external sample link was opened.
+- Moisturiser/dry/₹600: exactly one factual card, `synthetic-moisturiser`, ₹500,
+  total 57.50, manufacturer origin and unknown customer benefits/drawbacks. The prior
+  generated result is invalidated and the status returns to unavailable-until-requested.
+
+![Actual validated local generation and unchanged selected facts](assets/us084-validated.png)
+
+![Actual original claim IDs, dates, origin and references](assets/us084-citations.png)
+
+The zero-result/no-generation/Clear and unavailable/timeout/invalid-output branches
+are covered by the executed AppTest/adversarial suites below. They are not claimed
+as additional completed pixel checks in this follow-up. Actual native zero/edit/Clear
+coverage of the same production form was recorded in the preceding US-075 acceptance
+session; generation-specific invalidation is independently tested here. After the
+core 3/1/citation checks, Chrome inspection returned `cgWindowNotFound`. An alternate
+Safari inspection was automatically rejected as outside the authorized Chrome/local
+demo surface, so no unrelated Safari content was read. Completed Chrome screenshots
+and the focused automated failure evidence are retained; no visual outcome is invented.
+
+### Defect exposed by the visual run
+
+The isolated demo passed its synthetic database configuration to `app.main`, but
+post-generation `ui.ranking.Settings()` still constructed the production database
+configuration. Its freshness guard therefore discarded a valid demo result. The
+new focused AppTest reproduced missing **AI explanation validated** before the fix.
+The demo now supplies the same isolated settings to that comparison. After a clean
+server restart, actual Chrome generation publishes correctly. The regression also
+checks byte-equivalent comparison fields and no new call on rerun.
+
+Only the explicit synthetic demo's settings patch changed. Production configuration,
+`still_current` validation, late-publication suppression and request/evidence identity
+checks are unchanged. Earlier debugging requests remain in the disposable redacted
+usage history: four prior calls plus the final one-call visual journey; they are not
+reported as zero-cost/zero-call work or hidden as the final measurement.
+
+### Reexecuted bounded model and adversarial evidence
+
+The existing offline verifier PASS and installed-model verifier PASS against the
+unchanged frozen `explanation-acceptance-v1` pack/hash recorded above. Nine
+adversarial boundaries still pass: fabricated/unrelated citations, altered price,
+extra product, unsafe prose, polarity reversal, hostile source, timeout and
+unavailable-model fallback. All displayed claims resolve to the trusted evidence;
+immutable selected facts and mandatory limitations remain exact.
+
+Model `qwen3:4b`, actual digest
+`359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7`;
+temperature 0, thinking off, context 12,288, output cap 1,500, timeout 60 seconds,
+at most two calls including one authorized repair. Protocol/prompt/schema remain
+`explanation-claims-v1` / `explanation-selection-v2` / `explanation-candidate-v1`.
+First invocation then warm; no forced unload or new model download.
+
+| Frozen shortlist | Outcome | Calls | Measured input / output tokens | Duration |
+| --- | --- | --- | --- | --- |
+| 3 | validated, selection/citations unchanged | 1 | 1,999 / 403 | 38,580 ms |
+| 1 | validated, selection/citations unchanged | 1 | 1,155 / 209 | 18,538 ms |
+| 0 | empty, no model dispatch | 0 | 0 / 0 | no attempt |
+
+These are actual installed-model measurements using labeled synthetic evidence,
+not genuine consumer/model-quality certification. Native Form generation uses the
+existing usage-demo pack, so its 1,595-token input differs from the frozen explanation
+pack's 1,999-token input. No raw prompt, response or manifest is committed. The
+native attempt's stored model digest is unknown; the digest above is the separately
+queried live verifier identity, not a fabricated stored measurement.
+
+### Genuine evidence assessment
+
+At **05:31:50 UTC / 11:01:50 IST**, the read-only verifier also assessed the 25-product
+local catalog with the separately reviewed two-variant factual update prepared in
+US-075 PR #103. It found one genuine sunscreen selection, 14 excluded and 10 requiring
+verification, with no private review handoff. This optional assessment uses existing
+permitted facts and is separately identified from the frozen synthetic browser pack.
+The data update is reviewable in PR #103; no code/schema dependency on that unmerged
+PR is introduced. The original committed seed still has expired offers, and full
+prior-PRD review/source/policy certification is not inferred. AC-5 requires an honest
+assessment, not fabricated current facts or renewed permissions.
+
+### AC mapping, checks and recovery
+
+| Criterion | Follow-up evidence |
+| --- | --- |
+| AC-1 | Existing 0/1/3 AppTests; actual three and one factual-card Chrome journeys with unchanged comparison facts. |
+| AC-2 | Actual explicit installed-model Chrome publication and bounded 3/1/0 replay; new demo publication/rerun regression; existing repair/invalid/unconfigured/timeout/unavailable/input/accounting suites. |
+| AC-3 | Actual original manufacturer/rule/computed references in Chrome; mixed customer/sample/count/date, unsafe-link and semantic support AppTests plus frozen live replay. |
+| AC-4 | Actual new search invalidates prior generation and adds no calls; focused Clear/evidence/settings/eligibility/time/late-publication/privacy regressions; demo rerun no-extra-call regression. |
+| AC-5 | Dated native Mac screenshots/journeys, actual model/digest/parameters/usage, 3/1/0 replay, nine adversarial boundaries, genuine assessment and full checks. |
+
+TDD Red: the new demo journey failed its validated-status assertion before the
+settings patch. Green/refactored focused demo/explanation checks PASS (**22 tests**).
+The broader explanation/semantic/generation/release matrix PASS (**102 tests**) before
+the demo-only fix; its affected UI cases were rerun after the fix. Final `make check`
+PASS: **894 offline tests**, Ruff, strict mypy, docs/diagrams, skill integrity, frozen
+lock and hashed dependency exports. `git diff --check` PASS. Documentation/screenshots
+have TDD N/A because they record observed evidence rather than executable behavior.
+
+The [visual acceptance guide](../explanation-visual-acceptance.md) records repeatable
+steps and evidence boundaries. No production UI, model prompt/schema/limits, source
+permission, dependency, configuration setting, SQL migration or architecture change.
+Rollback the two-line demo patch or stop the isolated demo; keep the last-valid catalog.
+Final maintainer review/merge is still required; keep the story In review until verified.

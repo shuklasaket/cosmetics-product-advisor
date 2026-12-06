@@ -51,3 +51,26 @@ def test_isolated_demo_has_visible_synthetic_boundary_and_frozen_recommendations
     assert any(h.value == "Ranked shortlist" for h in app.subheader)
     assert any("Recommendation 1" in c.value for c in app.caption)
     assert (tmp_path / "demo/synthetic.db").exists()
+
+
+def test_demo_can_publish_explicit_explanations_without_extra_rerun_calls(tmp_path, monkeypatch):
+    """US-084: demo settings must agree at the post-generation freshness boundary."""
+    from test_explanation_ui import install_model
+
+    import scripts.evaluation_demo as demo
+
+    calls = install_model(monkeypatch)
+    monkeypatch.setattr(demo, "DEMO_DIR", tmp_path / "demo")
+    page = AppTest.from_file(str(ROOT / "evaluation_demo.py"), default_timeout=5).run()
+    page.text_input(key="search_budget").set_value("800")
+    page.button(key="FormSubmitter:catalog_search-Find products").click().run()
+    assert calls == []
+    before = page.dataframe[0].value.copy()
+    page.button(key="generate_explanations").click().run()
+    assert not page.exception
+    assert any("AI explanation validated" in item.value for item in page.info)
+    assert before.equals(page.dataframe[0].value)
+    assert len(calls) == 1
+    page.run()
+    assert len(calls) == 1
+    assert any("AI explanation validated" in item.value for item in page.info)
