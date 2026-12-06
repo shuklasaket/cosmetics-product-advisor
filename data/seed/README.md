@@ -113,3 +113,38 @@ uv run --frozen python -m scripts.import_catalog data/seed/catalog-v1.json \
   --database database/advisor.db --update-resolutions
 ```
 
+
+## Bounded ranking recheck — 6 December 2026
+
+[`catalog-recheck-20261206.json`](catalog-recheck-20261206.json) is an incremental,
+manually reviewed batch for two **existing** 50 ml Foxtale variants. It keeps the
+25-product catalog and all original observations intact. The same approved official
+pages provide the main product-panel regular INR price, India cart availability,
+full ingredient declaration, completeness and the typed **manufacturer claim** for
+all skin types. This claim is not an independent suitability finding. The source
+policy remains `us-019-source-policy-v1`; no review/ratings/counts, images, marketing
+prose, discount or regulatory claim is imported. Ingredient lists are factual
+transcriptions; declarations are not safety findings.
+
+- [Glow sunscreen 50 ml](https://foxtale.in/products/glow-sunscreen): regular ₹375,
+  main 50 ml panel and full ingredient list. The 80 ml option and promotions are excluded.
+- [Hydrating Ceramide 50 ml](https://foxtale.in/products/hydrating-moisturizer-with-ceramide-copy-1):
+  regular ₹335 from the main 50 ml panel, not the unrelated recommendation carousel.
+
+Actual review timestamp: 6 December 2026, 05:22:49 UTC (10:52:49 IST). Old identity
+observations retain their original dates; only the ten newly reviewed observations
+receive this timestamp. No old evidence timestamp is rewritten. The batch is dated
+and expires under the same seven-day offer and thirty-day other-fact policy.
+
+With writers stopped and a verified backup, load the base seed, then:
+
+```sh
+uv run --frozen python -m scripts.import_catalog \
+  data/seed/catalog-recheck-20261206.json --database database/advisor.db \
+  --update-resolutions
+```
+
+Without explicit resolution approval, changed selections reject atomically. Replay
+with approval is unchanged. The acceptance tests use a fixed assessment time to make
+the recorded recheck reproducible; the actual app and executed Mac check use current
+time. Other products are not silently renewed and may remain stale/incomplete.

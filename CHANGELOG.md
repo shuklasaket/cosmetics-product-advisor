@@ -12,6 +12,11 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Added
 
+- Add a dated factual recheck of two existing Foxtale variants for genuine positive
+  ranking examples, preserving source history and review unknowns; record policy
+  assessment and native Mac comparison evidence
+  ([US-075](https://github.com/shuklasaket/cosmetics-product-advisor/issues/75)).
+
 - Inspect role-attributed local model usage, explicit partial/unknown totals, cache
   coverage and redacted JSON run reports without retaining consumer inputs
   ([US-099](https://github.com/shuklasaket/cosmetics-product-advisor/issues/99)).
