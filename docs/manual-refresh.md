@@ -89,3 +89,25 @@ transport with routine outbound sockets disabled. It covers explicit action, cac
 stale paths, failures, storage rejection, approval revocation, provenance/conflicts,
 operator recovery, and payload/private-input exclusion. These checks do not satisfy
 [US-035's genuine catalog and live release evidence](https://github.com/shuklasaket/cosmetics-product-advisor/issues/35).
+
+## Five-product live acceptance check
+
+On a disposable catalog loaded with the reviewed seed and release mappings, run:
+
+```sh
+uv run --frozen python -m scripts.verify_refresh_journey \
+  data/local/acceptance/catalog.db --live-source
+```
+
+Initialize/migrate this copy using the [catalog storage guide](catalog-storage.md),
+then import the seed and mappings using the [seed guide](../data/seed/README.md).
+The explicit flag permits bounded requests only to the approved mapped endpoint.
+The check uses the same manual service as the button, fetches five distinct products,
+replays each cache, inspects stored field/outcome provenance and checks unchanged
+selections and historical observations. Failure exits nonzero; no source body or
+candidate value enters its JSON report. It writes public evidence/outcomes to the
+disposable database. It does not reverify selected prices or availability.
+
+Empty English name/ingredient fields use a populated default text field when present;
+the chosen original text still has to pass the exact reviewed mapping before storage.
+All empty/invalid fields remain rejected. See the [dated acceptance evidence](reports/prd-02-catalog-release-report.md).
