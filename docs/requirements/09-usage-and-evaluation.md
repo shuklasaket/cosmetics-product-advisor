@@ -1,6 +1,6 @@
 # PRD 09 — Usage Visibility, Cost Controls, and Reproducible Evaluation
 
-Status: Implemented; final documentation reconciliation in review · Dependencies: [PRD 07](07-conversational-workflow.md), [PRD 08](08-preference-memory.md) · Source: report §§1, 15–19, 21
+Status: Accepted for the local MVP · Dependencies: [PRD 07](07-conversational-workflow.md), [PRD 08](08-preference-memory.md) · Source: report §§1, 15–19, 21
 
 See the [dated acceptance reconciliation](../reports/mvp-acceptance-reconciliation.md)
 for maintainer merges, verification evidence and continuing data/model limits.
