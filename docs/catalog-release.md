@@ -74,12 +74,16 @@ attribution, and freshness no older than 7 days for India/INR price or availabil
 and 30 days for other facts. It emits only counts, fixed limits and sanitized failure
 reasons; it never prints source payloads. The expanded seed and release-evidence import
 satisfy the product-count, five exact-mapping, and five accepted-outcome checks. The gate
-passes after the reviewed evidence import: all ten original products have current
-selected source snapshots, including the maintainer-approved correction of Mamaearth
-Vitamin C Daily Glow 50 g from PA+++ to PA++++. The immutable October evidence remains
+passed at the recorded 26 November 2026 assessment after the reviewed evidence import,
+including the maintainer-approved correction of Mamaearth Vitamin C Daily Glow 50 g
+from PA+++ to PA++++. At a later current date, expired selected facts correctly fail
+the gate; importing historical evidence or a live unverified response does not renew
+the selected facts. The immutable October evidence remains
 inspectable. An existing database loaded with the old identity rejects the correction
 without changing its last-valid catalog; create a fresh database from the corrected
-seed. Record final target-Mac and fallback evidence before calling PRD 02 released.
+seed. The maintainer-merged #102 and the
+[acceptance audit](reports/mvp-acceptance-reconciliation.md) record final target-Mac,
+live/cache and fallback evidence.
 See the [seed recheck notes](../data/seed/README.md#legacy-fact-recheck--26-november-2026).
 
 The automated acceptance suite covers exact-ceiling inclusion, over-budget exclusion,

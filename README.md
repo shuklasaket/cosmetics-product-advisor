@@ -2,12 +2,14 @@
 
 A local application for comparing sunscreen and moisturiser available in India using sourced product facts, review evidence, ingredient screening, and transparent ranking.
 
-**Current stage:** PRD 05 integration review candidate. Find products applies hard
-eligibility checks, ranks up to three products with a frozen proposed scoring policy,
-and exposes source-linked cards and comparison. Discovery, ingredient screening and
-explicit local review analysis remain available. The permitted seed has 25 products;
-dated evidence may produce zero recommendations. Policy release approval and current
-genuine-evidence coverage remain pending; see the [integration report](docs/reports/prd-05-ranking-report.md).
+**Current stage:** all nine local-MVP feature increments are maintainer-merged.
+PRDs 01–08 have reconciled acceptance; PRD 09's final documentation reconciliation
+is in review. The app includes the 25-product catalog, manual refresh, limited ingredient
+screening, private review analysis, deterministic ranking/comparison, grounded local
+explanations, five-role conversation, opt-in preferences and usage reports.
+See the [7 December acceptance audit](docs/reports/mvp-acceptance-reconciliation.md)
+for genuine versus synthetic results and remaining boundaries. Dated product facts
+expire normally; review text remains private and the scoring baseline uncalibrated.
 
 ## Quick start
 
@@ -91,6 +93,7 @@ For a pip-only runtime installation, create a Python 3.12 virtual environment, a
 
 ## Documentation
 
+- [MVP acceptance reconciliation](docs/reports/mvp-acceptance-reconciliation.md)
 - [Changelog](CHANGELOG.md)
 - [Product requirements and release order](docs/requirements/README.md)
 - [Technical requirements](docs/requirements/TECHNICAL_REQUIREMENTS.md)
@@ -103,7 +106,7 @@ For a pip-only runtime installation, create a Python 3.12 virtual environment, a
 - [PRD 01 catalog release report](docs/reports/prd-01-catalog-release-report.md)
 - [Ranking comparison and audit](docs/ranking-comparison.md)
 - [Grounded explanation cards, citations and bounded local generation](docs/explanation-claims.md)
-- [PRD 05 integration report and pending gates](docs/reports/prd-05-ranking-report.md)
+- [PRD 05 ranking acceptance evidence](docs/reports/prd-05-ranking-report.md)
 - [Bounded five-role recommendation controller](docs/recommendation-controller.md)
 - [Conversation use, cancellation and release evidence](docs/conversation-ui.md)
 - [Private conversational intake service](docs/conversation-intake.md)

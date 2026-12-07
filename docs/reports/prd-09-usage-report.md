@@ -1,5 +1,11 @@
 # PRD 09 usage and evaluation evidence
 
+Current reconciliation (7 December 2026): the implementation/acceptance PRs below
+were subsequently maintainer-merged. Historical pending statements describe the
+recorded observation, not today's merge state. See the
+[MVP acceptance audit](mvp-acceptance-reconciliation.md) for verified merges, reruns,
+current issue/board status and the final PRD 09 documentation review boundary.
+
 Executed 5 December 2026 on Apple M1 MacBook Pro (MacBookPro17,1), 8 GiB RAM,
 arm64 macOS 26.5.2, Python 3.12.15, Streamlit 1.66.0.
 Final strengthened live replay completed at 15:19:47 UTC (20:49:47 IST).

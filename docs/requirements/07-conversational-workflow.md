@@ -1,6 +1,9 @@
 # PRD 07 — Controlled Conversational Recommendation Workflow
 
-Status: Draft · Dependencies: [PRD 02](02-approved-data-refresh.md) through [PRD 06](06-grounded-explanations.md) · Source: report §§3–4, 10–11, 14–15, 17–18
+Status: Implemented; scoped local acceptance reconciled 7 December 2026 · Dependencies: [PRD 02](02-approved-data-refresh.md) through [PRD 06](06-grounded-explanations.md) · Source: report §§3–4, 10–11, 14–15, 17–18
+
+See the [dated acceptance reconciliation](../reports/mvp-acceptance-reconciliation.md)
+for maintainer merges, verification evidence and continuing data/model limits.
 
 ## Problem and outcome
 

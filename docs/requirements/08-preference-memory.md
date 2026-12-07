@@ -1,6 +1,9 @@
 # PRD 08 — Opt-In Preference Memory
 
-Status: Draft · Dependencies: [PRD 07](07-conversational-workflow.md) · Source: report §§9–11, 14–15, 17
+Status: Implemented; scoped local acceptance reconciled 7 December 2026 · Dependencies: [PRD 07](07-conversational-workflow.md) · Source: report §§9–11, 14–15, 17
+
+See the [dated acceptance reconciliation](../reports/mvp-acceptance-reconciliation.md)
+for maintainer merges, verification evidence and continuing data/model limits.
 
 ## Problem and outcome
 

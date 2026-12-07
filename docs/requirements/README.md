@@ -1,6 +1,6 @@
 # AI Cosmetic Product Advisor — PRD Index
 
-Status: PRD 01 delivered; PRD 02–08 implementations merged with release evidence tracked separately; PRD 09 in review · Updated: 5 December 2026
+Status: PRDs 01–08 acceptance reconciled; PRD 09 final documentation in review; all feature increments merged · Updated: 7 December 2026
 
 These PRDs turn the supplied technical report into nine small, cumulative product releases. Each release adds a usable screen or workflow to the same application and includes a deployment boundary and observable acceptance checks. The documents contain requirements, not user stories or an implementation backlog.
 
@@ -56,30 +56,26 @@ Recommended order is 01 through 09. Releases 03 and 04 can be developed independ
 
 ## Delivery baseline and remaining path
 
-| Boundary | Verified repository baseline | Acceptance / next work |
+The [7 December acceptance audit](../reports/mvp-acceptance-reconciliation.md) maps
+requirements to the actual maintainer merges and executed checks. GitHub issues retain
+the authoritative acceptance history; historical reports retain their observation dates.
+
+| PRD | Verified local outcome | Acceptance boundary |
 | --- | --- | --- |
-| PRD 01 | Sourced ten-product catalog, search/detail UI, transactional SQLite import and offline release checks; [report](../reports/prd-01-catalog-release-report.md). | Preserve verified catalog contracts. |
-| PRD 02 | Source registry, bounded Open Beauty Facts adapter, transactional merge, manual refresh, conflict/freshness and expanded catalog implementations are in the merged baseline. | Genuine source/data release acceptance remains tracked in parent #33 and story #35; software implementation is not renewed evidence. |
-| PRDs 03–04 | Deterministic ingredient/exclusion screening, bounded local review analysis, validated extraction cache and coverage UI are merged. | Authoritative policy approval and permitted genuine review/source evidence remain separate release gates in parents #55/#63. |
-| PRD 04 private evidence | US-105 expands the ignored sample to 20 genuine excerpts, five per existing variant, with a hash-bound text-free manifest and real-model/cache verification. | Maintainer confirmed private work on 6 December 2026; no redistribution grant is inferred. See the [private acceptance report](../reports/prd-04-review-evidence-report.md); keep #105 In review until maintainer merge. |
-| PRDs 05–06 | Hard eligibility, versioned decimal ranking/comparison and grounded explanation cards with bounded local generation/factual fallback are merged. | Preserve determinism and claim support; earlier evidence gates and final acceptance remain in parents #72/#79 and stories #75/#84. |
-| PRD 07 | Typed five-role controller, private intake/corrections, responsive conversation/progress/cancellation are merged through PR #92; [report](../reports/prd-07-conversation-report.md). | All three implementation stories are Done; parent #86 retains integrated genuine evidence limitations. |
-| PRD 08 | Reviewed three-field local preference storage, attributed restart defaults, edit/delete/disable and separate session clear merged through PR #97 (`aa3d7b7`); [report](../reports/prd-08-preference-report.md). | Parent #93 and stories #94/#95 accepted after verified maintainer merges and full MEM checks. |
-| PRD 09 | US-099/100 add the Usage/report download, seven-case frozen replay, measured A/B, isolated demo and guides in one maintainer-requested PR; [report](../reports/prd-09-usage-report.md). | Keep both stories In review until the maintainer merges. Synthetic replay does not certify prior genuine-data/policy release gates. |
+| 01 | Sourced catalog/search/detail, transactional import, persistence and recovery | Done in #12; the later genuine catalog contains 25 variants. |
+| 02 | Approved registry, bounded API, reviewed mappings, transactional/manual refresh, freshness and offline fallback | #33 reconciled Done after #102; five new actual fetch/cache journeys pass. The November freshness pass is historical, not renewed offers. |
+| 03 | Deterministic screening and private exclusions, invalid-update recovery and inspectable citations | #55 reconciled Done after #61; the reviewed manifest contains exactly one narrowly scoped rule. |
+| 04 | Bounded local analysis, validated cache, findings/counts/limits UI | #63/#105 Done after #106; 20 genuine excerpts over four products are accepted for private local work only. |
+| 05 | Hard eligibility, exact Decimal ranking, comparison and bounded withheld/verification lists | #72 reconciled Done after #103/#108/#110; the accepted comparative demo baseline remains uncalibrated. |
+| 06 | Supported claim-level citations, bounded local generation and factual fallback | #79 reconciled Done after #104; current genuine positive examples and validated local explanations are rechecked. |
+| 07 | Exactly five controlled roles, private corrections, progress/cancel/reset and structured parity | #86 reconciled Done after #92 and resolved upstream gates; five current genuine-catalog journeys pass, including explicit empty/partial outcomes. |
+| 08 | Explicitly reviewed three-field preferences, restart defaults, edit/delete/disable and separate session clear | #93 Done after #97; nine fresh-process restart/privacy stages pass again. |
+| 09 | Usage/export, seven-case replay, twelve boundaries, measured cache A/B and local demonstration | #99/#100 Done after #101; final #98 documentation reconciliation remains In review, including the USE-04/TR-17 wording alignment. |
 
-Use the existing catalog repository, request schema, and source contracts as the starting
-point. Add a table, service, adapter, or dependency only when the next PRD needs it.
-Do not build a second catalog, a generic tool platform, background scheduler, or new
-runtime service. Keep the structured form working while the conversational route is
-added. Treat the proposed numerical bounds and score policy in the PRDs as release
-decisions to validate, not as evidence of measured performance.
-
-The implementation order follows the actual dependencies: finish PRD 02's source
-path; prepare the rule and review evidence in PRDs 03 and 04; implement ranking and
-explanations in PRDs 05 and 06; then add orchestration, memory, and evaluation in
-PRDs 07–09. Each PRD remains a usable increment with its own UI and release checks.
-Reconcile existing GitHub stories and their stable acceptance IDs against revised
-requirements before claiming new work; do not create a duplicate Markdown backlog.
+No product requirement is removed by this reconciliation. Remaining operator work is
+keeping permitted evidence current and respecting the private-review boundary. Public
+hosting, hosted dispatch, additional categories/countries and MCP remain deferred.
+Future product work needs its own GitHub story; this table is not a second backlog.
 
 ## Shared release rules
 
@@ -92,14 +88,14 @@ requirements before claiming new work; do not create a duplicate Markdown backlo
 7. **Use a fixed five-role workflow.** The controller invokes only intake/clarification, catalog evidence, review evidence, policy/ranking, and explanation/citation roles in an explicit order. Roles exchange typed, minimum-necessary artifacts through the controller; they cannot directly delegate, choose tools, persist data, or relax another role's result. Python retains final authority over retrieval, screening, ranking, citations, and publication.
 7. **State outcomes honestly.** Progress reflects real execution. Sources, unknowns, stale evidence, partial results, sponsorship disclosures, and model failures remain visible. No invented products, reviews, citations, or successful tool calls.
 
-## Proposed defaults and unresolved inputs
+## Decisions and continuing limits
 
 | Item | Working decision | Owner / point of resolution |
 | --- | --- | --- |
 | Budget | Required non-negative INR maximum; an explicit zero is valid and may produce no matches | Product; adopted for 01 and 07 |
 | User exclusions | Every explicit avoid-list entry is a hard exclusion when matched; unresolved critical checks remain outside recommendations | Product; adopted for 03 and 05 |
-| Freshness | Proposed: prices/availability become stale after 7 days; other product facts after 30 days; show dates everywhere | Product/data; review before 02 ships |
-| Regulatory coverage | A limited rule set, with authoritative references, version, conditions, and coverage disclosure | Data/domain reviewer; required before 03 publishes real rules |
+| Freshness | Accepted for the local demo: price/availability 7 days, other facts 30 days; actual current time and visible dates | Maintainer decision recorded in #33; automatic expiry remains active |
+| Regulatory coverage | Reviewed `india-limited-v1`: one scoped CDSCO rule, authoritative section/date and explicit limitations | Bounded manifest review recorded in #57 and maintainer-merged #61; no full compliance certification |
 | Data access | Confirm access/reuse per source. PRD 04's expanded review sample is maintainer-authorized for private local work only; text is ignored and not redistributed | Maintainer/data operator; a wider use requires separate permission |
 | Local model | Installed `qwen3:4b` is selected and exercised on the current Apple M1/8 GB MacBook for PRD 04; use the dated acceptance report | Engineering; recheck bounds/performance if the target machine changes |
 | Release timing | No committed dates; the report's 13–20 working days is a source estimate, not a new delivery commitment | Product/engineering; estimate releases separately |

@@ -1,6 +1,9 @@
 # PRD 06 — Source-Grounded Recommendation Explanations
 
-Status: Draft · Dependencies: [PRD 04](04-review-analysis.md), [PRD 05](05-ranking-and-comparison.md) · Source: report §§8, 15, 17–18
+Status: Implemented; scoped local acceptance reconciled 7 December 2026 · Dependencies: [PRD 04](04-review-analysis.md), [PRD 05](05-ranking-and-comparison.md) · Source: report §§8, 15, 17–18
+
+See the [dated acceptance reconciliation](../reports/mvp-acceptance-reconciliation.md)
+for maintainer merges, verification evidence and continuing data/model limits.
 
 ## Problem and outcome
 

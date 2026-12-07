@@ -1,6 +1,9 @@
 # PRD 01 — Verified Catalog and Product Search
 
-Status: Draft · Dependencies: None · Source: report §§1–4, 12–14, 20–21
+Status: Implemented; scoped local acceptance reconciled 7 December 2026 · Dependencies: None · Source: report §§1–4, 12–14, 20–21
+
+See the [dated acceptance reconciliation](../reports/mvp-acceptance-reconciliation.md)
+for maintainer merges, verification evidence and continuing data/model limits.
 
 ## Problem and outcome
 

@@ -1,5 +1,11 @@
 # Frozen ranking policy review
 
+Current reconciliation (7 December 2026): the implementation/acceptance PRs below
+were subsequently maintainer-merged. Historical pending statements describe the
+recorded observation, not today's merge state. See the
+[MVP acceptance audit](mvp-acceptance-reconciliation.md) for verified merges, reruns,
+current issue/board status and the final PRD 09 documentation review boundary.
+
 Engineering/data evidence review for [US-075](https://github.com/shuklasaket/cosmetics-product-advisor/issues/75), 6 December 2026.
 The maintainer's final PR review includes acceptance of this unchanged baseline for
 the bounded comparative demo. This review does not claim the maintainer has already
