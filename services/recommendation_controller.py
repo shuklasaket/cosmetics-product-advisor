@@ -51,6 +51,7 @@ from services.ranking_eligibility import evaluate_eligibility
 from services.ranking_scores import rank_products
 from services.review_analysis import OllamaAdapter, ReviewAnalysisService, plan_reviews
 from services.run_control import Grant, RunContext, RunSignal, RunStopped
+from services.withheld_products import withheld_product_links
 
 
 class GraphState(TypedDict):
@@ -570,6 +571,11 @@ class _Execution:
             intake=None if cancelled else self.intake,
             ranking=self.ranking,
             explanation=self.explanation,
+            withheld_products=(
+                withheld_product_links(self.catalog, self.ranking.eligibility.excluded)
+                if self.ranking is not None and self.catalog is not None
+                else ()
+            ),
             coverage=self.coverage,
             counts=self.ctx.counts,
             events=tuple(self.events),

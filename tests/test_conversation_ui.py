@@ -18,10 +18,10 @@ from services.conversation_worker import ConversationWorker
 APP = Path(__file__).resolve().parents[1] / "app.py"
 
 
-def page_with(tmp_path, monkeypatch, handler=turns):
+def page_with(tmp_path, monkeypatch, handler=turns, *, count=1):
     from ui import conversation
 
-    runner, _, _, _ = prepare(tmp_path, handler=handler)
+    runner, _, _, _ = prepare(tmp_path, handler=handler, count=count)
     monkeypatch.setenv("ADVISOR_DATABASE_PATH", str(runner.settings.database_path))
     monkeypatch.setenv("ADVISOR_OLLAMA_MODEL", "qwen3:4b")
     monkeypatch.setenv("ADVISOR_EXPLANATION_CONTEXT_TOKENS", "32768")

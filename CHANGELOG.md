@@ -242,6 +242,11 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Changed
 
+- Simplify withheld products in search and conversation to at most five numbered
+  rows with brand, product name and a sourced product URL; keep links bound to
+  the assessed snapshot and show an honest fallback when unavailable
+  ([US-107](https://github.com/shuklasaket/cosmetics-product-advisor/issues/107)).
+
 - Align the isolated synthetic demo's post-generation configuration so validated
   explanations publish; preserve production freshness checks and add native Mac
   citation/fallback acceptance evidence

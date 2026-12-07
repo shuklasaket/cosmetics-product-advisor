@@ -3,7 +3,6 @@
 from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Final
-from urllib.parse import urlsplit
 
 import streamlit as st
 
@@ -14,6 +13,7 @@ from schemas.settings import Settings
 from services.catalog_policy import CatalogPolicyResult, evaluate_catalog
 from services.catalog_search import CatalogSearchService, CatalogUnavailableError
 from services.manual_refresh import ManualRefreshService
+from services.source_references import safe_https_reference as safe_https_reference
 from ui.ingredient_screening import render_ingredient_screening
 from ui.refresh_status import render_refresh_controls
 from ui.review_analysis import render_reviews
@@ -48,25 +48,6 @@ FIELD_LABELS: Final[dict[FactName, str]] = {
     "ingredient_completeness": "Ingredient declaration completeness",
     "sponsorship": "Sponsorship",
 }
-
-
-def safe_https_reference(reference: str) -> str | None:
-    """Return a browser-safe HTTPS reference or no executable link."""
-    try:
-        parsed = urlsplit(reference)
-        if (
-            parsed.scheme == "https"
-            and parsed.hostname
-            and not parsed.username
-            and not parsed.password
-            and not any(character.isspace() for character in reference)
-            and "\\" not in reference
-        ):
-            _ = parsed.port
-            return reference
-    except ValueError:
-        pass
-    return None
 
 
 def _timestamp(value: datetime) -> str:

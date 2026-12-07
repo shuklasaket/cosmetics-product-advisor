@@ -245,6 +245,7 @@ def test_cancel_before_each_stage_starts_no_new_work(tmp_path, stage):
 
     runner, _, _, _ = prepare(tmp_path, on_event=event)
     result = runner.run(ready(), signal, rules=rules())
+    assert not result.withheld_products
     assert result.status == "cancelled" and result.events[-1].error == "cancelled"
     assert result.events[-1].role == stage and signal.result is None
 
@@ -272,6 +273,7 @@ def test_stricter_nested_limits_stop_dispatch(tmp_path, limit):
         "tools": RunLimits(tools=2),
     }[limit]
     result = runner.run(ready(), RunSignal(1), rules=rules(), limits=limits)
+    assert not result.withheld_products
     assert result.status == "failed" and result.ranking is None
     assert result.error == ("deadline" if limit == "deadline" else "limit")
     assert (
