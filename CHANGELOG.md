@@ -242,6 +242,13 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Changed
 
+- Reconciled the local MVP's merged acceptance evidence, PRD lifecycle and Kanban
+  projections; recorded fresh genuine-source, private-review, controller and usage
+  checks while preserving evidence dates, private-use limits and uncalibrated scoring.
+  Aligned USE-04 with the already implemented AGT-01/TR-17 tool-free local intake
+  extraction boundary. Final documentation review remains tracked in
+  [PRD 09](https://github.com/shuklasaket/cosmetics-product-advisor/issues/98).
+
 - Match **Requires verification** to the compact **Withheld products** layout in
   search and conversation: at most five numbered brand/name/product-link rows,
   with safe URL fallbacks and same-snapshot identities. Verification products remain

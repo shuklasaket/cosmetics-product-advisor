@@ -1,6 +1,9 @@
 # PRD 05 — Deterministic Ranking and Product Comparison
 
-Status: Draft · Dependencies: [PRD 01](01-catalog-and-search.md), [PRD 03](03-ingredient-screening.md), [PRD 04](04-review-analysis.md) · Source: report §§1, 7–8, 15, 17
+Status: Implemented; scoped local acceptance reconciled 7 December 2026 · Dependencies: [PRD 01](01-catalog-and-search.md), [PRD 03](03-ingredient-screening.md), [PRD 04](04-review-analysis.md) · Source: report §§1, 7–8, 15, 17
+
+See the [dated acceptance reconciliation](../reports/mvp-acceptance-reconciliation.md)
+for maintainer merges, verification evidence and continuing data/model limits.
 
 ## Problem and outcome
 

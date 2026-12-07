@@ -1,6 +1,9 @@
 # PRD 02 — Approved Product Data Refresh
 
-Status: Partly implemented (source contracts merged; remaining stories in backlog) · Dependencies: [PRD 01](01-catalog-and-search.md) · Source: report §§4, 11, 14, 17, 20
+Status: Implemented; scoped local acceptance reconciled 7 December 2026 · Dependencies: [PRD 01](01-catalog-and-search.md) · Source: report §§4, 11, 14, 17, 20
+
+See the [dated acceptance reconciliation](../reports/mvp-acceptance-reconciliation.md)
+for maintainer merges, verification evidence and continuing data/model limits.
 
 ## Problem and outcome
 

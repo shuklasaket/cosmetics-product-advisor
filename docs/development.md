@@ -1,10 +1,11 @@
 # Development readiness and completion
 
 This guide governs implementation of the [nine PRDs](requirements/README.md).
-PRD 01 has a verified catalog release; PRD 02–08 implementation increments are
-merged, with genuine source/policy release acceptance tracked separately. PRD 09
-reporting and evaluation are review-ready. See the PRD index for the current
-baseline and remaining acceptance boundaries.
+All nine local-MVP implementation increments are maintainer-merged. PRDs 01–08
+have reconciled scoped acceptance; PRD 09's final documentation reconciliation
+remains in review. The [dated acceptance audit](reports/mvp-acceptance-reconciliation.md)
+separates genuine evidence, controlled fixtures and live-model results. See the PRD
+index and live issues for the current review boundary.
 
 ## Before a PRD starts
 
@@ -58,7 +59,10 @@ archived, never counted as Done. Release acceptance remains a separate check.
 | 07–08 | Typed run/cancellation behavior, reviewed memory-save actions, and persistent-store inspection |
 | 09 | Frozen permitted evaluation evidence, labeled synthetic profiles, usage reconciliation, and actual scenario results |
 
-The genuine catalog, external collectors, regulatory rules, model installation, and PRD workflows are still implementation deliverables. The [data templates](../data/README.md) support evidence collection without fabricating records.
+The merged baseline supplies the catalog, one approved API adapter, a bounded rule
+manifest, installed-model acceptance evidence and the nine PRD workflows. Ongoing
+source review, evidence freshness and permitted reuse remain operator responsibilities;
+the [data templates](../data/README.md) never authorize fabricated records.
 
 ## Foundation verification
 

@@ -1,6 +1,6 @@
 # AI Cosmetic Product Advisor — Technical Requirements
 
-Status: Implemented baseline plus planned contracts · Version: 1.1 · Updated: 28 October 2026
+Status: Implemented local MVP; optional hosted/MCP contracts remain deferred · Version: 1.1 · Updated: 7 December 2026
 
 Audience: engineers implementing and verifying the project. Product scope, delivery
 baseline, and release order are defined in the [PRD index](README.md). This document
@@ -36,7 +36,7 @@ Public hosting, authentication/accounts, autonomous/general-purpose agents, vect
 | Retrieval | HTTPX for approved sources; BeautifulSoup only for an explicitly permitted HTML integration |
 | Verification | Pytest for deterministic behavior and integration fixtures; separate live-source/local-model smoke checks |
 
-**TR-03 — Reproducible dependencies.** Use `pyproject.toml` and `uv.lock` as the canonical dependency definition/resolution, with generated hashed `requirements*.txt` compatibility exports. Record adapters and transitive dependencies needed to reproduce each release. Validate official integration contracts before locking versions. Qwen3 4B remains a model candidate, not a required download.
+**TR-03 — Reproducible dependencies.** Use `pyproject.toml` and `uv.lock` as the canonical dependency definition/resolution, with generated hashed `requirements*.txt` compatibility exports. Record adapters and transitive dependencies needed to reproduce each release. Validate official integration contracts before locking versions. The selected `qwen3:4b` model has dated installed-model acceptance on the target Apple M1/8 GB Mac. Catalog browsing does not require a model download; see the [acceptance audit](../reports/mvp-acceptance-reconciliation.md).
 
 ## 3. Architecture and component boundaries
 

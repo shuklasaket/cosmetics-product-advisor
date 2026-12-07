@@ -1,6 +1,9 @@
 # PRD 04 — Evidence-Backed Customer Review Analysis
 
-Status: Draft · Dependencies: [PRD 01](01-catalog-and-search.md) · Source: report §§2, 4–5, 13, 15–17
+Status: Implemented; scoped local acceptance reconciled 7 December 2026 · Dependencies: [PRD 01](01-catalog-and-search.md) · Source: report §§2, 4–5, 13, 15–17
+
+See the [dated acceptance reconciliation](../reports/mvp-acceptance-reconciliation.md)
+for maintainer merges, verification evidence and continuing data/model limits.
 
 ## Problem and outcome
 

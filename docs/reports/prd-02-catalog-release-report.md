@@ -1,5 +1,11 @@
 # PRD 02 catalog release evidence
 
+Current reconciliation (7 December 2026): the implementation/acceptance PRs below
+were subsequently maintainer-merged. Historical pending statements describe the
+recorded observation, not today's merge state. See the
+[MVP acceptance audit](mvp-acceptance-reconciliation.md) for verified merges, reruns,
+current issue/board status and the final PRD 09 documentation review boundary.
+
 Observed on 26 November 2026 in the target Apple-silicon Mac workspace. This report
 records release evidence for [US-035](https://github.com/shuklasaket/cosmetics-product-advisor/issues/35)
 in PR #60, subsequently merged by the maintainer as `1c9429f` on 26 November 2026.

@@ -1,5 +1,11 @@
 # PRD 07 conversation acceptance report
 
+Current reconciliation (7 December 2026): the implementation/acceptance PRs below
+were subsequently maintainer-merged. Historical pending statements describe the
+recorded observation, not today's merge state. See the
+[MVP acceptance audit](mvp-acceptance-reconciliation.md) for verified merges, reruns,
+current issue/board status and the final PRD 09 documentation review boundary.
+
 Executed 5 December 2026 on arm64 macOS 26.5.2 for
 [US-089](https://github.com/shuklasaket/cosmetics-product-advisor/issues/89).
 The conversation/worker increment and its scoped verification pass. This report

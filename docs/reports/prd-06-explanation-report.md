@@ -1,5 +1,11 @@
 # PRD 06 explanation integration verification
 
+Current reconciliation (7 December 2026): the implementation/acceptance PRs below
+were subsequently maintainer-merged. Historical pending statements describe the
+recorded observation, not today's merge state. See the
+[MVP acceptance audit](mvp-acceptance-reconciliation.md) for verified merges, reruns,
+current issue/board status and the final PRD 09 documentation review boundary.
+
 Implementation and acceptance evidence for
 [US-084](https://github.com/shuklasaket/cosmetics-product-advisor/issues/84),
 observed on 4 December 2026. This is an open review increment; the maintainer owns
