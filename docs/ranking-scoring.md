@@ -69,7 +69,8 @@ candidates=validated_batches)` to use public extraction from the existing review
 pipeline. It accepts `AnalysisRun.candidates` from successful batches, including
 partial successful analysis, without starting or reconstructing a model run.
 The sample must identify current exact variants; findings are revalidated against
-their actual review text and explicit metadata using `review-support-v1`. Unknown
+their actual review text and explicit metadata using the current review support
+policy. Earlier evidence payloads still parse and undergo the current support checks. Unknown
 IDs, duplicate review IDs/findings, future samples, changed variant mappings,
 unsupported claims and unknown protocol versions are rejected. Each candidate
 batch belongs to one product. Partial or failed batches contribute no findings.

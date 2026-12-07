@@ -3,8 +3,8 @@
 A local application for comparing sunscreen and moisturiser available in India using sourced product facts, review evidence, ingredient screening, and transparent ranking.
 
 **Current stage:** all nine local-MVP feature increments are maintainer-merged.
-PRDs 01–08 have reconciled acceptance; PRD 09's final documentation reconciliation
-is in review. The app includes the 25-product catalog, manual refresh, limited ingredient
+Scoped acceptance is complete for PRDs 01–09 following the
+[final acceptance merge](https://github.com/shuklasaket/cosmetics-product-advisor/pull/111). The app includes the 25-product catalog, manual refresh, limited ingredient
 screening, private review analysis, deterministic ranking/comparison, grounded local
 explanations, five-role conversation, opt-in preferences and usage reports.
 See the [7 December acceptance audit](docs/reports/mvp-acceptance-reconciliation.md)

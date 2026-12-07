@@ -5,6 +5,11 @@ All nine feature increments are merged. The previously open PRD 02, 03, 05, 06
 and 07 parents are reconciled against their actual acceptance evidence. PRD 09
 remains In review for this final documentation change; its implementation and
 executed release checks pass. The maintainer alone reviews and merges this PR.
+The maintainer merged [PR #111](https://github.com/shuklasaket/cosmetics-product-advisor/pull/111)
+later on 7 December 2026. Required CI passed and [PRD 09 #98](https://github.com/shuklasaket/cosmetics-product-advisor/issues/98)
+was read back as closed with the Done label and Project status. The pre-merge
+status below records the original audit handoff.
+
 No tagged/public release, calibrated product quality or clinical assurance is claimed.
 
 ## Requirement and merge coverage

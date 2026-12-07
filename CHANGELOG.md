@@ -12,6 +12,10 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Added
 
+- Private local review evidence for three exact-pack moisturisers and a text-free
+  verifier manifest, extending the earlier four sunscreen variants.
+  ([#112](https://github.com/shuklasaket/cosmetics-product-advisor/issues/112))
+
 - Verify the privately authorized 20-review/four-product genuine sample with
   hash-bound permission/provenance metadata, supported recurring complaints and
   benefits, local model/cache acceptance and text-free reports. Restricted excerpts
@@ -324,6 +328,10 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
   ([#1](https://github.com/shuklasaket/cosmetics-product-advisor/pull/1))
 
 ### Fixed
+
+- Reject a negative review finding when its only support negates the complaint
+  with a spaced or typographic `non` prefix. Reanalyze previously cached results
+  under the new support policy. ([#112](https://github.com/shuklasaket/cosmetics-product-advisor/issues/112))
 
 - Reconcile one product-count row across multiple review sources and keep missing
   source totals unknown. Constrain review prompt v4 to supplied sentiment/aspect
