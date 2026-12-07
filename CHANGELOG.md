@@ -246,6 +246,10 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Changed
 
+- A dated India catalog recheck with 46 observations for 19 existing variants,
+  including nine full ingredient declarations and explicit gaps where availability
+  could not be confirmed. ([#115](https://github.com/shuklasaket/cosmetics-product-advisor/issues/115))
+
 - Reconciled the local MVP's merged acceptance evidence, PRD lifecycle and Kanban
   projections; recorded fresh genuine-source, private-review, controller and usage
   checks while preserving evidence dates, private-use limits and uncalibrated scoring.
