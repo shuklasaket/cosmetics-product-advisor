@@ -87,7 +87,10 @@ def test_verification_group_is_separate():
     assert not page.exception
     assert "Requires verification" in [s.value for s in page.subheader]
     assert not any(c.value.startswith("Recommendation ") for c in page.caption)
-    assert any("incomplete_ingredient_evidence" in t.value for t in page.text)
+    assert page.get_by_key("verification_products").text[0].value == (
+        "1. Synthetic Brand · Synthetic Screen"
+    )
+    assert not any("incomplete_ingredient_evidence" in t.value for t in page.text)
 
 
 def test_freshness_rechecked(monkeypatch):
@@ -100,7 +103,10 @@ def test_freshness_rechecked(monkeypatch):
     monkeypatch.setattr(ranking, "assessment_time", lambda: datetime.now(UTC) + timedelta(days=8))
     page.run()
     assert not any(c.value.startswith("Recommendation ") for c in page.caption)
-    assert any("stale_price" in t.value for t in page.text)
+    assert page.get_by_key("verification_products").text[0].value == (
+        "1. Synthetic Brand · Synthetic Screen"
+    )
+    assert not any("stale_price" in t.value for t in page.text)
 
 
 def test_review_findings_are_sourced_without_ranking_model_calls(monkeypatch):

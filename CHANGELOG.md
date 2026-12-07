@@ -242,6 +242,12 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Changed
 
+- Match **Requires verification** to the compact **Withheld products** layout in
+  search and conversation: at most five numbered brand/name/product-link rows,
+  with safe URL fallbacks and same-snapshot identities. Verification products remain
+  separate and unscored; detailed reasons stay in the session-only policy handoff
+  ([US-109](https://github.com/shuklasaket/cosmetics-product-advisor/issues/109)).
+
 - Simplify withheld products in search and conversation to at most five numbered
   rows with brand, product name and a sourced product URL; keep links bound to
   the assessed snapshot and show an honest fallback when unavailable

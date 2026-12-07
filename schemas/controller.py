@@ -204,6 +204,7 @@ class ControllerResult(Contract):
     ranking: RankingResult | None = Field(default=None, repr=False)
     explanation: ExplanationResult | None = Field(default=None, repr=False)
     withheld_products: tuple[WithheldProduct, ...] = Field(default=(), max_length=5, repr=False)
+    verification_products: tuple[WithheldProduct, ...] = Field(default=(), max_length=5, repr=False)
     coverage: Coverage = Field(default_factory=Coverage)
     counts: Counts = Field(default_factory=Counts)
     events: tuple[ControllerEvent, ...] = ()
@@ -213,7 +214,10 @@ class ControllerResult(Contract):
         if self.status in {"completed", "partial", "empty"} and self.ranking is None:
             raise ValueError("Published recommendations require validated ranking.")
         if self.status in {"failed", "cancelled", "awaiting_input"} and (
-            self.ranking is not None or self.explanation is not None or self.withheld_products
+            self.ranking is not None
+            or self.explanation is not None
+            or self.withheld_products
+            or self.verification_products
         ):
             raise ValueError("Failed/cancelled runs cannot publish recommendations.")
         if self.withheld_products and (
@@ -222,4 +226,10 @@ class ControllerResult(Contract):
             != tuple(c.product_id for c in self.ranking.eligibility.excluded[:5])
         ):
             raise ValueError("Withheld presentation must match the validated excluded candidates.")
+        if self.verification_products and (
+            self.ranking is None
+            or tuple(p.product_id for p in self.verification_products)
+            != tuple(c.product_id for c in self.ranking.eligibility.verification_required[:5])
+        ):
+            raise ValueError("Verification presentation must match the validated candidates.")
         return self

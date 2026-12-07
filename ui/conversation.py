@@ -14,7 +14,7 @@ from services.intake import QUESTIONS
 from ui.explanations import STATUS, render_explanation
 from ui.preferences import current_preferences
 from ui.search_form import clear_search_state
-from ui.withheld_products import render_withheld_products
+from ui.withheld_products import render_verification_products, render_withheld_products
 
 
 def new_worker(settings: Settings) -> ConversationWorker:
@@ -154,10 +154,7 @@ def _result(result: ControllerResult) -> None:
             else:
                 st.info("Explanation unavailable after execution stopped. Validated scores only.")
     render_withheld_products(result.withheld_products)
-    if ranking.eligibility.verification_required:
-        st.caption("Requires verification")
-        for candidate in ranking.eligibility.verification_required:
-            st.text(f"{candidate.product_id}: {', '.join(candidate.reason_codes)}")
+    render_verification_products(result.verification_products)
 
 
 @st.fragment(run_every=0.5)

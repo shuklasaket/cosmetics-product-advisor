@@ -69,14 +69,20 @@ def test_does_not_include_eligible_or_verification_required_products():
     assert withheld_product_links(value, result.eligibility.candidates) == ()
 
 
+@pytest.mark.parametrize("group", ["withheld", "verification"])
 @pytest.mark.parametrize("url", [None, "javascript:alert(1)", "https://user:pass@example.test/p"])
-def test_names_stay_literal_and_missing_or_unsafe_links_stay_inert(url):
+def test_names_stay_literal_and_missing_or_unsafe_links_stay_inert(url, group):
     def script():
         import streamlit as st
 
-        from ui.withheld_products import render_withheld_products
+        from ui.withheld_products import render_verification_products, render_withheld_products
 
-        render_withheld_products(st.session_state["rows"])
+        render = (
+            render_verification_products
+            if st.session_state["group"] == "verification"
+            else render_withheld_products
+        )
+        render(st.session_state["rows"])
 
     row = WithheldProduct.model_construct(
         product_id="synthetic",
@@ -86,6 +92,7 @@ def test_names_stay_literal_and_missing_or_unsafe_links_stay_inert(url):
     )
     page = AppTest.from_function(script)
     page.session_state["rows"] = (row,)
+    page.session_state["group"] = group
     page.run()
     assert not page.exception
     assert [t.value for t in page.text] == [
