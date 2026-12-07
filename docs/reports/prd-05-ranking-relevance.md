@@ -28,7 +28,7 @@ The relevant product evidence is linked in the seed. See the [La Shield listing]
 [Minimalist listing](https://beminimalist.co/products/light-fluid-spf-50-sunscreen?variant=45875483115681),
 [CeraVe Oil Control listing](https://www.1mg.com/otc/cerave-oil-control-moisturising-gel-cream-otc1090621),
 [CeraVe lotion listing](https://www.1mg.com/otc/cerave-moisturising-lotion-for-normal-to-dry-skin-otc910895)
-and [Bioderma manufacturer page](https://www.bioderma-india.in/our-products/atoderm/creme-ultra).
+and [Bioderma manufacturer page](https://www.bioderma-india.in/our-products/atoderm/creme).
 
 Both arms use the same hard-eligible pool. The baseline sorts verified regular
 price in paise, then stable ID. Every eligible set fits within three items and
