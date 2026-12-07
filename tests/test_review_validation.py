@@ -214,3 +214,21 @@ def test_dispatch_bounds_unknown_sentiment_and_rejects_inferred_synonyms(tmp_pat
     assert cache_key(value.reviews, "model") != cache_key(
         value.reviews, "model", prompt="review-extraction-v3"
     )
+
+
+@pytest.mark.parametrize(
+    "text", ["A non sticky formula.", "A non‑sticky formula.", "A non greasy cream."]
+)
+def test_non_prefix_cannot_support_a_complaint(text):
+    record = reviews(1).reviews[0].model_copy(update={"text": text})
+    aspect = "greasy" if "greasy" in text else "sticky"
+    unsupported = candidate(
+        record, sentiment="negative", positive_aspects=[], negative_aspects=[aspect]
+    )
+    with pytest.raises(ValueError, match="Unsupported review finding"):
+        validate_candidate(unsupported, (record,))
+
+
+def test_non_greasy_remains_a_supported_positive_aspect():
+    record = reviews(1).reviews[0].model_copy(update={"text": "A non-greasy cream."})
+    assert validate_candidate(candidate(record, positive_aspects=["non-greasy"]), (record,))

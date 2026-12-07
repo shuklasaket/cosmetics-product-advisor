@@ -33,7 +33,8 @@ in cache identity; model attempts record the resolved digest when available.
 ## Contract and limits
 
 `services/review_analysis.py` directly composes the local adapter, reviews-v1 sample and usage
-repository. The protocol is `review-evidence-v1`, prompt `review-extraction-v4`, candidate schema
+repository. The protocol is `review-evidence-v1`, prompt `review-extraction-v4`, support policy
+`review-support-v2`, candidate schema
 `review-candidate-v1`, role `review-evidence`. Only review ID, permitted excerpt and explicit
 skin types are dispatched. Each candidate has a review ID, sentiment, positive/negative aspects
 and explicit skin types. Schema, complete batch ID coverage and duplicate IDs are checked;

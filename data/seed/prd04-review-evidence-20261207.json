@@ -1,0 +1,338 @@
+{
+  "contract_version": "private-review-release-v1",
+  "evidence_kind": "genuine_private",
+  "sample_sha256": "e24cd8a5454dc7d0d682dda58e8eceeb584deb24c08847d213332d2a090ecf81",
+  "authorization": {
+    "scope": "private_local",
+    "redistribution_allowed": false,
+    "permission_reference": "https://github.com/shuklasaket/cosmetics-product-advisor/issues/112",
+    "attribution": "Nykaa and NykaaMan private local excerpts. Retained earlier sample authorization in #64 and #105. Maintainer extended the same source for this private sample on 7 December 2026 in #112.",
+    "checked_on": "2026-12-07"
+  },
+  "records": [
+    {
+      "review_id": "nykaa-minimalist-20260824",
+      "text_sha256": "85facff099184c7d87016f324539fded4796368355cb6cd6ed23478a92e484f4",
+      "source_review_id": null,
+      "source_variant_id": null,
+      "verification_reference": "https://github.com/shuklasaket/cosmetics-product-advisor/issues/64"
+    },
+    {
+      "review_id": "nykaa-minimalist-20260819",
+      "text_sha256": "6b41da960c25e818522519ba4c3c4a5b023b2857e3b41779cea2dccd815da7ca",
+      "source_review_id": null,
+      "source_variant_id": null,
+      "verification_reference": "https://github.com/shuklasaket/cosmetics-product-advisor/issues/64"
+    },
+    {
+      "review_id": "nykaa-minimalist-20260813",
+      "text_sha256": "718c6bf9c33431d29e9f6eeb84bdcb44f2bf4c2e4a24c9b867aecbd826e25db0",
+      "source_review_id": null,
+      "source_variant_id": null,
+      "verification_reference": "https://github.com/shuklasaket/cosmetics-product-advisor/issues/64"
+    },
+    {
+      "review_id": "nykaa-minimalist-20260805",
+      "text_sha256": "b5d7258de6b7204a242247ad34288f833768644b1d9af0046f620162c0a46480",
+      "source_review_id": null,
+      "source_variant_id": null,
+      "verification_reference": "https://github.com/shuklasaket/cosmetics-product-advisor/issues/64"
+    },
+    {
+      "review_id": "nykaa-minimalist-20260720",
+      "text_sha256": "4aede8c1a402a98dd7b526cb8c128f3c2b06f5142bfae77e7ac4883c0f84cdeb",
+      "source_review_id": null,
+      "source_variant_id": null,
+      "verification_reference": "https://github.com/shuklasaket/cosmetics-product-advisor/issues/64"
+    },
+    {
+      "review_id": "nykaa-reequil-20230130",
+      "text_sha256": "a03ff69be861b49fa5b0946e201ba5e59e101c214dc5f967758286406fab79ce",
+      "source_review_id": null,
+      "source_variant_id": null,
+      "verification_reference": "https://github.com/shuklasaket/cosmetics-product-advisor/issues/64"
+    },
+    {
+      "review_id": "nykaa-mamaearth-20230731",
+      "text_sha256": "28cdd1c7e22323008a7120d306cbfc3f2b073c370185518bdadb4adae1904a3e",
+      "source_review_id": null,
+      "source_variant_id": null,
+      "verification_reference": "https://github.com/shuklasaket/cosmetics-product-advisor/issues/64"
+    },
+    {
+      "review_id": "nykaa-aqualogica-20220625",
+      "text_sha256": "cabb92e7a53863c3ece8a3593e6bf24775d88e6a21d8bd6f140b2413715445a1",
+      "source_review_id": null,
+      "source_variant_id": null,
+      "verification_reference": "https://github.com/shuklasaket/cosmetics-product-advisor/issues/64"
+    },
+    {
+      "review_id": "nykaa-review-37133073",
+      "text_sha256": "afa040e44ff84b191fc005ffe89826794ce79717e31845a87ee12fa6f4a321ca",
+      "source_review_id": "37133073",
+      "source_variant_id": "528137",
+      "verification_reference": "https://www.nykaaman.com/re-equil-ultra-matte-dry-touch-sunscreen-gel-spf-50/reviews/8425811"
+    },
+    {
+      "review_id": "nykaa-review-25055114",
+      "text_sha256": "3fee943fe3458177b2fa3161b9446e60f0406884320c3242c4e6cac2977b56be",
+      "source_review_id": "25055114",
+      "source_variant_id": "528137",
+      "verification_reference": "https://www.nykaaman.com/re-equil-ultra-matte-dry-touch-sunscreen-gel-spf-50/reviews/8425811"
+    },
+    {
+      "review_id": "nykaa-review-25405279",
+      "text_sha256": "037298535b178d3dac73cb06dbee7d8095506444335bd07548f7ed111a262a1b",
+      "source_review_id": "25405279",
+      "source_variant_id": "528137",
+      "verification_reference": "https://www.nykaaman.com/re-equil-ultra-matte-dry-touch-sunscreen-gel-spf-50/reviews/8425811"
+    },
+    {
+      "review_id": "nykaa-review-20768278",
+      "text_sha256": "5de3cf22a418efdc173567378ddc15d75394aad954ad69f9360ada9288db6b51",
+      "source_review_id": "20768278",
+      "source_variant_id": "528137",
+      "verification_reference": "https://www.nykaaman.com/re-equil-ultra-matte-dry-touch-sunscreen-gel-spf-50/reviews/8425811"
+    },
+    {
+      "review_id": "nykaa-review-36070694",
+      "text_sha256": "423e284c2ab4eb6f57abe2aecb53cd107bad54844a0c2bd6edbb9b603ceda86a",
+      "source_review_id": "36070694",
+      "source_variant_id": "9279640",
+      "verification_reference": "https://www.nykaaman.com/mamaearth-vitamin-c-daily-glow-sunscreen/reviews/9279642"
+    },
+    {
+      "review_id": "nykaa-review-51009649",
+      "text_sha256": "8978687454d1b94dd4a7ac649b766f667595f429b3628fbb426ecfbdb48b6efa",
+      "source_review_id": "51009649",
+      "source_variant_id": "9279640",
+      "verification_reference": "https://www.nykaaman.com/mamaearth-vitamin-c-daily-glow-sunscreen/reviews/9279642"
+    },
+    {
+      "review_id": "nykaa-review-37623577",
+      "text_sha256": "93a6ed8f1de1ce6cdc4ef3efe40f62664a63ef300c30c804b98166659ab4f56a",
+      "source_review_id": "37623577",
+      "source_variant_id": "9279640",
+      "verification_reference": "https://www.nykaaman.com/mamaearth-vitamin-c-daily-glow-sunscreen/reviews/9279642"
+    },
+    {
+      "review_id": "nykaa-review-38592538",
+      "text_sha256": "25c06ffc3122188cbf1514c3bf10b96b1dbb8407f9f6f7eeda411a7e974751f8",
+      "source_review_id": "38592538",
+      "source_variant_id": "9279640",
+      "verification_reference": "https://www.nykaaman.com/mamaearth-vitamin-c-daily-glow-sunscreen/reviews/9279642"
+    },
+    {
+      "review_id": "nykaa-review-37092931",
+      "text_sha256": "41c78978caf5b84dedc6520e2857d69208b9580f68476476adbae8e198b5fd87",
+      "source_review_id": "37092931",
+      "source_variant_id": "5009759",
+      "verification_reference": "https://www.nykaaman.com/aqualogica-glow-dewy-sunscreen-with-papaya-vitamin-c/reviews/10593377"
+    },
+    {
+      "review_id": "nykaa-review-34559144",
+      "text_sha256": "35e2ba1a0a18145c31488220d5d81279d990ae76fe7a66a627ae6120365aa7bc",
+      "source_review_id": "34559144",
+      "source_variant_id": "5009759",
+      "verification_reference": "https://www.nykaaman.com/aqualogica-glow-dewy-sunscreen-with-papaya-vitamin-c/reviews/10593377"
+    },
+    {
+      "review_id": "nykaa-review-56608917",
+      "text_sha256": "4edde642a7ebedc43eab1613435707de80a8943acb6775b7df274afdac677ea4",
+      "source_review_id": "56608917",
+      "source_variant_id": "5009759",
+      "verification_reference": "https://www.nykaaman.com/aqualogica-glow-dewy-sunscreen-with-papaya-vitamin-c/reviews/10593377"
+    },
+    {
+      "review_id": "nykaa-review-51626289",
+      "text_sha256": "80cff0f9f3bf8da19d43ced1cbe0b2f7a4d3d9dfa0a3153b55916393daceecc2",
+      "source_review_id": "51626289",
+      "source_variant_id": "5009759",
+      "verification_reference": "https://www.nykaaman.com/aqualogica-glow-dewy-sunscreen-with-papaya-vitamin-c/reviews/10593377"
+    },
+    {
+      "review_id": "nykaa-review-51748237",
+      "text_sha256": "36f298d24fa3ff5e169bb462d330fa22ca431783525c874a61e0dd70d8e1d2f3",
+      "source_review_id": "51748237",
+      "source_variant_id": "4524075",
+      "verification_reference": "https://www.nykaaman.com/minimalist-vitamin-b5-10percent-moisturizer/reviews/18876941"
+    },
+    {
+      "review_id": "nykaa-review-32609117",
+      "text_sha256": "fe1c8a76dee114878ccc31a98033635c3645618554d6e1d22a0dd3ae92c140c6",
+      "source_review_id": "32609117",
+      "source_variant_id": "4524075",
+      "verification_reference": "https://www.nykaaman.com/minimalist-vitamin-b5-10percent-moisturizer/reviews/18876941"
+    },
+    {
+      "review_id": "nykaa-review-58451158",
+      "text_sha256": "c24eefee573c544f351a262a32a370dbf96effa323f2d8a7f37d71813cd225c1",
+      "source_review_id": "58451158",
+      "source_variant_id": "4524075",
+      "verification_reference": "https://www.nykaaman.com/minimalist-vitamin-b5-10percent-moisturizer/reviews/18876941"
+    },
+    {
+      "review_id": "nykaa-review-56866583",
+      "text_sha256": "d3308846edf933d2d131571e5d15c715be906099c9b15e97dc29e55b66d22394",
+      "source_review_id": "56866583",
+      "source_variant_id": "4524075",
+      "verification_reference": "https://www.nykaaman.com/minimalist-vitamin-b5-10percent-moisturizer/reviews/18876941"
+    },
+    {
+      "review_id": "nykaa-review-56846898",
+      "text_sha256": "6a5b3fc62690d6a02f0e1c096b4cb13c735193fb4e811f8192813d76dd999973",
+      "source_review_id": "56846898",
+      "source_variant_id": "4524075",
+      "verification_reference": "https://www.nykaaman.com/minimalist-vitamin-b5-10percent-moisturizer/reviews/18876941"
+    },
+    {
+      "review_id": "nykaa-review-35171901",
+      "text_sha256": "8db813b5cb44e03bd03f3b7e29531f664582427c2f675d3cf4af624976b3085f",
+      "source_review_id": "35171901",
+      "source_variant_id": "654494",
+      "verification_reference": "https://www.nykaaman.com/re-equil-ceramide-hyaluronic-acid-moisturiser-for-normal-to-dry-skin/reviews/654494"
+    },
+    {
+      "review_id": "nykaa-review-34363953",
+      "text_sha256": "1f970b10a0903e1684b6785476405d322d0b0ee726a86a1b4118a1a5cd4cf10c",
+      "source_review_id": "34363953",
+      "source_variant_id": "654494",
+      "verification_reference": "https://www.nykaaman.com/re-equil-ceramide-hyaluronic-acid-moisturiser-for-normal-to-dry-skin/reviews/654494"
+    },
+    {
+      "review_id": "nykaa-review-57796882",
+      "text_sha256": "58ee6a9f6c29b8dfdc8aa2338041caa8b88e288a960227181108085a8ac38400",
+      "source_review_id": "57796882",
+      "source_variant_id": "654494",
+      "verification_reference": "https://www.nykaaman.com/re-equil-ceramide-hyaluronic-acid-moisturiser-for-normal-to-dry-skin/reviews/654494"
+    },
+    {
+      "review_id": "nykaa-review-43130241",
+      "text_sha256": "4744341380218142a77ab269c8d47a65df257fcaa3b3123f186a74e38ed97195",
+      "source_review_id": "43130241",
+      "source_variant_id": "654494",
+      "verification_reference": "https://www.nykaaman.com/re-equil-ceramide-hyaluronic-acid-moisturiser-for-normal-to-dry-skin/reviews/654494"
+    },
+    {
+      "review_id": "nykaa-review-33590536",
+      "text_sha256": "2c2c4b7524f77310c95c3bad9390169f3123fef77af08279231177458282e203",
+      "source_review_id": "33590536",
+      "source_variant_id": "654494",
+      "verification_reference": "https://www.nykaaman.com/re-equil-ceramide-hyaluronic-acid-moisturiser-for-normal-to-dry-skin/reviews/654494"
+    },
+    {
+      "review_id": "nykaa-review-56952569",
+      "text_sha256": "153cccc352040abe2522c6354e76fe9f80165c45e6ec7e73b7ca7fce2fd2a3d5",
+      "source_review_id": "56952569",
+      "source_variant_id": "18873612",
+      "verification_reference": "https://www.nykaaman.com/cerave-oil-control-gel-cream-lightweight-moisturizer/reviews/18873612"
+    },
+    {
+      "review_id": "nykaa-review-56438845",
+      "text_sha256": "264623f1c42e78415297aeb48c6a4f760f98a54e2a04d5f21c1f80f341ceb50a",
+      "source_review_id": "56438845",
+      "source_variant_id": "18873612",
+      "verification_reference": "https://www.nykaaman.com/cerave-oil-control-gel-cream-lightweight-moisturizer/reviews/18873612"
+    },
+    {
+      "review_id": "nykaa-review-57712790",
+      "text_sha256": "0f9881aca8634922fa4f07d69f19075ece4e058684153d2dc65a304148dba015",
+      "source_review_id": "57712790",
+      "source_variant_id": "18873612",
+      "verification_reference": "https://www.nykaaman.com/cerave-oil-control-gel-cream-lightweight-moisturizer/reviews/18873612"
+    },
+    {
+      "review_id": "nykaa-review-57348244",
+      "text_sha256": "bf52b73c7fcbc51ec6ae61997032930deb997f661c67f6d3c552e8cceb9f3ae4",
+      "source_review_id": "57348244",
+      "source_variant_id": "18873612",
+      "verification_reference": "https://www.nykaaman.com/cerave-oil-control-gel-cream-lightweight-moisturizer/reviews/18873612"
+    },
+    {
+      "review_id": "nykaa-review-56915653",
+      "text_sha256": "0a1fd56bbb3d01aae79b31df9aa784586166510779e4340e9b16a4d2a647b55d",
+      "source_review_id": "56915653",
+      "source_variant_id": "18873612",
+      "verification_reference": "https://www.nykaaman.com/cerave-oil-control-gel-cream-lightweight-moisturizer/reviews/18873612"
+    }
+  ],
+  "source_variants": [
+    {
+      "product_id": "reequil-ultra-matte-spf50-50g",
+      "source_variant_id": "528137",
+      "source_reference": "https://www.nykaaman.com/re-equil-ultra-matte-dry-touch-sunscreen-gel-spf-50/reviews/8425811"
+    },
+    {
+      "product_id": "mamaearth-vitamin-c-daily-glow-spf50-50g",
+      "source_variant_id": "9279640",
+      "source_reference": "https://www.nykaaman.com/mamaearth-vitamin-c-daily-glow-sunscreen/reviews/9279642"
+    },
+    {
+      "product_id": "aqualogica-glow-dewy-spf50-50g",
+      "source_variant_id": "5009759",
+      "source_reference": "https://www.nykaaman.com/aqualogica-glow-dewy-sunscreen-with-papaya-vitamin-c/reviews/10593377"
+    },
+    {
+      "product_id": "minimalist-vitamin-b5-moisturizer-50g",
+      "source_reference": "https://www.nykaaman.com/minimalist-vitamin-b5-10percent-moisturizer/reviews/18876941",
+      "source_variant_id": "4524075"
+    },
+    {
+      "product_id": "reequil-ceramide-ha-moisturiser-100g",
+      "source_reference": "https://www.nykaaman.com/re-equil-ceramide-hyaluronic-acid-moisturiser-for-normal-to-dry-skin/reviews/654494",
+      "source_variant_id": "654494"
+    },
+    {
+      "product_id": "cerave-oil-control-gel-cream-52ml",
+      "source_reference": "https://www.nykaaman.com/cerave-oil-control-gel-cream-lightweight-moisturizer/reviews/18873612",
+      "source_variant_id": "18873612"
+    }
+  ],
+  "aspects": [
+    {
+      "product_id": "minimalist-light-fluid-spf50-50ml",
+      "kind": "recurring",
+      "polarity": "positive",
+      "aspect": "lightweight",
+      "review_ids": [
+        "nykaa-minimalist-20260813",
+        "nykaa-minimalist-20260720"
+      ]
+    },
+    {
+      "product_id": "reequil-ultra-matte-spf50-50g",
+      "kind": "recurring",
+      "polarity": "negative",
+      "aspect": "greasy",
+      "review_ids": [
+        "nykaa-review-37133073",
+        "nykaa-review-25055114"
+      ]
+    },
+    {
+      "product_id": "reequil-ultra-matte-spf50-50g",
+      "kind": "single",
+      "polarity": "negative",
+      "aspect": "drying",
+      "review_ids": [
+        "nykaa-review-25405279"
+      ]
+    },
+    {
+      "product_id": "mamaearth-vitamin-c-daily-glow-spf50-50g",
+      "kind": "single",
+      "polarity": "negative",
+      "aspect": "sticky",
+      "review_ids": [
+        "nykaa-review-36070694"
+      ]
+    }
+  ],
+  "skin_type": {
+    "product_id": "minimalist-light-fluid-spf50-50ml",
+    "skin_type": "oily",
+    "review_ids": [
+      "nykaa-minimalist-20260824"
+    ]
+  }
+}

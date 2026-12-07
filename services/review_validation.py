@@ -10,7 +10,7 @@ from schemas.reviews import ReviewRecord
 # Canonical aspects are deliberately narrow. New language requires reviewed rules/tests.
 POSITIVE = ("absorbs smoothly", "lightweight", "moisturizing", "hydrating", "non-greasy")
 NEGATIVE = ("sticky", "greasy", "drying", "irritation", "strong fragrance")
-POLICY = "review-support-v1"
+POLICY = "review-support-v2"
 PROMPT_VERSION = "review-extraction-v4"
 
 
@@ -25,7 +25,12 @@ def supported_aspects(text: str, vocabulary: tuple[str, ...]) -> set[str]:
         ):
             continue
         for aspect in vocabulary:
-            if re.search(r"(?<![\w-])" + re.escape(aspect) + r"(?![\w-])", sentence):
+            match = r"(?<![\w-])" + re.escape(aspect) + r"(?![\w-])"
+            # A loose prefix ("non sticky", "non‑sticky") can otherwise match
+            # the negative word on its own. Treat that aspect as ambiguous.
+            if aspect in NEGATIVE and re.search(r"\bnon[\s\u2010-\u2015-]+" + match, sentence):
+                continue
+            if re.search(match, sentence):
                 supported.add(aspect)
     return supported
 

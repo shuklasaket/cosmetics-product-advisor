@@ -61,7 +61,7 @@ class ScoringPolicy(Contract):
 class ReviewScoringEvidence(Contract):
     """Public imported sample plus extraction batches; revalidate support before use."""
 
-    validation_version: Literal["review-support-v1"] = "review-support-v1"
+    validation_version: Literal["review-support-v1", "review-support-v2"] = "review-support-v2"
     sample: ReviewSample
     candidates: tuple[ReviewCandidate, ...] = ()
 
