@@ -1,6 +1,6 @@
 # AI Cosmetic Product Advisor — PRD Index
 
-Status: PRDs 01–08 acceptance reconciled; PRD 09 final documentation in review; all feature increments merged · Updated: 7 December 2026
+Status: PRDs 01–09 accepted for the local MVP · Updated: 7 December 2026
 
 These PRDs turn the supplied technical report into nine small, cumulative product releases. Each release adds a usable screen or workflow to the same application and includes a deployment boundary and observable acceptance checks. The documents contain requirements, not user stories or an implementation backlog.
 
@@ -70,7 +70,7 @@ the authoritative acceptance history; historical reports retain their observatio
 | 06 | Supported claim-level citations, bounded local generation and factual fallback | #79 reconciled Done after #104; current genuine positive examples and validated local explanations are rechecked. |
 | 07 | Exactly five controlled roles, private corrections, progress/cancel/reset and structured parity | #86 reconciled Done after #92 and resolved upstream gates; five current genuine-catalog journeys pass, including explicit empty/partial outcomes. |
 | 08 | Explicitly reviewed three-field preferences, restart defaults, edit/delete/disable and separate session clear | #93 Done after #97; nine fresh-process restart/privacy stages pass again. |
-| 09 | Usage/export, seven-case replay, twelve boundaries, measured cache A/B and local demonstration | #99/#100 Done after #101; final #98 documentation reconciliation remains In review, including the USE-04/TR-17 wording alignment. |
+| 09 | Usage/export, seven-case replay, twelve boundaries, measured cache A/B and local demonstration | #98–#100 Done after #101 and #111. The final documentation aligns USE-04 with TR-17. |
 
 No product requirement is removed by this reconciliation. Remaining operator work is
 keeping permitted evidence current and respecting the private-review boundary. Public
