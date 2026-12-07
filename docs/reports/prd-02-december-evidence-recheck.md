@@ -4,7 +4,8 @@ The optional [dated batch](../../data/seed/catalog-recheck-20261207.json) append
 46 observations across 19 of 25 existing variants. It records 18 regular prices,
 ten availability observations and nine full ingredient declarations with matching
 completeness observations. The product IDs, pack identities and earlier
-observations keep their original dates. No ratings, review counts, promotions,
+observations keep their original dates. Direct brand storefronts are attributed
+as manufacturer sources, and third-party shops as retailer sources. No ratings, review counts, promotions,
 images or marketing claims enter this batch.
 
 | Variant | Selected offer or evidence outcome |

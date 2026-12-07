@@ -178,13 +178,13 @@
       "enabled": true
     },
     {
-      "source_id": "retailer:mamaearth-vitamin-c-daily-glow-spf50-50g:recheck-20261207",
-      "source_type": "retailer",
+      "source_id": "manufacturer:mamaearth-vitamin-c-daily-glow-spf50-50g:recheck-20261207",
+      "source_type": "manufacturer",
       "source_reference": "https://mamaearth.in/products/vitamin-c-daily-glow-sunscreen-with-vitamin-c-turmeric-for-sun-protection-glow-50-g",
       "access_conditions": "Public HTTPS India product page manually reviewed.",
       "reuse_conditions": "Maintainer-approved limited factual extraction for a non-commercial demonstration; images, reviews, marketing prose, certificates, temporary promotions and personal data are excluded.",
       "permission_reference": "document:us-019-source-policy-v1",
-      "attribution": "Exact-pack fact observations attributed to the linked retailer page for Mamaearth.",
+      "attribution": "Exact-pack fact observations attributed to the linked manufacturer storefront for Mamaearth.",
       "last_checked": "2026-12-07T12:48:54Z",
       "enabled": true
     },
@@ -200,13 +200,13 @@
       "enabled": true
     },
     {
-      "source_id": "retailer:aqualogica-glow-dewy-spf50-50g:recheck-20261207",
-      "source_type": "retailer",
+      "source_id": "manufacturer:aqualogica-glow-dewy-spf50-50g:recheck-20261207",
+      "source_type": "manufacturer",
       "source_reference": "https://aqualogica.in/products/glow-dewy-sunscreen-50g",
       "access_conditions": "Public HTTPS India product page manually reviewed.",
       "reuse_conditions": "Maintainer-approved limited factual extraction for a non-commercial demonstration; images, reviews, marketing prose, certificates, temporary promotions and personal data are excluded.",
       "permission_reference": "document:us-019-source-policy-v1",
-      "attribution": "Exact-pack fact observations attributed to the linked retailer page for Aqualogica.",
+      "attribution": "Exact-pack fact observations attributed to the linked manufacturer storefront for Aqualogica.",
       "last_checked": "2026-12-07T12:48:54Z",
       "enabled": true
     },
@@ -222,13 +222,13 @@
       "enabled": true
     },
     {
-      "source_id": "retailer:reequil-ultra-matte-spf50-50g:recheck-20261207",
-      "source_type": "retailer",
+      "source_id": "manufacturer:reequil-ultra-matte-spf50-50g:recheck-20261207",
+      "source_type": "manufacturer",
       "source_reference": "https://www.reequil.com/products/ultra-matte-dry-touch-sunscreen-gel-spf-50-pa",
       "access_conditions": "Public HTTPS India product page manually reviewed.",
       "reuse_conditions": "Maintainer-approved limited factual extraction for a non-commercial demonstration; images, reviews, marketing prose, certificates, temporary promotions and personal data are excluded.",
       "permission_reference": "document:us-019-source-policy-v1",
-      "attribution": "Exact-pack fact observations attributed to the linked retailer page for Re'equil.",
+      "attribution": "Exact-pack fact observations attributed to the linked manufacturer storefront for Re'equil.",
       "last_checked": "2026-12-07T12:48:54Z",
       "enabled": true
     },
@@ -244,13 +244,13 @@
       "enabled": true
     },
     {
-      "source_id": "retailer:minimalist-vitamin-b5-moisturizer-50g:recheck-20261207",
-      "source_type": "retailer",
+      "source_id": "manufacturer:minimalist-vitamin-b5-moisturizer-50g:recheck-20261207",
+      "source_type": "manufacturer",
       "source_reference": "https://beminimalist.co/products/vitamin-b5-10-moisturizer",
       "access_conditions": "Public HTTPS India product page manually reviewed.",
       "reuse_conditions": "Maintainer-approved limited factual extraction for a non-commercial demonstration; images, reviews, marketing prose, certificates, temporary promotions and personal data are excluded.",
       "permission_reference": "document:us-019-source-policy-v1",
-      "attribution": "Exact-pack fact observations attributed to the linked retailer page for Minimalist.",
+      "attribution": "Exact-pack fact observations attributed to the linked manufacturer storefront for Minimalist.",
       "last_checked": "2026-12-07T12:48:54Z",
       "enabled": true
     },
@@ -266,13 +266,13 @@
       "enabled": true
     },
     {
-      "source_id": "retailer:reequil-ceramide-ha-moisturiser-100g:recheck-20261207",
-      "source_type": "retailer",
+      "source_id": "manufacturer:reequil-ceramide-ha-moisturiser-100g:recheck-20261207",
+      "source_type": "manufacturer",
       "source_reference": "https://www.reequil.com/collections/all/products/ceramide-hyaluronic-acid-moisturiser-for-normal-to-dry-skin",
       "access_conditions": "Public HTTPS India product page manually reviewed.",
       "reuse_conditions": "Maintainer-approved limited factual extraction for a non-commercial demonstration; images, reviews, marketing prose, certificates, temporary promotions and personal data are excluded.",
       "permission_reference": "document:us-019-source-policy-v1",
-      "attribution": "Exact-pack fact observations attributed to the linked retailer page for Re'equil.",
+      "attribution": "Exact-pack fact observations attributed to the linked manufacturer storefront for Re'equil.",
       "last_checked": "2026-12-07T12:48:54Z",
       "enabled": true
     },
@@ -288,13 +288,13 @@
       "enabled": true
     },
     {
-      "source_id": "retailer:mamaearth-cocoa-rich-moisturizing-cream-50g:recheck-20261207",
-      "source_type": "retailer",
+      "source_id": "manufacturer:mamaearth-cocoa-rich-moisturizing-cream-50g:recheck-20261207",
+      "source_type": "manufacturer",
       "source_reference": "https://mamaearth.in/products/cocoa-rich-moisturizing-cream-with-cocoa-butter-vitamin-e-for-deep-nourishment-50-g",
       "access_conditions": "Public HTTPS India product page manually reviewed.",
       "reuse_conditions": "Maintainer-approved limited factual extraction for a non-commercial demonstration; images, reviews, marketing prose, certificates, temporary promotions and personal data are excluded.",
       "permission_reference": "document:us-019-source-policy-v1",
-      "attribution": "Exact-pack fact observations attributed to the linked retailer page for Mamaearth.",
+      "attribution": "Exact-pack fact observations attributed to the linked manufacturer storefront for Mamaearth.",
       "last_checked": "2026-12-07T12:48:54Z",
       "enabled": true
     },
@@ -310,13 +310,13 @@
       "enabled": true
     },
     {
-      "source_id": "retailer:minimalist-multi-vitamin-spf50-50g:recheck-20261207",
-      "source_type": "retailer",
+      "source_id": "manufacturer:minimalist-multi-vitamin-spf50-50g:recheck-20261207",
+      "source_type": "manufacturer",
       "source_reference": "https://beminimalist.co/products/multi-vitamin-spf-50",
       "access_conditions": "Public HTTPS India product page manually reviewed.",
       "reuse_conditions": "Maintainer-approved limited factual extraction for a non-commercial demonstration; images, reviews, marketing prose, certificates, temporary promotions and personal data are excluded.",
       "permission_reference": "document:us-019-source-policy-v1",
-      "attribution": "Exact-pack fact observations attributed to the linked retailer page for Minimalist.",
+      "attribution": "Exact-pack fact observations attributed to the linked manufacturer storefront for Minimalist.",
       "last_checked": "2026-12-07T12:48:54Z",
       "enabled": true
     },
@@ -332,13 +332,13 @@
       "enabled": true
     },
     {
-      "source_id": "retailer:foxtale-dewy-finish-spf50-50ml:recheck-20261207",
-      "source_type": "retailer",
+      "source_id": "manufacturer:foxtale-dewy-finish-spf50-50ml:recheck-20261207",
+      "source_type": "manufacturer",
       "source_reference": "https://foxtale.in/products/spf-50-dewy-finish-sunscreen",
       "access_conditions": "Public HTTPS India product page manually reviewed.",
       "reuse_conditions": "Maintainer-approved limited factual extraction for a non-commercial demonstration; images, reviews, marketing prose, certificates, temporary promotions and personal data are excluded.",
       "permission_reference": "document:us-019-source-policy-v1",
-      "attribution": "Exact-pack fact observations attributed to the linked retailer page for Foxtale.",
+      "attribution": "Exact-pack fact observations attributed to the linked manufacturer storefront for Foxtale.",
       "last_checked": "2026-12-07T12:48:54Z",
       "enabled": true
     },
@@ -354,13 +354,13 @@
       "enabled": true
     },
     {
-      "source_id": "retailer:reequil-oxybenzone-free-spf50-50g:recheck-20261207",
-      "source_type": "retailer",
+      "source_id": "manufacturer:reequil-oxybenzone-free-spf50-50g:recheck-20261207",
+      "source_type": "manufacturer",
       "source_reference": "https://www.reequil.com/collections/all/products/oxybenzone-free-sunscreen-spf-50-for-oily-acne-prone-skin",
       "access_conditions": "Public HTTPS India product page manually reviewed.",
       "reuse_conditions": "Maintainer-approved limited factual extraction for a non-commercial demonstration; images, reviews, marketing prose, certificates, temporary promotions and personal data are excluded.",
       "permission_reference": "document:us-019-source-policy-v1",
-      "attribution": "Exact-pack fact observations attributed to the linked retailer page for Re'equil.",
+      "attribution": "Exact-pack fact observations attributed to the linked manufacturer storefront for Re'equil.",
       "last_checked": "2026-12-07T12:48:54Z",
       "enabled": true
     },
@@ -376,13 +376,13 @@
       "enabled": true
     },
     {
-      "source_id": "retailer:aqualogica-hydrate-dewy-spf50-50g:recheck-20261207",
-      "source_type": "retailer",
+      "source_id": "manufacturer:aqualogica-hydrate-dewy-spf50-50g:recheck-20261207",
+      "source_type": "manufacturer",
       "source_reference": "https://aqualogica.in/products/hydrate-sunscreen-with-coconut-water-and-hyaluronic-acid-50-gm",
       "access_conditions": "Public HTTPS India product page manually reviewed.",
       "reuse_conditions": "Maintainer-approved limited factual extraction for a non-commercial demonstration; images, reviews, marketing prose, certificates, temporary promotions and personal data are excluded.",
       "permission_reference": "document:us-019-source-policy-v1",
-      "attribution": "Exact-pack fact observations attributed to the linked retailer page for Aqualogica.",
+      "attribution": "Exact-pack fact observations attributed to the linked manufacturer storefront for Aqualogica.",
       "last_checked": "2026-12-07T12:48:54Z",
       "enabled": true
     },
@@ -398,13 +398,13 @@
       "enabled": true
     },
     {
-      "source_id": "retailer:aqualogica-illuminate-dewy-spf50-50g:recheck-20261207",
-      "source_type": "retailer",
+      "source_id": "manufacturer:aqualogica-illuminate-dewy-spf50-50g:recheck-20261207",
+      "source_type": "manufacturer",
       "source_reference": "https://aqualogica.in/products/illuminate-dewy-sunscreen-spf-50-pa-with-wild-berries-alpha-arbutin-50-g",
       "access_conditions": "Public HTTPS India product page manually reviewed.",
       "reuse_conditions": "Maintainer-approved limited factual extraction for a non-commercial demonstration; images, reviews, marketing prose, certificates, temporary promotions and personal data are excluded.",
       "permission_reference": "document:us-019-source-policy-v1",
-      "attribution": "Exact-pack fact observations attributed to the linked retailer page for Aqualogica.",
+      "attribution": "Exact-pack fact observations attributed to the linked manufacturer storefront for Aqualogica.",
       "last_checked": "2026-12-07T12:48:54Z",
       "enabled": true
     },
@@ -420,13 +420,13 @@
       "enabled": true
     },
     {
-      "source_id": "retailer:minimalist-marula-oil-moisturizer-50g:recheck-20261207",
-      "source_type": "retailer",
+      "source_id": "manufacturer:minimalist-marula-oil-moisturizer-50g:recheck-20261207",
+      "source_type": "manufacturer",
       "source_reference": "https://beminimalist.co/products/marula-05-moisturizer",
       "access_conditions": "Public HTTPS India product page manually reviewed.",
       "reuse_conditions": "Maintainer-approved limited factual extraction for a non-commercial demonstration; images, reviews, marketing prose, certificates, temporary promotions and personal data are excluded.",
       "permission_reference": "document:us-019-source-policy-v1",
-      "attribution": "Exact-pack fact observations attributed to the linked retailer page for Minimalist.",
+      "attribution": "Exact-pack fact observations attributed to the linked manufacturer storefront for Minimalist.",
       "last_checked": "2026-12-07T12:48:54Z",
       "enabled": true
     },
@@ -442,13 +442,13 @@
       "enabled": true
     },
     {
-      "source_id": "retailer:reequil-oil-free-moisturiser-50g:recheck-20261207",
-      "source_type": "retailer",
+      "source_id": "manufacturer:reequil-oil-free-moisturiser-50g:recheck-20261207",
+      "source_type": "manufacturer",
       "source_reference": "https://www.reequil.com/products/oil-free-moisturiser-50g",
       "access_conditions": "Public HTTPS India product page manually reviewed.",
       "reuse_conditions": "Maintainer-approved limited factual extraction for a non-commercial demonstration; images, reviews, marketing prose, certificates, temporary promotions and personal data are excluded.",
       "permission_reference": "document:us-019-source-policy-v1",
-      "attribution": "Exact-pack fact observations attributed to the linked retailer page for Re'equil.",
+      "attribution": "Exact-pack fact observations attributed to the linked manufacturer storefront for Re'equil.",
       "last_checked": "2026-12-07T12:48:54Z",
       "enabled": true
     },
@@ -464,13 +464,13 @@
       "enabled": true
     },
     {
-      "source_id": "retailer:foxtale-oil-balancing-moisturizer-50ml:recheck-20261207",
-      "source_type": "retailer",
+      "source_id": "manufacturer:foxtale-oil-balancing-moisturizer-50ml:recheck-20261207",
+      "source_type": "manufacturer",
       "source_reference": "https://foxtale.in/products/oil-balancing-moisturizer?variant=FXN-POBM50",
       "access_conditions": "Public HTTPS India product page manually reviewed.",
       "reuse_conditions": "Maintainer-approved limited factual extraction for a non-commercial demonstration; images, reviews, marketing prose, certificates, temporary promotions and personal data are excluded.",
       "permission_reference": "document:us-019-source-policy-v1",
-      "attribution": "Exact-pack fact observations attributed to the linked retailer page for Foxtale.",
+      "attribution": "Exact-pack fact observations attributed to the linked manufacturer storefront for Foxtale.",
       "last_checked": "2026-12-07T12:48:54Z",
       "enabled": true
     },
@@ -486,13 +486,13 @@
       "enabled": true
     },
     {
-      "source_id": "retailer:foxtale-brightening-moisturizer-50ml:recheck-20261207",
-      "source_type": "retailer",
+      "source_id": "manufacturer:foxtale-brightening-moisturizer-50ml:recheck-20261207",
+      "source_type": "manufacturer",
       "source_reference": "https://foxtale.in/products/brightening-moisturizer?variant=FXN-BDBM50",
       "access_conditions": "Public HTTPS India product page manually reviewed.",
       "reuse_conditions": "Maintainer-approved limited factual extraction for a non-commercial demonstration; images, reviews, marketing prose, certificates, temporary promotions and personal data are excluded.",
       "permission_reference": "document:us-019-source-policy-v1",
-      "attribution": "Exact-pack fact observations attributed to the linked retailer page for Foxtale.",
+      "attribution": "Exact-pack fact observations attributed to the linked manufacturer storefront for Foxtale.",
       "last_checked": "2026-12-07T12:48:54Z",
       "enabled": true
     },
@@ -508,13 +508,13 @@
       "enabled": true
     },
     {
-      "source_id": "retailer:aqualogica-glow-jello-moisturizer-50g:recheck-20261207",
-      "source_type": "retailer",
+      "source_id": "manufacturer:aqualogica-glow-jello-moisturizer-50g:recheck-20261207",
+      "source_type": "manufacturer",
       "source_reference": "https://aqualogica.in/products/glow-jell-o-moisturiser-with-vitamin-c-and-papaya-for-illuminating-moisturization-and-skin-hydration-non-sticky-50-gm",
       "access_conditions": "Public HTTPS India product page manually reviewed.",
       "reuse_conditions": "Maintainer-approved limited factual extraction for a non-commercial demonstration; images, reviews, marketing prose, certificates, temporary promotions and personal data are excluded.",
       "permission_reference": "document:us-019-source-policy-v1",
-      "attribution": "Exact-pack fact observations attributed to the linked retailer page for Aqualogica.",
+      "attribution": "Exact-pack fact observations attributed to the linked manufacturer storefront for Aqualogica.",
       "last_checked": "2026-12-07T12:48:54Z",
       "enabled": true
     },
@@ -790,7 +790,7 @@
     {
       "evidence_id": "e:mamaearth-vitamin-c-daily-glow-spf50-50g:price_paise:recheck-20261207",
       "product_id": "mamaearth-vitamin-c-daily-glow-spf50-50g",
-      "source_id": "retailer:mamaearth-vitamin-c-daily-glow-spf50-50g:recheck-20261207",
+      "source_id": "manufacturer:mamaearth-vitamin-c-daily-glow-spf50-50g:recheck-20261207",
       "field_name": "price_paise",
       "value": 39900,
       "country": "India",
@@ -799,7 +799,7 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:mamaearth-vitamin-c-daily-glow-spf50-50g",
-      "snapshot_id": "snapshot:mamaearth-vitamin-c-daily-glow-spf50-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:mamaearth-vitamin-c-daily-glow-spf50-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
@@ -880,7 +880,7 @@
     {
       "evidence_id": "e:aqualogica-glow-dewy-spf50-50g:price_paise:recheck-20261207",
       "product_id": "aqualogica-glow-dewy-spf50-50g",
-      "source_id": "retailer:aqualogica-glow-dewy-spf50-50g:recheck-20261207",
+      "source_id": "manufacturer:aqualogica-glow-dewy-spf50-50g:recheck-20261207",
       "field_name": "price_paise",
       "value": 44900,
       "country": "India",
@@ -889,13 +889,13 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:aqualogica-glow-dewy-spf50-50g",
-      "snapshot_id": "snapshot:aqualogica-glow-dewy-spf50-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:aqualogica-glow-dewy-spf50-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
       "evidence_id": "e:aqualogica-glow-dewy-spf50-50g:availability:recheck-20261207",
       "product_id": "aqualogica-glow-dewy-spf50-50g",
-      "source_id": "retailer:aqualogica-glow-dewy-spf50-50g:recheck-20261207",
+      "source_id": "manufacturer:aqualogica-glow-dewy-spf50-50g:recheck-20261207",
       "field_name": "availability",
       "value": [],
       "country": null,
@@ -904,7 +904,7 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:aqualogica-glow-dewy-spf50-50g",
-      "snapshot_id": "snapshot:aqualogica-glow-dewy-spf50-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:aqualogica-glow-dewy-spf50-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
@@ -985,7 +985,7 @@
     {
       "evidence_id": "e:reequil-ultra-matte-spf50-50g:price_paise:recheck-20261207",
       "product_id": "reequil-ultra-matte-spf50-50g",
-      "source_id": "retailer:reequil-ultra-matte-spf50-50g:recheck-20261207",
+      "source_id": "manufacturer:reequil-ultra-matte-spf50-50g:recheck-20261207",
       "field_name": "price_paise",
       "value": 64500,
       "country": "India",
@@ -994,13 +994,13 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:reequil-ultra-matte-spf50-50g",
-      "snapshot_id": "snapshot:reequil-ultra-matte-spf50-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:reequil-ultra-matte-spf50-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
       "evidence_id": "e:reequil-ultra-matte-spf50-50g:availability:recheck-20261207",
       "product_id": "reequil-ultra-matte-spf50-50g",
-      "source_id": "retailer:reequil-ultra-matte-spf50-50g:recheck-20261207",
+      "source_id": "manufacturer:reequil-ultra-matte-spf50-50g:recheck-20261207",
       "field_name": "availability",
       "value": [
         "India"
@@ -1011,13 +1011,13 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:reequil-ultra-matte-spf50-50g",
-      "snapshot_id": "snapshot:reequil-ultra-matte-spf50-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:reequil-ultra-matte-spf50-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
       "evidence_id": "e:reequil-ultra-matte-spf50-50g:ingredient_declaration:recheck-20261207",
       "product_id": "reequil-ultra-matte-spf50-50g",
-      "source_id": "retailer:reequil-ultra-matte-spf50-50g:recheck-20261207",
+      "source_id": "manufacturer:reequil-ultra-matte-spf50-50g:recheck-20261207",
       "field_name": "ingredient_declaration",
       "value": "Cyclopentasiloxane, Dimethicone/Vinyl Dimethicone Crosspolymer, Ethylhexyl Methoxycinnamate, Caprylyl Methicone, Neopentyl Glycol Diheptanoate, Diethylhexyl Butamido Triazone, Zinc Oxide, Diethylamino Hydroxybenzoyl Hexyl Benzoate, PEG-12 Dimethicone/PPG-20 Crosspolymer, Tapioca Starch, Titanium Dioxide, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Caprylic/Capric Triglyceride, Dicaprylyl Carbonate, Physalis Angulata Extract, Alumina, Triethoxycaprylylsilane, Polymethylsilsesquioxane, Simethicone, Dimethylmethoxy Chromanol, Tocopherol, Fragrance",
       "country": null,
@@ -1026,13 +1026,13 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:reequil-ultra-matte-spf50-50g",
-      "snapshot_id": "snapshot:reequil-ultra-matte-spf50-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:reequil-ultra-matte-spf50-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
       "evidence_id": "e:reequil-ultra-matte-spf50-50g:ingredient_completeness:recheck-20261207",
       "product_id": "reequil-ultra-matte-spf50-50g",
-      "source_id": "retailer:reequil-ultra-matte-spf50-50g:recheck-20261207",
+      "source_id": "manufacturer:reequil-ultra-matte-spf50-50g:recheck-20261207",
       "field_name": "ingredient_completeness",
       "value": "complete",
       "country": null,
@@ -1041,7 +1041,7 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:reequil-ultra-matte-spf50-50g",
-      "snapshot_id": "snapshot:reequil-ultra-matte-spf50-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:reequil-ultra-matte-spf50-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
@@ -1122,7 +1122,7 @@
     {
       "evidence_id": "e:minimalist-vitamin-b5-moisturizer-50g:price_paise:recheck-20261207",
       "product_id": "minimalist-vitamin-b5-moisturizer-50g",
-      "source_id": "retailer:minimalist-vitamin-b5-moisturizer-50g:recheck-20261207",
+      "source_id": "manufacturer:minimalist-vitamin-b5-moisturizer-50g:recheck-20261207",
       "field_name": "price_paise",
       "value": 34900,
       "country": "India",
@@ -1131,13 +1131,13 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:minimalist-vitamin-b5-moisturizer-50g",
-      "snapshot_id": "snapshot:minimalist-vitamin-b5-moisturizer-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:minimalist-vitamin-b5-moisturizer-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
       "evidence_id": "e:minimalist-vitamin-b5-moisturizer-50g:availability:recheck-20261207",
       "product_id": "minimalist-vitamin-b5-moisturizer-50g",
-      "source_id": "retailer:minimalist-vitamin-b5-moisturizer-50g:recheck-20261207",
+      "source_id": "manufacturer:minimalist-vitamin-b5-moisturizer-50g:recheck-20261207",
       "field_name": "availability",
       "value": [
         "India"
@@ -1148,13 +1148,13 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:minimalist-vitamin-b5-moisturizer-50g",
-      "snapshot_id": "snapshot:minimalist-vitamin-b5-moisturizer-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:minimalist-vitamin-b5-moisturizer-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
       "evidence_id": "e:minimalist-vitamin-b5-moisturizer-50g:ingredient_declaration:recheck-20261207",
       "product_id": "minimalist-vitamin-b5-moisturizer-50g",
-      "source_id": "retailer:minimalist-vitamin-b5-moisturizer-50g:recheck-20261207",
+      "source_id": "manufacturer:minimalist-vitamin-b5-moisturizer-50g:recheck-20261207",
       "field_name": "ingredient_declaration",
       "value": "Water/ Aqua, Cyclopentasiloxane, Panthenol, PEG/PPG-18/18 Dimethicone, Glycerin, Hydrogenated Polyisobutene, Betaine, Sodium Hyaluronate, Allantoin, Copper Gluconate, Dimethicone Crosspolymer, Xylitylglucoside, Anhydroxylitol, Xylitol, Magnesium Aspartate, Zinc Gluconate, Pentylene Glycol, Magnesium Sulphate Heptahydrate, Phenoxyethanol, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Carbomer, Ethylhexylglycerin",
       "country": null,
@@ -1163,13 +1163,13 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:minimalist-vitamin-b5-moisturizer-50g",
-      "snapshot_id": "snapshot:minimalist-vitamin-b5-moisturizer-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:minimalist-vitamin-b5-moisturizer-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
       "evidence_id": "e:minimalist-vitamin-b5-moisturizer-50g:ingredient_completeness:recheck-20261207",
       "product_id": "minimalist-vitamin-b5-moisturizer-50g",
-      "source_id": "retailer:minimalist-vitamin-b5-moisturizer-50g:recheck-20261207",
+      "source_id": "manufacturer:minimalist-vitamin-b5-moisturizer-50g:recheck-20261207",
       "field_name": "ingredient_completeness",
       "value": "complete",
       "country": null,
@@ -1178,7 +1178,7 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:minimalist-vitamin-b5-moisturizer-50g",
-      "snapshot_id": "snapshot:minimalist-vitamin-b5-moisturizer-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:minimalist-vitamin-b5-moisturizer-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
@@ -1259,7 +1259,7 @@
     {
       "evidence_id": "e:reequil-ceramide-ha-moisturiser-100g:ingredient_declaration:recheck-20261207",
       "product_id": "reequil-ceramide-ha-moisturiser-100g",
-      "source_id": "retailer:reequil-ceramide-ha-moisturiser-100g:recheck-20261207",
+      "source_id": "manufacturer:reequil-ceramide-ha-moisturiser-100g:recheck-20261207",
       "field_name": "ingredient_declaration",
       "value": "Aqua, Caprylic/Capric Triglyceride, Propanediol, Cetearyl Ethylhexanoate,Glycerin, C14-22 Alcohols, Ethylhexyl Stearate, Triisostearin, Mangifera Indica Seed Butter, Glyceryl Stearate, PEG-100 Stearate, Stearyl Alcohol, Octyldodecanol, Diethylhexyl Carbonate, Dimethicone, Panthenol, Squalane, Simmondsia Chinensis Seed Oil, C12-20 Alkyl Glucoside, Coco-Caprylate/Caprate, Cetyl Alcohol, Borago Officinalis Seed Oil, Saccharide Isomerate, Ceramide Ap, Phytosphingosine, Phytosterols, Caprylhydroxamic Acid, Carbomer, Ethylhexylglycerin, Ethylhexyl Palmitate, Sodium Hyaluronate, Ceramide Np, Ceramide Eop, Pentylene Glycol, Cetearyl Olivate, Sorbitan Olivate, Tocopheryl Acetate, Phenoxyethanol, Lecithin, 1,2-Hexanediol, Sodium Hyaluronate Crosspolymer, Xanthan Gum, Allantoin, Potassium Cetyl Phosphate, Citric Acid, Sodium Citrate, Triethanolamine, Fragrance",
       "country": null,
@@ -1268,13 +1268,13 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:reequil-ceramide-ha-moisturiser-100g",
-      "snapshot_id": "snapshot:reequil-ceramide-ha-moisturiser-100g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:reequil-ceramide-ha-moisturiser-100g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
       "evidence_id": "e:reequil-ceramide-ha-moisturiser-100g:ingredient_completeness:recheck-20261207",
       "product_id": "reequil-ceramide-ha-moisturiser-100g",
-      "source_id": "retailer:reequil-ceramide-ha-moisturiser-100g:recheck-20261207",
+      "source_id": "manufacturer:reequil-ceramide-ha-moisturiser-100g:recheck-20261207",
       "field_name": "ingredient_completeness",
       "value": "complete",
       "country": null,
@@ -1283,7 +1283,7 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:reequil-ceramide-ha-moisturiser-100g",
-      "snapshot_id": "snapshot:reequil-ceramide-ha-moisturiser-100g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:reequil-ceramide-ha-moisturiser-100g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
@@ -1364,7 +1364,7 @@
     {
       "evidence_id": "e:mamaearth-cocoa-rich-moisturizing-cream-50g:price_paise:recheck-20261207",
       "product_id": "mamaearth-cocoa-rich-moisturizing-cream-50g",
-      "source_id": "retailer:mamaearth-cocoa-rich-moisturizing-cream-50g:recheck-20261207",
+      "source_id": "manufacturer:mamaearth-cocoa-rich-moisturizing-cream-50g:recheck-20261207",
       "field_name": "price_paise",
       "value": 14900,
       "country": "India",
@@ -1373,7 +1373,7 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:mamaearth-cocoa-rich-moisturizing-cream-50g",
-      "snapshot_id": "snapshot:mamaearth-cocoa-rich-moisturizing-cream-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:mamaearth-cocoa-rich-moisturizing-cream-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
@@ -1454,7 +1454,7 @@
     {
       "evidence_id": "e:minimalist-multi-vitamin-spf50-50g:price_paise:recheck-20261207",
       "product_id": "minimalist-multi-vitamin-spf50-50g",
-      "source_id": "retailer:minimalist-multi-vitamin-spf50-50g:recheck-20261207",
+      "source_id": "manufacturer:minimalist-multi-vitamin-spf50-50g:recheck-20261207",
       "field_name": "price_paise",
       "value": 39900,
       "country": "India",
@@ -1463,13 +1463,13 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:minimalist-multi-vitamin-spf50-50g",
-      "snapshot_id": "snapshot:minimalist-multi-vitamin-spf50-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:minimalist-multi-vitamin-spf50-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
       "evidence_id": "e:minimalist-multi-vitamin-spf50-50g:availability:recheck-20261207",
       "product_id": "minimalist-multi-vitamin-spf50-50g",
-      "source_id": "retailer:minimalist-multi-vitamin-spf50-50g:recheck-20261207",
+      "source_id": "manufacturer:minimalist-multi-vitamin-spf50-50g:recheck-20261207",
       "field_name": "availability",
       "value": [
         "India"
@@ -1480,13 +1480,13 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:minimalist-multi-vitamin-spf50-50g",
-      "snapshot_id": "snapshot:minimalist-multi-vitamin-spf50-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:minimalist-multi-vitamin-spf50-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
       "evidence_id": "e:minimalist-multi-vitamin-spf50-50g:ingredient_declaration:recheck-20261207",
       "product_id": "minimalist-multi-vitamin-spf50-50g",
-      "source_id": "retailer:minimalist-multi-vitamin-spf50-50g:recheck-20261207",
+      "source_id": "manufacturer:minimalist-multi-vitamin-spf50-50g:recheck-20261207",
       "field_name": "ingredient_declaration",
       "value": "Water/Aqua, Octocrylene, Butyl Methoxydibenzoylmethane, Isododecane, Niacinamide, Caprylic/Capric Triglyceride, Arachidyl Alcohol, Titanium Dioxide, Propylene Glycol Dicaprylate/Dicaprate, Diisopropyl Sebacate, Ethylhexyl Triazone, Diisopropyl Adipate, C12-15 Alkyl Benzoate, Butylene Glycol, Allantoin, Panthenol, Sodium Hyaluronate, Linoleic Acid, Linolenic Acid, Behenyl Alcohol, Arachidyl Glucoside, Phenoxyethanol, Glyceryl Stearate, PEG-100 Stearate, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Tocopheryl acetate, Acacia Senegal Gum, Xanthan Gum, Ethylhexylglycerin, Silica, Trisodium Ethylenediamine Disuccinate",
       "country": null,
@@ -1495,13 +1495,13 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:minimalist-multi-vitamin-spf50-50g",
-      "snapshot_id": "snapshot:minimalist-multi-vitamin-spf50-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:minimalist-multi-vitamin-spf50-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
       "evidence_id": "e:minimalist-multi-vitamin-spf50-50g:ingredient_completeness:recheck-20261207",
       "product_id": "minimalist-multi-vitamin-spf50-50g",
-      "source_id": "retailer:minimalist-multi-vitamin-spf50-50g:recheck-20261207",
+      "source_id": "manufacturer:minimalist-multi-vitamin-spf50-50g:recheck-20261207",
       "field_name": "ingredient_completeness",
       "value": "complete",
       "country": null,
@@ -1510,7 +1510,7 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:minimalist-multi-vitamin-spf50-50g",
-      "snapshot_id": "snapshot:minimalist-multi-vitamin-spf50-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:minimalist-multi-vitamin-spf50-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
@@ -1591,7 +1591,7 @@
     {
       "evidence_id": "e:foxtale-dewy-finish-spf50-50ml:price_paise:recheck-20261207",
       "product_id": "foxtale-dewy-finish-spf50-50ml",
-      "source_id": "retailer:foxtale-dewy-finish-spf50-50ml:recheck-20261207",
+      "source_id": "manufacturer:foxtale-dewy-finish-spf50-50ml:recheck-20261207",
       "field_name": "price_paise",
       "value": 49500,
       "country": "India",
@@ -1600,13 +1600,13 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:foxtale-dewy-finish-spf50-50ml",
-      "snapshot_id": "snapshot:foxtale-dewy-finish-spf50-50ml:retailer:2026-12-07",
+      "snapshot_id": "snapshot:foxtale-dewy-finish-spf50-50ml:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
       "evidence_id": "e:foxtale-dewy-finish-spf50-50ml:ingredient_declaration:recheck-20261207",
       "product_id": "foxtale-dewy-finish-spf50-50ml",
-      "source_id": "retailer:foxtale-dewy-finish-spf50-50ml:recheck-20261207",
+      "source_id": "manufacturer:foxtale-dewy-finish-spf50-50ml:recheck-20261207",
       "field_name": "ingredient_declaration",
       "value": "Aqua,  C12-15 alkyl benzoate, Propylene glycol, Cyclopentasiloxane, Methylene Bis-Benzotriazolyl Tetramethylbutylphenol, Decyl Glucoside, Xanthan Gum, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Ethylhexyl triazone, Dimethicone, Ceteareth-20,  Sodium Acrylate/Acryloyldimethyltaurate/Dimethylacrylamide Crosspolymer, Isohexadecane, Polysorbate 60, Niacinamide, Phenoxyethanol, Ethylhexylglycerin, Octenidine HCl, Glyceryl monostearate, Glycerin, Polymethylsilsesquioxane, Rosmarinus Officinalis Leaf Extract, Palmitoyl Tetrapeptide-7, Pentylene Glycol, Chrysin, D-Panthenol, Tocopherol, Carbomer, Triethanolamine, Disodium EDTA, Allergen free fragrance",
       "country": null,
@@ -1615,13 +1615,13 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:foxtale-dewy-finish-spf50-50ml",
-      "snapshot_id": "snapshot:foxtale-dewy-finish-spf50-50ml:retailer:2026-12-07",
+      "snapshot_id": "snapshot:foxtale-dewy-finish-spf50-50ml:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
       "evidence_id": "e:foxtale-dewy-finish-spf50-50ml:ingredient_completeness:recheck-20261207",
       "product_id": "foxtale-dewy-finish-spf50-50ml",
-      "source_id": "retailer:foxtale-dewy-finish-spf50-50ml:recheck-20261207",
+      "source_id": "manufacturer:foxtale-dewy-finish-spf50-50ml:recheck-20261207",
       "field_name": "ingredient_completeness",
       "value": "complete",
       "country": null,
@@ -1630,7 +1630,7 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:foxtale-dewy-finish-spf50-50ml",
-      "snapshot_id": "snapshot:foxtale-dewy-finish-spf50-50ml:retailer:2026-12-07",
+      "snapshot_id": "snapshot:foxtale-dewy-finish-spf50-50ml:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
@@ -1711,7 +1711,7 @@
     {
       "evidence_id": "e:reequil-oxybenzone-free-spf50-50g:price_paise:recheck-20261207",
       "product_id": "reequil-oxybenzone-free-spf50-50g",
-      "source_id": "retailer:reequil-oxybenzone-free-spf50-50g:recheck-20261207",
+      "source_id": "manufacturer:reequil-oxybenzone-free-spf50-50g:recheck-20261207",
       "field_name": "price_paise",
       "value": 39500,
       "country": "India",
@@ -1720,13 +1720,13 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:reequil-oxybenzone-free-spf50-50g",
-      "snapshot_id": "snapshot:reequil-oxybenzone-free-spf50-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:reequil-oxybenzone-free-spf50-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
       "evidence_id": "e:reequil-oxybenzone-free-spf50-50g:availability:recheck-20261207",
       "product_id": "reequil-oxybenzone-free-spf50-50g",
-      "source_id": "retailer:reequil-oxybenzone-free-spf50-50g:recheck-20261207",
+      "source_id": "manufacturer:reequil-oxybenzone-free-spf50-50g:recheck-20261207",
       "field_name": "availability",
       "value": [
         "India"
@@ -1737,13 +1737,13 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:reequil-oxybenzone-free-spf50-50g",
-      "snapshot_id": "snapshot:reequil-oxybenzone-free-spf50-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:reequil-oxybenzone-free-spf50-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
       "evidence_id": "e:reequil-oxybenzone-free-spf50-50g:ingredient_declaration:recheck-20261207",
       "product_id": "reequil-oxybenzone-free-spf50-50g",
-      "source_id": "retailer:reequil-oxybenzone-free-spf50-50g:recheck-20261207",
+      "source_id": "manufacturer:reequil-oxybenzone-free-spf50-50g:recheck-20261207",
       "field_name": "ingredient_declaration",
       "value": "Aqua, Octocrylene, Ethylhexyl Salicylate, Diethylhexyl Carbonate, Glycerin, Neopentyl Glycol Diheptanoate, Potassium Cetyl Phosphate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Methylene Bis-Benzotriazolyl Tetramethylbutylphenol, Cetyl Alcohol, Butylene Glycol, Tris-Biphenyl Triazine, Dimethicone, Stearyl Alcohol, Sodium Polyacrylate, Olea Europaea Leaf Extract, Phenoxyethanol, Hydrogenated Polydecene, Decyl Glucoside, Tocopheryl Acetate, Xanthan Gum, Triethanolamine, Caprylyl Methicone, Microcrystalline Wax, Disodium EDTA, Ethylhexylglycerin, Arachidyl Alcohol, Propylene Glycol, Silica Silylate, Disodium Phosphate, Trideceth-6",
       "country": null,
@@ -1752,13 +1752,13 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:reequil-oxybenzone-free-spf50-50g",
-      "snapshot_id": "snapshot:reequil-oxybenzone-free-spf50-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:reequil-oxybenzone-free-spf50-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
       "evidence_id": "e:reequil-oxybenzone-free-spf50-50g:ingredient_completeness:recheck-20261207",
       "product_id": "reequil-oxybenzone-free-spf50-50g",
-      "source_id": "retailer:reequil-oxybenzone-free-spf50-50g:recheck-20261207",
+      "source_id": "manufacturer:reequil-oxybenzone-free-spf50-50g:recheck-20261207",
       "field_name": "ingredient_completeness",
       "value": "complete",
       "country": null,
@@ -1767,7 +1767,7 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:reequil-oxybenzone-free-spf50-50g",
-      "snapshot_id": "snapshot:reequil-oxybenzone-free-spf50-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:reequil-oxybenzone-free-spf50-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
@@ -1848,7 +1848,7 @@
     {
       "evidence_id": "e:aqualogica-hydrate-dewy-spf50-50g:price_paise:recheck-20261207",
       "product_id": "aqualogica-hydrate-dewy-spf50-50g",
-      "source_id": "retailer:aqualogica-hydrate-dewy-spf50-50g:recheck-20261207",
+      "source_id": "manufacturer:aqualogica-hydrate-dewy-spf50-50g:recheck-20261207",
       "field_name": "price_paise",
       "value": 44900,
       "country": "India",
@@ -1857,7 +1857,7 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:aqualogica-hydrate-dewy-spf50-50g",
-      "snapshot_id": "snapshot:aqualogica-hydrate-dewy-spf50-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:aqualogica-hydrate-dewy-spf50-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
@@ -1938,7 +1938,7 @@
     {
       "evidence_id": "e:aqualogica-illuminate-dewy-spf50-50g:price_paise:recheck-20261207",
       "product_id": "aqualogica-illuminate-dewy-spf50-50g",
-      "source_id": "retailer:aqualogica-illuminate-dewy-spf50-50g:recheck-20261207",
+      "source_id": "manufacturer:aqualogica-illuminate-dewy-spf50-50g:recheck-20261207",
       "field_name": "price_paise",
       "value": 44900,
       "country": "India",
@@ -1947,7 +1947,7 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:aqualogica-illuminate-dewy-spf50-50g",
-      "snapshot_id": "snapshot:aqualogica-illuminate-dewy-spf50-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:aqualogica-illuminate-dewy-spf50-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
@@ -2028,7 +2028,7 @@
     {
       "evidence_id": "e:minimalist-marula-oil-moisturizer-50g:price_paise:recheck-20261207",
       "product_id": "minimalist-marula-oil-moisturizer-50g",
-      "source_id": "retailer:minimalist-marula-oil-moisturizer-50g:recheck-20261207",
+      "source_id": "manufacturer:minimalist-marula-oil-moisturizer-50g:recheck-20261207",
       "field_name": "price_paise",
       "value": 29900,
       "country": "India",
@@ -2037,13 +2037,13 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:minimalist-marula-oil-moisturizer-50g",
-      "snapshot_id": "snapshot:minimalist-marula-oil-moisturizer-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:minimalist-marula-oil-moisturizer-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
       "evidence_id": "e:minimalist-marula-oil-moisturizer-50g:availability:recheck-20261207",
       "product_id": "minimalist-marula-oil-moisturizer-50g",
-      "source_id": "retailer:minimalist-marula-oil-moisturizer-50g:recheck-20261207",
+      "source_id": "manufacturer:minimalist-marula-oil-moisturizer-50g:recheck-20261207",
       "field_name": "availability",
       "value": [
         "India"
@@ -2054,13 +2054,13 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:minimalist-marula-oil-moisturizer-50g",
-      "snapshot_id": "snapshot:minimalist-marula-oil-moisturizer-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:minimalist-marula-oil-moisturizer-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
       "evidence_id": "e:minimalist-marula-oil-moisturizer-50g:ingredient_declaration:recheck-20261207",
       "product_id": "minimalist-marula-oil-moisturizer-50g",
-      "source_id": "retailer:minimalist-marula-oil-moisturizer-50g:recheck-20261207",
+      "source_id": "manufacturer:minimalist-marula-oil-moisturizer-50g:recheck-20261207",
       "field_name": "ingredient_declaration",
       "value": "Water/ Aqua, Glycerin, Sclerocarya Birrea (Marula) Seed Oil, Methypropanediol, Dicaprylyl Carbonate, Caprylic/Capric Triglyceride, Butylene Glycol, Cetostearyl Alcohol, Glyceryl Stearate, PEG-100 Stearate, Trehalose, Dimethicone, Saccharide Isomerate, Pentylene Glycol, Coco-Caprylate/Caprate, Triheptanoin, C9-12 Alkane, Sodium Hyaluronate, Allantoin, Linoleic Acid, Linolenic Acid, Carbomer, Cetyl Alcohol, Phenoxyethanol, Tocopheryl Acetate, Sodium Hydroxide, Nylon 12, Petrolatum, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Ethylhexylglycerin, Butyrospermum Parkii (Shea) Butter, Polyurethane-100, Trisodium Ethylenediamine Disuccinate, Citric Acid, Sodium Citrate",
       "country": null,
@@ -2069,13 +2069,13 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:minimalist-marula-oil-moisturizer-50g",
-      "snapshot_id": "snapshot:minimalist-marula-oil-moisturizer-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:minimalist-marula-oil-moisturizer-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
       "evidence_id": "e:minimalist-marula-oil-moisturizer-50g:ingredient_completeness:recheck-20261207",
       "product_id": "minimalist-marula-oil-moisturizer-50g",
-      "source_id": "retailer:minimalist-marula-oil-moisturizer-50g:recheck-20261207",
+      "source_id": "manufacturer:minimalist-marula-oil-moisturizer-50g:recheck-20261207",
       "field_name": "ingredient_completeness",
       "value": "complete",
       "country": null,
@@ -2084,7 +2084,7 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:minimalist-marula-oil-moisturizer-50g",
-      "snapshot_id": "snapshot:minimalist-marula-oil-moisturizer-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:minimalist-marula-oil-moisturizer-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
@@ -2165,7 +2165,7 @@
     {
       "evidence_id": "e:reequil-oil-free-moisturiser-50g:price_paise:recheck-20261207",
       "product_id": "reequil-oil-free-moisturiser-50g",
-      "source_id": "retailer:reequil-oil-free-moisturiser-50g:recheck-20261207",
+      "source_id": "manufacturer:reequil-oil-free-moisturiser-50g:recheck-20261207",
       "field_name": "price_paise",
       "value": 24500,
       "country": "India",
@@ -2174,13 +2174,13 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:reequil-oil-free-moisturiser-50g",
-      "snapshot_id": "snapshot:reequil-oil-free-moisturiser-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:reequil-oil-free-moisturiser-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
       "evidence_id": "e:reequil-oil-free-moisturiser-50g:availability:recheck-20261207",
       "product_id": "reequil-oil-free-moisturiser-50g",
-      "source_id": "retailer:reequil-oil-free-moisturiser-50g:recheck-20261207",
+      "source_id": "manufacturer:reequil-oil-free-moisturiser-50g:recheck-20261207",
       "field_name": "availability",
       "value": [
         "India"
@@ -2191,13 +2191,13 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:reequil-oil-free-moisturiser-50g",
-      "snapshot_id": "snapshot:reequil-oil-free-moisturiser-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:reequil-oil-free-moisturiser-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
       "evidence_id": "e:reequil-oil-free-moisturiser-50g:ingredient_declaration:recheck-20261207",
       "product_id": "reequil-oil-free-moisturiser-50g",
-      "source_id": "retailer:reequil-oil-free-moisturiser-50g:recheck-20261207",
+      "source_id": "manufacturer:reequil-oil-free-moisturiser-50g:recheck-20261207",
       "field_name": "ingredient_declaration",
       "value": "Aqua, Propanediol, Cetearyl Ethylhexanoate, Glycerin, Neopentyl Glycol Diheptanoate, Caprylic/Capric Triglyceride, Glyceryl Stearate, Xylitol, Stearyl Alcohol, Polyglyceryl-3 Dicitrate/Stearate, Silica, Octyldodecanol, Betaine, Cetyl Alcohol, Cetyl Lactate, Bisabolol, Phytosterols, Caprylhydroxamic Acid, Ceramide Eop, Ceramide Ap, Ceramide Np, Phosphatidylcholine, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Ammonium Polyacryloyldimethyl Taurate, Phenoxyethanol, Sodium Hyaluronate, Xanthan Gum, Ethylhexylglycerin, Trisodium Ethylenediamine Disuccinate, Cetearyl Olivate, Sorbitan Olivate, Methyl diisopropyl Propionamide, 1,2-Hexanediol, Lecithin, Sodium Hydroxide",
       "country": null,
@@ -2206,13 +2206,13 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:reequil-oil-free-moisturiser-50g",
-      "snapshot_id": "snapshot:reequil-oil-free-moisturiser-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:reequil-oil-free-moisturiser-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
       "evidence_id": "e:reequil-oil-free-moisturiser-50g:ingredient_completeness:recheck-20261207",
       "product_id": "reequil-oil-free-moisturiser-50g",
-      "source_id": "retailer:reequil-oil-free-moisturiser-50g:recheck-20261207",
+      "source_id": "manufacturer:reequil-oil-free-moisturiser-50g:recheck-20261207",
       "field_name": "ingredient_completeness",
       "value": "complete",
       "country": null,
@@ -2221,7 +2221,7 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:reequil-oil-free-moisturiser-50g",
-      "snapshot_id": "snapshot:reequil-oil-free-moisturiser-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:reequil-oil-free-moisturiser-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
@@ -2302,7 +2302,7 @@
     {
       "evidence_id": "e:foxtale-oil-balancing-moisturizer-50ml:price_paise:recheck-20261207",
       "product_id": "foxtale-oil-balancing-moisturizer-50ml",
-      "source_id": "retailer:foxtale-oil-balancing-moisturizer-50ml:recheck-20261207",
+      "source_id": "manufacturer:foxtale-oil-balancing-moisturizer-50ml:recheck-20261207",
       "field_name": "price_paise",
       "value": 44500,
       "country": "India",
@@ -2311,7 +2311,7 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:foxtale-oil-balancing-moisturizer-50ml",
-      "snapshot_id": "snapshot:foxtale-oil-balancing-moisturizer-50ml:retailer:2026-12-07",
+      "snapshot_id": "snapshot:foxtale-oil-balancing-moisturizer-50ml:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
@@ -2392,7 +2392,7 @@
     {
       "evidence_id": "e:foxtale-brightening-moisturizer-50ml:price_paise:recheck-20261207",
       "product_id": "foxtale-brightening-moisturizer-50ml",
-      "source_id": "retailer:foxtale-brightening-moisturizer-50ml:recheck-20261207",
+      "source_id": "manufacturer:foxtale-brightening-moisturizer-50ml:recheck-20261207",
       "field_name": "price_paise",
       "value": 34500,
       "country": "India",
@@ -2401,7 +2401,7 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:foxtale-brightening-moisturizer-50ml",
-      "snapshot_id": "snapshot:foxtale-brightening-moisturizer-50ml:retailer:2026-12-07",
+      "snapshot_id": "snapshot:foxtale-brightening-moisturizer-50ml:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
@@ -2482,7 +2482,7 @@
     {
       "evidence_id": "e:aqualogica-glow-jello-moisturizer-50g:price_paise:recheck-20261207",
       "product_id": "aqualogica-glow-jello-moisturizer-50g",
-      "source_id": "retailer:aqualogica-glow-jello-moisturizer-50g:recheck-20261207",
+      "source_id": "manufacturer:aqualogica-glow-jello-moisturizer-50g:recheck-20261207",
       "field_name": "price_paise",
       "value": 49900,
       "country": "India",
@@ -2491,7 +2491,7 @@
       "retrieved_at": "2026-12-07T12:48:54Z",
       "verified_at": "2026-12-07T12:48:54Z",
       "content_version": "manual-page-review:2026-12-07:aqualogica-glow-jello-moisturizer-50g",
-      "snapshot_id": "snapshot:aqualogica-glow-jello-moisturizer-50g:retailer:2026-12-07",
+      "snapshot_id": "snapshot:aqualogica-glow-jello-moisturizer-50g:manufacturer:2026-12-07",
       "validation_status": "verified"
     },
     {
