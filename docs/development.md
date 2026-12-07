@@ -1,9 +1,8 @@
 # Development readiness and completion
 
 This guide governs implementation of the [nine PRDs](requirements/README.md).
-All nine local-MVP implementation increments are maintainer-merged. PRDs 01–08
-have reconciled scoped acceptance; PRD 09's final documentation reconciliation
-remains in review. The [dated acceptance audit](reports/mvp-acceptance-reconciliation.md)
+All nine local-MVP increments are maintainer-merged and their scoped acceptance
+is complete. The [dated acceptance audit](reports/mvp-acceptance-reconciliation.md)
 separates genuine evidence, controlled fixtures and live-model results. See the PRD
 index and live issues for the current review boundary.
 

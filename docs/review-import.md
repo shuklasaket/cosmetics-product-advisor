@@ -73,6 +73,22 @@ failed validation or write rolls back without deleting the prior sample. The
 synthetic storage/import tests use temporary databases. The ignored genuine sample
 is separate from those tests and cannot serve as general source permission.
 
+## Expanded private sample
+
+The 7 December 2026 sample adds three exact-pack moisturisers to the four
+earlier sunscreens. The reviewed excerpts stay in the ignored private file
+`data/local/prd04/reviews-v1-20261207.json`. The original sample remains
+available for its dated acceptance run. The
+[text-free manifest](../data/seed/prd04-review-evidence-20261207.json) records
+exact source pack IDs and evidence hashes. See the
+[verification report](reports/prd-04-december-review-expansion.md) for the
+actual run and comparison limits.
+
+Run the same verifier with
+`--manifest data/seed/prd04-review-evidence-20261207.json` for this sample.
+Import the expanded file after backing up the total previous sample. The
+import replaces the local review dataset in a single transaction.
+
 ## Verify the private release sample
 
 Run from a checkout containing the US-105 manifest, with the installed local model:
