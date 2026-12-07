@@ -90,6 +90,15 @@ publication slot; a returned historical result must never be rendered independen
 of the signal/version. Reset also clears the UI-owned draft/turns under the intake
 contract. US-089 adds that UI integration.
 
+The published result also carries at most five public `withheld_products` identity/link
+summaries from the same assessed catalog snapshot (US-107). These contain only
+product ID, brand, name and a sourced HTTPS URL or null. They correspond to the first
+five excluded IDs, remain session-only, and never enter prompts, ledgers or redacted
+events. The conversation uses the same compact numbered renderer as structured
+search, without reloading a newer catalog. Failed, cancelled and clarification
+results carry no withheld summaries. Eligibility reasons remain in the private
+ranking handoff; verification-required products remain separate.
+
 LangGraph carries only a non-sensitive halt flag. Private typed views live in the
 controller's ephemeral invocation. The graph compiles with `checkpointer=False`,
 no store/caches/callbacks, and runs under `tracing_context(enabled=False)` even if

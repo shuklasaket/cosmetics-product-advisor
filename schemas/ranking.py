@@ -4,7 +4,7 @@ from typing import Literal, Self
 
 from pydantic import Field, model_validator
 
-from schemas.catalog import UtcTimestamp
+from schemas.catalog import Reference, UtcTimestamp
 from schemas.common import Contract, Identifier, Text
 from schemas.ingredient_screening import IngredientScreeningResult
 from services.personal_exclusions import PersonalExclusionResult
@@ -82,3 +82,12 @@ class EligibilityResult(Contract):
     @property
     def verification_required(self) -> tuple[CandidateEligibility, ...]:
         return tuple(item for item in self.candidates if item.status == "requires_verification")
+
+
+class WithheldProduct(Contract):
+    """Minimal public identity/link presentation; no private policy reasons or scores."""
+
+    product_id: Identifier
+    brand: Text
+    name: Text
+    url: Reference | None = None

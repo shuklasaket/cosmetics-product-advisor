@@ -21,6 +21,7 @@ from services.ranking_scores import RankingInputError, rank_products
 from services.review_analysis import AnalysisRun
 from services.review_summary import summarize_findings
 from services.review_validation import cache_key
+from services.withheld_products import withheld_product_links
 from ui.catalog_results import _fact_text, _selected_evidence, safe_https_reference
 from ui.explanations import (
     cancel_explanation_work,
@@ -31,6 +32,7 @@ from ui.explanations import (
 )
 from ui.ingredient_screening import _store
 from ui.search_form import build_search_request
+from ui.withheld_products import render_withheld_products
 
 
 def assessment_time() -> datetime:
@@ -329,16 +331,14 @@ def render_ranking(settings: Settings) -> None:
         st.dataframe(
             comparison, hide_index=True, alt="Ranked products with facts, origins and scores"
         )
-    names = {p.product_id: p.name for p in catalog.products}
-    for title, candidates in (
-        ("Withheld products", result.eligibility.excluded),
-        ("Requires verification", result.eligibility.verification_required),
-    ):
-        if candidates:
-            st.subheader(title)
-            st.caption("These products are outside the recommendation set and receive no score.")
-            for candidate in candidates:
-                st.text(
-                    f"{names[candidate.product_id]} · {candidate.product_id}: "
-                    + ", ".join(candidate.reason_codes)
-                )
+    render_withheld_products(withheld_product_links(catalog, result.eligibility.excluded))
+    candidates = result.eligibility.verification_required
+    if candidates:
+        names = {p.product_id: p.name for p in catalog.products}
+        st.subheader("Requires verification")
+        st.caption("These products are outside the recommendation set and receive no score.")
+        for candidate in candidates:
+            st.text(
+                f"{names[candidate.product_id]} · {candidate.product_id}: "
+                + ", ".join(candidate.reason_codes)
+            )

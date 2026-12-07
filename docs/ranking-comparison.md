@@ -13,10 +13,24 @@ Select category, skin type, INR ceiling, optional exact ingredient exclusions an
 texture/finish preferences, then select **Find products**. The ranked shortlist
 contains at most three eligible products. One, two and zero are honest outcomes;
 the app keeps all constraints. Edit and resubmit the form to retry. Withheld
-products and products requiring verification have separate headings, reason codes
-and no recommendation number or score. They cannot be promoted by sponsorship or
-model text. The unranked discovery list remains available to inspect evidence and
+products appear in a separate **Withheld products** section: at most five rows,
+numbered from 1, with brand, product name and one product URL only. The first five
+follow stable product-ID order; their list numbers are not recommendation ranks.
+Verified manufacturer product references are preferred, then other verified
+product references. Missing usable HTTPS links display **URL unavailable**. No
+technical IDs, reason codes, scores or detail controls appear in this section.
+Products requiring verification retain their separate heading and reason codes
+without recommendation numbering or scores. Policy reasons remain available in
+the session-only eligibility handoff. Neither group can be promoted by sponsorship
+or model text. The unranked discovery list remains available to inspect evidence and
 explicitly refresh/analyze individual products.
+
+[US-107](https://github.com/shuklasaket/cosmetics-product-advisor/issues/107)
+shares this compact withheld renderer with the conversation. The controller
+publishes only the five public identity/link summaries from its assessed snapshot;
+rerendering never reloads withheld names or links from a newer database. Unsafe
+references remain inert, and source-controlled names render as literal text.
+The summary adds no model calls, persistence or change to eligibility/scoring.
 
 Cards and comparison share one field mapping: identity/variant, pack, sourced INR
 price and verification date, declared claims/origins, rating/scale and source

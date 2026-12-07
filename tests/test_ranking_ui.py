@@ -61,7 +61,10 @@ def test_changed_exclusions_and_clear_do_not_reuse_recommendations():
     page.text_area(key="search_exclusions").set_value("Synthetic A")
     page.form_submit_button[0].click().run()
     assert not any(c.value.startswith("Recommendation ") for c in page.caption)
-    assert any("personal_exclusion_match" in t.value for t in page.text)
+    assert page.get_by_key("withheld_products").text[0].value == (
+        "1. Synthetic Brand · Synthetic Screen"
+    )
+    assert not any("personal_exclusion_match" in t.value for t in page.text)
     page.button(key="clear_search").click().run()
     assert "active_search_request" not in page.session_state
     assert not any(c.value.startswith("Recommendation ") for c in page.caption)
@@ -243,7 +246,10 @@ def test_catalog_change_and_invalid_resubmit_never_show_old_shortlist():
     store(price_paise=80_001)
     page.run()
     assert not page.dataframe
-    assert any("over_budget" in t.value for t in page.text)
+    assert page.get_by_key("withheld_products").text[0].value == (
+        "1. Synthetic Brand · Synthetic Screen"
+    )
+    assert not any("over_budget" in t.value for t in page.text)
     page.text_input(key="search_budget").set_value("invalid")
     page.form_submit_button[0].click().run()
     assert "active_search_request" not in page.session_state
