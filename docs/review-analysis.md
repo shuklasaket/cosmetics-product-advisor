@@ -33,7 +33,7 @@ in cache identity; model attempts record the resolved digest when available.
 ## Contract and limits
 
 `services/review_analysis.py` directly composes the local adapter, reviews-v1 sample and usage
-repository. The protocol is `review-evidence-v1`, prompt `review-extraction-v3`, candidate schema
+repository. The protocol is `review-evidence-v1`, prompt `review-extraction-v4`, candidate schema
 `review-candidate-v1`, role `review-evidence`. Only review ID, permitted excerpt and explicit
 skin types are dispatched. Each candidate has a review ID, sentiment, positive/negative aspects
 and explicit skin types. Schema, complete batch ID coverage and duplicate IDs are checked;
@@ -77,8 +77,8 @@ The response envelope is capped at 128 KiB. No operational error includes raw so
 Disable extraction by removing the model setting; catalog search and raw review reading continue.
 For schema rollback, preserve the current file and restore a pre-upgrade backup to a new path
 under the [storage recovery procedure](catalog-storage.md). No review excerpt, model file or
-runtime database belongs in Git. The locally permitted sample is for private testing only;
-general reuse/redistribution remains a release prerequisite.
+runtime database belongs in Git. The locally permitted sample is for private work only;
+reuse outside that boundary requires a separate permission decision.
 
 Protocol reference: [Ollama chat API](https://docs.ollama.com/api/chat) and
 [structured outputs](https://docs.ollama.com/capabilities/structured-outputs).
@@ -129,12 +129,23 @@ partial evidence remains visibly limited. Skin-type feedback is derived in sessi
 active search selection and explicit imported metadata confirmed by extraction; absent or
 ambiguous evidence is not established. No skin type is inferred from sentiment.
 
-The checked local sample has eight reviews across four products; it is permitted for private
-smoke testing only. It does not meet the proposed release minimum of five genuine reviews
-per product and must not be described as a complete PRD 04 release dataset.
+US-105 expands the original eight-review sample to 20 genuine private excerpts, five
+per existing product. The [private acceptance manifest](../data/seed/prd04-review-evidence-v1.json)
+and [report](reports/prd-04-review-evidence-report.md) record the exact sample,
+recurring benefit/complaint, single observations, explicit skin evidence and executed
+model/cache checks. Excerpts stay in ignored local storage. The maintainer's private-work
+authorization does not grant redistribution rights; this is acceptance for that local
+boundary, with final PR review/merge still owned by the maintainer.
 
 Prompt v3 supplies per-review allowed aspect labels computed by the support policy. The model
 selects only supported labels and must return unknown when no label is supported. Validation
 remains independent of those instructions. Source text cannot expand the allowed vocabulary.
 Duplicate weighting uses normalized text across sources, and clearing the search session also
 clears active review results.
+
+Prompt v4 additionally supplies each review's allowed sentiments and explicitly requires
+unknown sentiment with empty aspect arrays when no allowed label is present. Favorable
+skin-type feedback alone cannot establish a positive aspect. This fixes an observed
+genuine-sample failure where qwen3:4b inferred moisturizing/hydrating synonyms. The same
+independent support checks and single-repair/six-call limits remain enforced. The prompt
+version invalidates v3 extraction caches; historical v1–v3 usage events remain readable.

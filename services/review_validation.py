@@ -11,6 +11,7 @@ from schemas.reviews import ReviewRecord
 POSITIVE = ("absorbs smoothly", "lightweight", "moisturizing", "hydrating", "non-greasy")
 NEGATIVE = ("sticky", "greasy", "drying", "irritation", "strong fragrance")
 POLICY = "review-support-v1"
+PROMPT_VERSION = "review-extraction-v4"
 
 
 def supported_aspects(text: str, vocabulary: tuple[str, ...]) -> set[str]:
@@ -67,7 +68,7 @@ def cache_key(
     batch: tuple[ReviewRecord, ...],
     model: str,
     *,
-    prompt: str = "review-extraction-v3",
+    prompt: str = PROMPT_VERSION,
     schema: str = "review-candidate-v1",
     role: str = "review-evidence",
     protocol: str = "review-evidence-v1",

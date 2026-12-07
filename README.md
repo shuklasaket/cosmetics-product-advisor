@@ -115,6 +115,9 @@ The supported MVP is single-user and local. Each PRD adds a usable increment wit
 its own acceptance evidence. An implementation PR does not certify every release gate.
 
 Local review extraction: see the [Ollama setup and bounded analysis guide](docs/review-analysis.md).
+The [PRD 04 private evidence report](docs/reports/prd-04-review-evidence-report.md)
+records the expanded 20-review/four-product sample, genuine recurring complaints and
+rerunnable acceptance checks. Review text remains local and is not redistributed.
 
 ## Usage reports and reproducible demonstration
 

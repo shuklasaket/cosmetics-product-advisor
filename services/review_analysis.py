@@ -40,11 +40,39 @@ SYSTEM = (
     "Otherwise positive for only positive aspects, negative for only negative aspects, "
     "mixed for both. "
     "Copy skin types only from explicit metadata. Never paraphrase the allowed labels."
+    " The allowed aspect arrays are EXHAUSTIVE, even when the review sounds favorable. "
+    "Do not infer moisturizing, hydrating or any other synonym absent from those arrays. "
+    "Choose sentiment ONLY from that review's allowed_sentiments. "
+    "If both allowed aspect arrays are empty, you MUST return positive_aspects=[], "
+    "negative_aspects=[], sentiment=unknown. Favorable skin-type feedback alone does not "
+    "establish a supported positive aspect or positive sentiment. "
+    "Example: text 'Lovely for dry skin.' with empty allowed aspect arrays and explicit "
+    "skin types ['dry'] returns unknown sentiment, two empty aspect arrays and ['dry']."
 )
 
 
 def token_count(value: object) -> int | None:
     return value if type(value) is int and value >= 0 else None
+
+
+def _review_input(record: ReviewRecord) -> dict[str, object]:
+    positive = sorted(supported_aspects(record.text, POSITIVE))
+    negative = sorted(supported_aspects(record.text, NEGATIVE))
+    sentiments = ["unknown"]
+    if positive:
+        sentiments.append("positive")
+    if negative:
+        sentiments.append("negative")
+    if positive and negative:
+        sentiments.append("mixed")
+    return {
+        "review_id": record.review_id,
+        "text": record.text,
+        "allowed_positive_aspects": positive,
+        "allowed_negative_aspects": negative,
+        "allowed_sentiments": sentiments,
+        "explicit_skin_types": record.explicit_skin_types,
+    }
 
 
 def payload(
@@ -73,16 +101,7 @@ def payload(
             {
                 "role": "user",
                 "content": json.dumps(
-                    [
-                        {
-                            "review_id": r.review_id,
-                            "text": r.text,
-                            "allowed_positive_aspects": sorted(supported_aspects(r.text, POSITIVE)),
-                            "allowed_negative_aspects": sorted(supported_aspects(r.text, NEGATIVE)),
-                            "explicit_skin_types": r.explicit_skin_types,
-                        }
-                        for r in reviews
-                    ],
+                    [_review_input(r) for r in reviews],
                     ensure_ascii=False,
                 ),
             },

@@ -8,10 +8,24 @@ reviewer identifiers, and retain the source URL and review date.
 ## Prepare and import
 
 Keep working samples under the ignored `data/local/` directory. The test sample
-used during US-064 contains eight short Nykaa customer-review excerpts for four
+used during US-064 contained eight short Nykaa customer-review excerpts for four
 catalog sunscreen variants. It is authorized for this private local test only and
 is intentionally not committed or redistributed. General reuse permission remains
-a release requirement.
+a release requirement for distribution outside that private boundary. On 6 December
+2026, the maintainer confirmed continued **private work** for US-105. The expanded
+sample contains 20 genuine excerpts, five per existing sunscreen variant, at
+`data/local/prd04/reviews-v1.json`. Both that file and the private intake receipts
+remain ignored; the original eight-row file is preserved. This authorization does
+not grant third-party redistribution rights.
+
+The text-free [acceptance manifest](../data/seed/prd04-review-evidence-v1.json)
+binds the exact private file by SHA-256, attributes the source, records the permission
+reference and explicitly disallows redistribution. Twelve added reviews were checked
+against their source review IDs and child/pack IDs: Re'equil `528137` (50 g),
+Mamaearth `9279640` (50 g), and Aqualogica `5009759` (50 g). The parent review page
+mixes packs; its URL alone is insufficient. Do not import 20/30/80 g reviews under
+these 50 g identities. Source ratings/counts covering multiple packs remain unknown.
+See the [executed acceptance report](reports/prd-04-review-evidence-report.md).
 
 From the repository root, import a local sample with:
 
@@ -41,6 +55,11 @@ Collected counts include input rows, unique counts exclude exact duplicate recor
 and failed counts include invalid rows. Near-duplicate pairs are surfaced as a
 repetitive-sample limitation and are never described as fraud.
 
+Import reports contain one count row per product, including when reviews come from
+multiple source references. A missing source total keeps the combined product total
+unknown. Mirrored pages are not independent evidence; retain stable source review IDs
+and do not collect the same review twice to increase support.
+
 The report contains counts and sanitized field-level reasons only. It does not
 repeat review text or reviewer identifiers. Recognized reviewer-name, profile, and
 account fields are removed before contract validation; unsupported extra fields
@@ -53,3 +72,33 @@ import uses one SQLite transaction to replace the complete current sample; a
 failed validation or write rolls back without deleting the prior sample. The
 synthetic storage/import tests use temporary databases. The ignored genuine sample
 is separate from those tests and cannot serve as general source permission.
+
+## Verify the private release sample
+
+Run from a checkout containing the US-105 manifest, with the installed local model:
+
+```sh
+uv run --frozen python -m scripts.verify_review_release \
+  data/local/prd04/reviews-v1.json --check-ui > /tmp/prd04-release-report.json
+```
+
+The command preflights permission scope, file/text hashes, exact catalog/pack mapping,
+five unique reviews per product for at least four products, and supported expected
+findings before model dispatch. It creates a temporary database, imports the catalog
+and sample, analyzes each product under the existing bounds, then verifies zero-call
+warm reuse and evidence/model/prompt/schema/role/protocol/policy cache misses. It
+does not change the consumer database, fetch sources, or download a model. A missing,
+invalid or incomplete input/model result exits nonzero. Reports contain hashes,
+source references, review IDs, counts, versions and redacted attempts, never excerpts.
+`--check-ui` additionally runs the existing Streamlit review view in AppTest over
+the verified cache, checks displayed findings/counts/confidence/source URLs, and
+forbids fresh model calls during that UI check. It does not inspect browser layout.
+
+For a separate checkout, supply the absolute path to the retained ignored private
+sample. A clean clone intentionally cannot recreate restricted excerpts from Git.
+The manifest records an operator attestation, not machine-verifiable proof of source
+authenticity or a redistribution license. Recheck permissions and provenance before
+changing the sample, then update its manifest and repeat acceptance. Keep the last
+valid local sample/database until that succeeds. To use the accepted sample in the
+app, run the existing importer with its path and your intended `--database`; this
+replaces the complete current review sample transactionally.

@@ -156,6 +156,13 @@ Use bounded retries only for transient failures; do not retry invalid payloads o
 
 **TR-14 — Review pipeline.** Deduplicate before deterministic sampling; preserve sample membership and omitted/truncated counts. Process bounded batches, validate structured findings and supporting IDs, and aggregate in Python. Require at least two unique reviews for recurring aspects. Use the confidence bands and repetition downgrade in [PRD 04](04-review-analysis.md); these are coverage heuristics, not fraud probabilities. Missing analysis is unavailable evidence, not neutral or favorable sentiment.
 
+US-105 verifies this pipeline against an expanded private genuine sample using a
+text-free permission/provenance manifest. Review prompt v4 supplies exhaustive aspect
+and sentiment options, including unknown-only rows; independent support validation
+retains authority. Old prompt caches miss and historical usage remains readable.
+The [private review report](../reports/prd-04-review-evidence-report.md) records the
+executed boundary; no review redistribution or new retrieval adapter is authorized.
+
 **TR-15 — Eligibility and ranking.** Hard-filter before scoring. Apply the versioned component definitions in [PRD 05](05-ranking-and-comparison.md): `0.35S + 0.30R + 0.20I + 0.15P`. Sponsorship is display metadata only. Use a recorded decimal precision, sort by unrounded total then stable product ID, and round only for display. Return at most three products and preserve truthful zero/partial results. Do not silently relax constraints.
 
 **TR-16 — Grounded explanation.** Pass selected IDs, immutable computed facts, validated findings, and an evidence manifest to the model. Validate both citation identity and claim support; a real source ID attached to an unrelated statement fails validation. Prefer constrained claim structures/templates when free-form support cannot be checked reliably. Render rank, price, score, and screening status from application data. Use the factual fallback after bounded generation failure, as specified in [PRD 06](06-grounded-explanations.md). The [implemented claim boundary](../explanation-claims.md) now supplies the immutable manifest, constrained validation and factual rendering; bounded local generation now enforces two calls/one authorized repair with redacted usage; ranked cards now show validated claim-level citations and session-only explanations with explicit generation, snapshot invalidation and factual fallback.

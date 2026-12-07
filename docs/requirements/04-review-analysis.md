@@ -52,3 +52,17 @@ Exercise duplicate text, no reviews, mixed sentiment, a malformed model response
 ## Dependencies and decisions
 
 Data/operator confirms permitted review access and a proposed minimum of five genuine reviews for at least four catalog products; sparse products may remain sparse. Engineering selects and smoke-tests the model on the target machine before release. The controller/role protocol and redacted event fields are a shared dependency with PRDs 05–09; this release remains directly callable. Confidence bands are proposed coverage heuristics, not probabilities of truth; their counts and limitations remain visible.
+
+**Private evidence decision — 6 December 2026 (US-105):** the maintainer confirmed
+“I am using it for private work. You may proceed.” The original eight-review private
+test authorization in issue #64 is extended to a 20-review/four-product local sample,
+five unique excerpts per existing variant. Restricted text and intake receipts stay
+under ignored `data/local/`; the versioned acceptance manifest/report contain only
+hashes, provenance, evidence IDs and derived results. This resolves the reuse decision
+for the requested private local work. It does not grant redistribution permission or
+authorize review collection through the existing factual-only source registry.
+Distribution outside this boundary needs a separate rights-holder permission record.
+The selected installed local model is `qwen3:4b` on the current Apple M1/8 GB MacBook;
+see the [executed private evidence report](../reports/prd-04-review-evidence-report.md).
+The acceptance PR stays open for maintainer review; neither the story nor PRD is Done
+until the maintainer's actual merge and full acceptance are verified.
