@@ -148,3 +148,21 @@ Without explicit resolution approval, changed selections reject atomically. Repl
 with approval is unchanged. The acceptance tests use a fixed assessment time to make
 the recorded recheck reproducible; the actual app and executed Mac check use current
 time. Other products are not silently renewed and may remain stale/incomplete.
+
+## PRD 02 evidence recheck — 7 December 2026
+
+The [recheck report](../../docs/reports/prd-02-december-evidence-recheck.md) records
+the disposition of all 25 variants. The optional `catalog-recheck-20261207.json`
+batch adds 46 observed facts across 19 catalog variants, including nine complete
+ingredient declarations. The base seed and 6 December batch remain reproducible.
+
+After loading those earlier batches, stop writers, back up the database, and run:
+
+```sh
+uv run --frozen python -m scripts.import_catalog \
+  data/seed/catalog-recheck-20261207.json --database database/advisor.db \
+  --update-resolutions
+```
+
+Apply the dated batches in order. The app evaluates offer freshness against
+actual time and retains older evidence for inspection.

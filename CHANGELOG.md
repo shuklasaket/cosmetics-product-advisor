@@ -12,6 +12,10 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Added
 
+- A dated India catalog recheck with 46 observations for 19 existing variants,
+  including nine full ingredient declarations and explicit gaps where availability
+  could not be confirmed. ([#115](https://github.com/shuklasaket/cosmetics-product-advisor/issues/115))
+
 - Verify the privately authorized 20-review/four-product genuine sample with
   hash-bound permission/provenance metadata, supported recurring complaints and
   benefits, local model/cache acceptance and text-free reports. Restricted excerpts
