@@ -10,6 +10,14 @@ No tagged or published releases have been recorded. The entries below describe t
 implemented capabilities, requirements, and development workflow. PRD acceptance
 evidence and genuine-data limitations remain recorded separately; no versioned release is implied.
 
+### Changed
+
+- Show search results in the order Catalog Discovery, Ranked Shortlist, Matching
+  products, Withheld Products and Requires verification. Include filtered discovery
+  and shortlist total scores alongside the existing compact product groups;
+  retain detailed recommendations and discovery controls.
+  ([US-126](https://github.com/shuklasaket/cosmetics-product-advisor/issues/126))
+
 ### Fixed
 
 - Send compact references to supported explanation options and resolve them against

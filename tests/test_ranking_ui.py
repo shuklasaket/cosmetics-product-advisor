@@ -87,11 +87,11 @@ def test_verification_group_is_separate():
     store(ingredient_declaration=None)
     page = find()
     assert not page.exception
-    assert "Requires Verification" in page.table[0].value.columns
+    assert "Requires verification" in page.table[0].value.columns
     assert not any(c.value.startswith("Recommendation ") for c in page.caption)
     assert (
         page.table[0]
-        .value["Requires Verification"][0]
+        .value["Requires verification"][0]
         .startswith(r"1\. Synthetic Brand · Synthetic Screen")
     )
     assert not any("incomplete_ingredient_evidence" in t.value for t in page.text)
@@ -109,7 +109,7 @@ def test_freshness_rechecked(monkeypatch):
     assert not any(c.value.startswith("Recommendation ") for c in page.caption)
     assert (
         page.table[0]
-        .value["Requires Verification"][0]
+        .value["Requires verification"][0]
         .startswith(r"1\. Synthetic Brand · Synthetic Screen")
     )
     assert not any("stale_price" in t.value for t in page.text)

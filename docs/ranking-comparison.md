@@ -14,23 +14,35 @@ texture/finish preferences, then select **Find products**. The ranked shortlist
 contains at most three eligible products. One, two and zero are honest outcomes;
 the app keeps all constraints. Edit and resubmit the form to retry.
 [US-124](https://github.com/shuklasaket/cosmetics-product-advisor/issues/124)
-adds one **Product results** table above the detailed shortlist in structured search,
-with three columns in this order: **Matching products**, **Withheld Products**, and
-**Requires Verification**. Matching products are the eligible shortlist (up to three,
-in score order). Each other column contains at most five products in stable product-ID
-order; their list numbers are not recommendation ranks. Rows across columns are
-independent lists, not comparisons between products on the same row. An empty group
-shows **None**; shorter groups have blank trailing cells. Each product shows its
-numbered brand/name and a **Product URL** link.
+introduced the **Product results** summary above the detailed shortlist.
+[US-126](https://github.com/shuklasaket/cosmetics-product-advisor/issues/126)
+extends it to five columns in this exact order:
+
+1. **Catalog Discovery** — all existing category/India-availability/budget matches,
+   ordered by product name then stable ID. These products are unscored; discovery
+   does not establish ingredient eligibility.
+2. **Ranked Shortlist** — up to three eligible recommendations in score order,
+   including each total comparative score out of 100.
+3. **Matching products** — the same eligible shortlist as compact identity/link
+   summaries in score order.
+4. **Withheld Products** — at most five excluded products in stable product-ID order.
+5. **Requires verification** — at most five verification-required products in stable
+   product-ID order.
+
+Rows across columns are independent lists; a discovery product can also appear in
+its corresponding eligibility column. An empty list shows **None**; shorter lists
+have blank trailing cells. Each product shows its numbered brand/name and a
+**Product URL** link. Only Ranked Shortlist includes scores. Withheld and verification
+numbers are for navigation, not recommendation ranks.
 Verified manufacturer product references are preferred, then other verified
 product references. Missing usable HTTPS links display **URL unavailable**. No
-technical IDs, reason codes, scores or detail controls appear in the summary table.
-Policy reasons remain available in
-the session-only eligibility handoff. Neither group can be promoted by sponsorship
-or model text. The unranked **Catalog discovery** list remains available below the
-details to inspect evidence and explicitly refresh/analyze individual products.
-Discovery matches category/availability/budget and is distinct from the ingredient-screened
-eligible shortlist in the table.
+technical IDs, reason codes or detail controls appear in the summary table.
+Policy reasons remain in the session-only eligibility handoff. Sponsorship and
+model text cannot promote withheld or verification products.
+The detailed shortlist cards, factual comparison and **Catalog discovery** detail
+controls remain below the summary for evidence inspection, explicit refresh and
+review analysis. Discovery in the summary is reloaded with the submitted filters
+on each ranking rerun rather than retaining an older discovery snapshot.
 
 [US-107](https://github.com/shuklasaket/cosmetics-product-advisor/issues/107)
 introduced the compact withheld renderer retained by the hidden conversation. Its
