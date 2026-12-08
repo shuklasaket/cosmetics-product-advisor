@@ -1,5 +1,6 @@
-"""Compact, session-only overview of the three assessed product groups."""
+"""Session-only discovery, shortlist and eligibility overview."""
 
+from decimal import Decimal
 from string import punctuation
 from urllib.parse import quote
 
@@ -28,28 +29,41 @@ def render_product_groups(
     matching: tuple[WithheldProduct, ...],
     withheld: tuple[WithheldProduct, ...],
     verification: tuple[WithheldProduct, ...],
+    *,
+    discovery: tuple[WithheldProduct, ...],
+    ranked: tuple[tuple[WithheldProduct, Decimal], ...],
 ) -> None:
     """Keep independent group positions aligned without implying cross-group ranking."""
     columns = {
+        "Catalog Discovery": discovery,
+        "Ranked Shortlist": tuple(product for product, _ in ranked[:3]),
         "Matching products": matching[:3],
         "Withheld Products": withheld[:5],
-        "Requires Verification": verification[:5],
+        "Requires verification": verification[:5],
     }
     rows = max(1, *(len(products) for products in columns.values()))
     table = {}
     for title, products in columns.items():
         cells = [_cell(index, product) for index, product in enumerate(products, 1)] or ["None"]
+        if title == "Ranked Shortlist" and products:
+            cells = [
+                f"{cell}\n\nTotal score: {score:.2f} / 100"
+                for cell, (_, score) in zip(cells, ranked[:3], strict=True)
+            ]
         table[title] = cells + [""] * (rows - len(cells))
     with st.container(key="product_groups"):
         st.subheader("Product results")
         st.caption(
-            "Matching products are eligible recommendations in score order. "
-            "Other columns are unscored, with up to five products each; "
-            "their numbers are for navigation only. Rows across columns are independent."
+            "Catalog Discovery lists category, India availability and budget matches in "
+            "name order; it is unscored and does not establish eligibility. "
+            "Ranked Shortlist shows up to three eligible recommendations and their total "
+            "comparative scores. Matching products repeats those recommendations as compact "
+            "links in score order. Withheld Products and Requires verification are unscored, "
+            "with up to five products each. Rows across columns are independent lists."
         )
         st.table(
             table,
             hide_index=True,
             hide_header=False,
-            alt="Eligible matches, withheld products and products requiring verification",
+            alt="Catalog discovery, scored shortlist, matching, withheld and verification products",
         )

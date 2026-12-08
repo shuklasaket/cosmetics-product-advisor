@@ -30,11 +30,13 @@ def test_compact_verification_rows_and_snapshot(tmp_path, monkeypatch, mode, cou
     if mode == "structured":
         table = page.table[0].value
         assert list(table.columns) == [
+            "Catalog Discovery",
+            "Ranked Shortlist",
             "Matching products",
             "Withheld Products",
-            "Requires Verification",
+            "Requires verification",
         ]
-        cells = table["Requires Verification"].tolist()
+        cells = [cell for cell in table["Requires verification"] if cell]
         if count:
             assert len(cells) == min(count, 5)
             assert all(

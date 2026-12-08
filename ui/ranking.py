@@ -13,6 +13,7 @@ from schemas.explanations import ExplanationManifest
 from schemas.ranking_scores import ProductScore, RankingResult, ReviewScoringEvidence
 from schemas.requirements import UserRequirements
 from schemas.review_analysis import ReviewCandidate
+from schemas.search import CatalogFilters
 from schemas.settings import Settings
 from services.catalog_policy import CatalogPolicyResult, evaluate_catalog
 from services.explanations import ExplanationInputError, build_manifest
@@ -22,6 +23,7 @@ from services.review_analysis import AnalysisRun
 from services.review_summary import summarize_findings
 from services.review_validation import cache_key
 from services.withheld_products import (
+    discovery_product_links,
     matching_product_links,
     verification_product_links,
     withheld_product_links,
@@ -186,7 +188,16 @@ def render_ranking(settings: Settings) -> None:
         st.info("Inputs changed. Select Find products to update your shortlist.")
         return
     try:
-        catalog = CatalogRepository(settings.database_path).read()
+        repository = CatalogRepository(settings.database_path)
+        catalog = repository.read()
+        discovery = repository.search(
+            CatalogFilters(
+                category=request.category,
+                country=request.country,
+                currency=request.currency,
+                budget_paise=request.budget_paise,
+            )
+        )
         outcome = _store().refresh(RULE_MANIFEST_PATH)
         if outcome.rules is None:
             clear_explanations(st.session_state)
@@ -227,10 +238,18 @@ def render_ranking(settings: Settings) -> None:
     elif len(result.shortlist) < 3:
         st.info(f"Only {len(result.shortlist)} eligible products; constraints were kept.")
     st.caption(f"Assessed at {result.assessed_at.isoformat()} · {result.policy.version}")
+    matching = matching_product_links(
+        catalog, tuple(score.product_id for score in result.shortlist)
+    )
     render_product_groups(
-        matching_product_links(catalog, tuple(score.product_id for score in result.shortlist)),
+        matching,
         withheld_product_links(catalog, result.eligibility.excluded),
         verification_product_links(catalog, result.eligibility.verification_required),
+        discovery=discovery_product_links(discovery),
+        ranked=tuple(
+            (product, score.total)
+            for product, score in zip(matching, result.shortlist, strict=True)
+        ),
     )
     st.subheader("Ranked shortlist")
     st.caption(

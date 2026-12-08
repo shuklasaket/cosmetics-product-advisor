@@ -26,6 +26,11 @@ def matching_product_links(
     return _links_for_ids(catalog, product_ids[:3])
 
 
+def discovery_product_links(catalog: CatalogEnvelope) -> tuple[WithheldProduct, ...]:
+    """Retain every filtered discovery product in the repository's name/ID order."""
+    return _links_for_ids(catalog, tuple(p.product_id for p in catalog.products))
+
+
 def _product_links(
     catalog: CatalogEnvelope,
     candidates: tuple[CandidateEligibility, ...],

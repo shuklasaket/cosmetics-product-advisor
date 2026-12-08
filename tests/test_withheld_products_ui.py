@@ -30,9 +30,11 @@ def test_only_five_numbered_brand_name_and_url_rows(tmp_path, monkeypatch, mode,
     if mode == "structured":
         table = page.table[0].value
         assert list(table.columns) == [
+            "Catalog Discovery",
+            "Ranked Shortlist",
             "Matching products",
             "Withheld Products",
-            "Requires Verification",
+            "Requires verification",
         ]
         cells = table["Withheld Products"].tolist()
         if count:
