@@ -128,7 +128,7 @@ class ExplanationManifest(Contract):
 
 class ProductClaimChoices(Contract):
     product_id: Identifier
-    claims: Annotated[tuple[ClaimChoice, ...], Field(max_length=64)]
+    option_ids: Annotated[tuple[Annotated[int, Field(strict=True, ge=0)], ...], Field(max_length=1)]
 
 
 class ExplanationCandidate(Contract):

@@ -55,14 +55,18 @@ def candidate(value):
         "products": [
             {
                 "product_id": p.facts.product_id,
-                "claims": [o.model_dump(mode="json") for o in p.options],
+                "option_ids": [
+                    option_id
+                    for option_id, option in enumerate(p.options)
+                    if option.code in ("skin_type_claim", "review_positive")
+                ][:1],
             }
             for p in value.products
         ]
     }
 
 
-def test_ac2_valid_claims_and_unrelated_real_citation():
+def test_ac2_valid_option_ids_and_out_of_range_id_fall_back():
     value, ranking = manifest(3)
     valid = candidate(value)
     approved = explain(value, valid)
@@ -72,9 +76,7 @@ def test_ac2_valid_claims_and_unrelated_real_citation():
     ]
     assert all(p.claims for p in approved.products)
     invalid = candidate(value)
-    invalid["products"][0]["claims"][0]["evidence_ids"] = list(
-        value.products[1].options[0].evidence_ids
-    )
+    invalid["products"][0]["option_ids"][0] = len(value.products[0].options)
     rejected = explain(value, invalid)
     assert rejected.status == "fallback"
     assert rejected.validation_code == "invalid_candidate"
@@ -88,11 +90,9 @@ def test_ac2_valid_claims_and_unrelated_real_citation():
         "foreign",
         "duplicate",
         "reordered",
-        "price",
-        "unsafe",
-        "unknown",
+        "negative_option",
         "wrong_type",
-        "wrong_content",
+        "extra_claim_content",
     ],
 )
 def test_ac2_invalid_candidates_fail_closed(mutation):
@@ -105,16 +105,12 @@ def test_ac2_invalid_candidates_fail_closed(mutation):
         data["products"][1] = first
     elif mutation == "reordered":
         data["products"].reverse()
-    elif mutation == "price":
-        first["price_paise"] = 1
-    elif mutation == "unsafe":
-        first["claims"][0]["text"] = "Diagnoses acne. Guaranteed safe, effective and compliant."
-    elif mutation == "unknown":
-        first["claims"][0]["evidence_ids"] = ["fabricated"]
+    elif mutation == "negative_option":
+        first["option_ids"][0] = -1
     elif mutation == "wrong_type":
-        first["claims"][0]["kind"] = "review_observation"
+        first["option_ids"][0] = True
     else:
-        first["claims"][0]["value"] = "dry"
+        first["claims"] = [{"kind": "product_claim", "evidence_ids": ["forged"]}]
     result = explain(value, data)
     assert result.status == "fallback"
     assert result.products == explain(value).products
@@ -177,7 +173,7 @@ def mixed_evidence():
     )
 
 
-def test_ac3_all_claim_types_resolve_origins_counts_and_mixed_drawbacks():
+def test_ac3_factual_fallback_resolves_origins_counts_and_mixed_drawbacks():
     from schemas.catalog import CatalogEnvelope
 
     data = snapshot().model_dump()
@@ -189,14 +185,9 @@ def test_ac3_all_claim_types_resolve_origins_counts_and_mixed_drawbacks():
     review = mixed_evidence()
     ranking = rank(catalog, review_evidence=review)
     value = build_manifest(request(), catalog, rules(), ranking, now=NOW, review_evidence=review)
-    selected = candidate(value)
-    # The model must not erase negative evidence by selecting only positive claims.
-    selected["products"][0]["claims"] = [
-        c for c in selected["products"][0]["claims"] if c["code"] != "review_negative"
-    ]
-    result = explain(value, selected)
+    result = explain(value)
     product = result.products[0]
-    assert result.status == "validated"
+    assert result.status == "fallback"
     assert {c.claim.kind for c in product.claims} == {
         "product_claim",
         "review_observation",
@@ -229,15 +220,17 @@ def test_ac3_all_claim_types_resolve_origins_counts_and_mixed_drawbacks():
     assert all(c.citations for c in product.claims)
 
 
-def test_ac2_real_same_product_unrelated_citation_and_duplicate_claim():
+def test_ac2_candidate_cannot_supply_claim_content_or_duplicate_options():
     value, _ = manifest()
-    for alteration in ("unrelated", "duplicate"):
+    for alteration in ("claim_content", "duplicate"):
         data = candidate(value)
-        claims = data["products"][0]["claims"]
-        if alteration == "unrelated":
-            claims[0]["evidence_ids"] = claims[-1]["evidence_ids"]
+        option_ids = data["products"][0]["option_ids"]
+        if alteration == "claim_content":
+            data["products"][0]["claims"] = [
+                {"code": "review_positive", "evidence_ids": ["fabricated"]}
+            ]
         else:
-            claims.append(claims[0])
+            option_ids.append(option_ids[0])
         assert explain(value, data).status == "fallback"
 
 
@@ -363,14 +356,16 @@ def test_ac2_candidate_cannot_supply_immutable_facts(field, value):
     assert explain(value_manifest, data).status == "fallback"
 
 
-def test_ac2_real_review_citation_cannot_reverse_polarity():
+def test_ac2_model_cannot_select_an_unprovided_negative_option():
     review = mixed_evidence()
     catalog = snapshot()
     ranking = rank(catalog, review_evidence=review)
     value = build_manifest(request(), catalog, rules(), ranking, now=NOW, review_evidence=review)
     data = candidate(value)
-    claim = next(c for c in data["products"][0]["claims"] if c["code"] == "review_negative")
-    claim["code"] = "review_positive"
+    negative_option_id = next(
+        i for i, option in enumerate(value.products[0].options) if option.code == "review_negative"
+    )
+    data["products"][0]["option_ids"].append(negative_option_id)
     assert explain(value, data).status == "fallback"
     assert explain(value, data).products == explain(value).products
 

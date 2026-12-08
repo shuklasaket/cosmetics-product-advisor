@@ -44,10 +44,13 @@ Pydantic objects that bypass initial validation; see the
 
 ## Constrained claim vocabulary
 
-A candidate contains the exact ordered selected product IDs, each with at most 64
-claim choices. A choice supplies `kind`, `code`, optional finite `value`, and one
-to 256 distinct evidence IDs. It cannot supply prose, a price, rank, score,
-screening status, source URL, rule, instruction or tool action.
+A candidate contains the exact ordered selected product IDs. For each product, it
+returns only `option_ids`: integer references to the optional choices listed for
+that product in the model handoff, with at most one choice per product. It cannot
+return claim fields, evidence IDs, prose, a price, rank, score, screening status,
+source URL, rule, instruction or tool action. Python resolves each reference
+against the original manifest and rejects duplicates, unlisted options, extra
+products and reordered products.
 
 | Kind | Codes and supported content | Evidence |
 | --- | --- | --- |
@@ -62,13 +65,13 @@ irritation and strong fragrance. Existing review support validation runs again
 through ranking and aggregation; arbitrary model summary assertions are not input.
 No source-provided sentence is an approved narrative template.
 
-`explain(manifest, candidate)` validates shape and then exact membership of each
-choice in the trusted product's options, including kind/code/value and the complete
-reference tuple. A fabricated citation, another product's citation, a real citation
-for an unrelated claim, reversed polarity, duplicate claim, reordered/extra product
-or extra immutable-fact/prose field rejects the whole candidate. Contract validity
-alone does not establish semantic support. A candidate with no choices still gets
-the mandatory factual score/screening context and every supported drawback.
+`explain(manifest, candidate)` validates shape and then resolves each option ID only
+from the trusted product's selectable options. A negative/out-of-range/unlisted or
+duplicate ID, mismatched product order, extra product, or attempted claim-content
+field rejects the whole candidate. Because the model never returns claim details,
+it cannot alter kind/code/value or substitute evidence IDs. Contract validity alone
+does not establish semantic support. A candidate with no choices still gets the
+mandatory factual score/screening context and every supported drawback.
 
 Python supplies all wording. Fit reasons come from supported skin claims and
 comparative score facts; positive review aspects provide supported customer
@@ -159,7 +162,9 @@ bounded repair or factual fallback. Check `run.status` for the reason and
 Every attempted model call first stores a redacted reservation and then its terminal
 event in the existing `model_attempts` JSON table. Explanation events have role
 `explanation-and-citation`, protocol `explanation-claims-v1`, prompt
-`explanation-selection-v2` (legacy v1 usage remains readable) and schema `explanation-candidate-v1`. Only random run/call
+`explanation-selection-v3` (legacy v1/v2 usage remains readable) and schema
+`explanation-candidate-v2` (legacy v1 remains readable). The model selects compact
+option IDs; Python resolves the IDs to exact claims and evidence. Only random run/call
 IDs, model identity, timings, repair/dispatch/validation status and nullable measured
 token counts/provenance persist. No manifest, choices, product selection, prompt,
 response, preference, exclusion, or exception payload is stored. Exact model digest
@@ -180,7 +185,7 @@ change to remove generation; existing review/ranking/storage paths remain usable
 ## Verification
 
 Run `uv run --frozen pytest tests/test_explanations.py` for synthetic 0/1/3/5
-candidate selection, unrelated/foreign/fabricated citations, altered facts,
+candidate selection, unlisted/duplicate option IDs, attempted claim/citation injection, altered facts,
 minimum attributes, missing/unknown evidence, mixed review counts/origins,
 restriction references, stale/forged handoffs, hostile data and truthful fallback.
 Run `uv run --frozen pytest tests/test_explanation_generation.py` for synthetic

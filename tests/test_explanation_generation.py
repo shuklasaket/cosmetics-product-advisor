@@ -102,7 +102,7 @@ def test_ac1_no_dispatch_when_unavailable_or_outside_bounds(tmp_path, case):
     [
         "json",
         "foreign",
-        "citation",
+        "option_id",
         "price",
         "tool",
         "length",
@@ -133,8 +133,8 @@ def test_ac2_failure_keeps_facts_and_bounded_repair(tmp_path, failure):
         choices = candidate(value)
         if failure == "foreign":
             choices["products"][0]["product_id"] = "foreign"
-        if failure == "citation":
-            choices["products"][0]["claims"][0]["evidence_ids"] = ["foreign"]
+        if failure == "option_id":
+            choices["products"][0]["option_ids"][0] = 999
         if failure == "price":
             choices["products"][0]["price_paise"] = 0
         envelope["message"]["content"] = json.dumps(choices)
@@ -493,6 +493,7 @@ def test_ui_model_handoff_fits_target_mac_context_without_redundant_claims():
     data = json.loads(body["messages"][1]["content"])
     for product in data["products"]:
         assert all(c["code"] in ("skin_type_claim", "review_positive") for c in product["options"])
+        assert all(isinstance(c["option_id"], int) for c in product["options"])
         needed = {eid for c in product["options"] for eid in c["evidence_ids"]}
         assert {e["evidence_id"] for e in product["evidence"]} == needed
         assert product["facts"]["screening_status"] == "eligible_within_checks"
@@ -504,7 +505,8 @@ def test_compact_prompt_version_preserves_legacy_usage_history(tmp_path):
     value, _ = manifest()
     service, database = runner(tmp_path, lambda req: response(value))
     run = service.generate(value)
-    assert run.attempts[0].prompt_version == "explanation-selection-v2"
+    assert run.attempts[0].prompt_version == "explanation-selection-v3"
+    assert run.attempts[0].schema_version == "explanation-candidate-v2"
     legacy = run.attempts[0].model_copy(
         update={
             "attempt_id": "legacy-attempt",
@@ -515,3 +517,13 @@ def test_compact_prompt_version_preserves_legacy_usage_history(tmp_path):
     ledger = ModelUsageRepository(database)
     ledger.save(legacy)
     assert ledger.read("legacy-run") == (legacy,)
+    legacy_v2 = run.attempts[0].model_copy(
+        update={
+            "attempt_id": "legacy-v2-attempt",
+            "run_id": "legacy-v2-run",
+            "prompt_version": "explanation-selection-v2",
+            "schema_version": "explanation-candidate-v1",
+        }
+    )
+    ledger.save(legacy_v2)
+    assert ledger.read("legacy-v2-run") == (legacy_v2,)

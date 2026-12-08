@@ -10,6 +10,12 @@ No tagged or published releases have been recorded. The entries below describe t
 implemented capabilities, requirements, and development workflow. PRD acceptance
 evidence and genuine-data limitations remain recorded separately; no versioned release is implied.
 
+### Fixed
+
+- Send compact references to supported explanation options and resolve them against
+  trusted manifest claims in Python, avoiding model-side copies of claim and citation
+  details. ([#120](https://github.com/shuklasaket/cosmetics-product-advisor/issues/120))
+
 ### Added
 
 - Private local review evidence for three exact-pack moisturisers and a text-free
