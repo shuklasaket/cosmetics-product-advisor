@@ -40,7 +40,7 @@ def test_find_shows_truthful_shortlist_and_comparison(count):
     store(count)
     page = find()
     assert not page.exception
-    assert "Ranked shortlist" in [s.value for s in page.subheader]
+    assert "Ranked shortlist" not in [s.value for s in page.subheader]
     cards = [c for c in page.caption if c.value.startswith("Recommendation ")]
     assert len(cards) == min(3, count)
     if count:

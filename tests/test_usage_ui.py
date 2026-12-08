@@ -48,7 +48,7 @@ def test_isolated_demo_has_visible_synthetic_boundary_and_frozen_recommendations
     app.text_input(key="search_budget").set_value("800")
     app.button(key="FormSubmitter:catalog_search-Find products").click().run()
     assert not app.exception
-    assert any(h.value == "Ranked shortlist" for h in app.subheader)
+    assert not any(h.value == "Ranked shortlist" for h in app.subheader)
     assert any("Recommendation 1" in c.value for c in app.caption)
     assert (tmp_path / "demo/synthetic.db").exists()
 

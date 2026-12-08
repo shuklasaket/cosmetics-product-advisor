@@ -12,6 +12,11 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Changed
 
+- Explain all five result groups before the summary table and remove the duplicate
+  Ranked shortlist heading and paragraph below it, retaining recommendation cards,
+  comparison and explanation controls.
+  ([US-128](https://github.com/shuklasaket/cosmetics-product-advisor/issues/128))
+
 - Show search results in the order Catalog Discovery, Ranked Shortlist, Matching
   products, Withheld Products and Requires verification. Include filtered discovery
   and shortlist total scores alongside the existing compact product groups;

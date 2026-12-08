@@ -53,13 +53,22 @@ def render_product_groups(
         table[title] = cells + [""] * (rows - len(cells))
     with st.container(key="product_groups"):
         st.subheader("Product results")
+        st.markdown(
+            "- **Catalog Discovery:** Category, India availability and budget matches; "
+            "ingredient eligibility is not yet established.\n"
+            "- **Ranked Shortlist:** Up to three eligible recommendations, ordered by "
+            "total comparative score.\n"
+            "- **Matching products:** The same shortlist as compact product links.\n"
+            "- **Withheld Products:** Up to five products excluded by the current constraints.\n"
+            "- **Requires verification:** Up to five products needing evidence checks "
+            "before eligibility can be established."
+        )
         st.caption(
-            "Catalog Discovery lists category, India availability and budget matches in "
-            "name order; it is unscored and does not establish eligibility. "
-            "Ranked Shortlist shows up to three eligible recommendations and their total "
-            "comparative scores. Matching products repeats those recommendations as compact "
-            "links in score order. Withheld Products and Requires verification are unscored, "
-            "with up to five products each. Rows across columns are independent lists."
+            "Scores describe comparative fit, review evidence, ingredient evidence and "
+            "affordability, not effectiveness, safety probability or pack-normalized value. "
+            "The scoring policy is proposed and uncalibrated; product/data release review "
+            "is required. Discovery, withheld and verification products are unscored. "
+            "Rows across columns are independent lists."
         )
         st.table(
             table,
