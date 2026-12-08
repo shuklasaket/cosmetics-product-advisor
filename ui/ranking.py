@@ -21,7 +21,11 @@ from services.ranking_scores import RankingInputError, rank_products
 from services.review_analysis import AnalysisRun
 from services.review_summary import summarize_findings
 from services.review_validation import cache_key
-from services.withheld_products import verification_product_links, withheld_product_links
+from services.withheld_products import (
+    matching_product_links,
+    verification_product_links,
+    withheld_product_links,
+)
 from ui.catalog_results import _fact_text, _selected_evidence, safe_https_reference
 from ui.explanations import (
     cancel_explanation_work,
@@ -31,8 +35,8 @@ from ui.explanations import (
     snapshot_identity,
 )
 from ui.ingredient_screening import _store
+from ui.product_groups import render_product_groups
 from ui.search_form import build_search_request
-from ui.withheld_products import render_verification_products, render_withheld_products
 
 
 def assessment_time() -> datetime:
@@ -181,12 +185,6 @@ def render_ranking(settings: Settings) -> None:
         clear_explanations(st.session_state)
         st.info("Inputs changed. Select Find products to update your shortlist.")
         return
-    st.subheader("Ranked shortlist")
-    st.caption(
-        "Scores describe comparative fit, review evidence, ingredient evidence and affordability. "
-        "They do not measure effectiveness, safety probability or pack-normalized value. "
-        "Proposed policy: uncalibrated; product/data release review required."
-    )
     try:
         catalog = CatalogRepository(settings.database_path).read()
         outcome = _store().refresh(RULE_MANIFEST_PATH)
@@ -229,6 +227,17 @@ def render_ranking(settings: Settings) -> None:
     elif len(result.shortlist) < 3:
         st.info(f"Only {len(result.shortlist)} eligible products; constraints were kept.")
     st.caption(f"Assessed at {result.assessed_at.isoformat()} · {result.policy.version}")
+    render_product_groups(
+        matching_product_links(catalog, tuple(score.product_id for score in result.shortlist)),
+        withheld_product_links(catalog, result.eligibility.excluded),
+        verification_product_links(catalog, result.eligibility.verification_required),
+    )
+    st.subheader("Ranked shortlist")
+    st.caption(
+        "Scores describe comparative fit, review evidence, ingredient evidence and affordability. "
+        "They do not measure effectiveness, safety probability or pack-normalized value. "
+        "Proposed policy: uncalibrated; product/data release review required."
+    )
     rules = outcome.rules
     explanation = None
     try:
@@ -331,7 +340,3 @@ def render_ranking(settings: Settings) -> None:
         st.dataframe(
             comparison, hide_index=True, alt="Ranked products with facts, origins and scores"
         )
-    render_withheld_products(withheld_product_links(catalog, result.eligibility.excluded))
-    render_verification_products(
-        verification_product_links(catalog, result.eligibility.verification_required)
-    )

@@ -27,6 +27,29 @@ def test_only_five_numbered_brand_name_and_url_rows(tmp_path, monkeypatch, mode,
         repo.save(CatalogEnvelope.model_validate(data))
         submit(page, worker, "sunscreen oily INR 800")
     assert not page.exception
+    if mode == "structured":
+        table = page.table[0].value
+        assert list(table.columns) == [
+            "Matching products",
+            "Withheld Products",
+            "Requires Verification",
+        ]
+        cells = table["Withheld Products"].tolist()
+        if count:
+            assert len(cells) == min(count, 5)
+            assert all(
+                cell.startswith(f"{index}\\. Synthetic Brand · Synthetic Screen")
+                and "https://example.test/facts" in cell
+                for index, cell in enumerate(cells, 1)
+            )
+        else:
+            assert cells == ["None"]
+        assert not any(c.value.startswith("Recommendation ") for c in page.caption)
+        page.run()
+        assert page.table[0].value.equals(table)
+        page.button(key="clear_search").click().run()
+        assert not page.exception and not page.table
+        return
     if not count:
         assert "Withheld products" not in [s.value for s in page.subheader]
         return

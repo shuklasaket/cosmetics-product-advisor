@@ -19,10 +19,24 @@ def verification_product_links(
     return _product_links(catalog, candidates, "requires_verification")
 
 
+def matching_product_links(
+    catalog: CatalogEnvelope, product_ids: tuple[str, ...]
+) -> tuple[WithheldProduct, ...]:
+    """Use the same sourced-link policy while retaining shortlist score order."""
+    return _links_for_ids(catalog, product_ids[:3])
+
+
 def _product_links(
     catalog: CatalogEnvelope,
     candidates: tuple[CandidateEligibility, ...],
     status: EligibilityStatus,
+) -> tuple[WithheldProduct, ...]:
+    selected_candidates = sorted(c.product_id for c in candidates if c.status == status)
+    return _links_for_ids(catalog, tuple(selected_candidates[:5]))
+
+
+def _links_for_ids(
+    catalog: CatalogEnvelope, product_ids: tuple[str, ...]
 ) -> tuple[WithheldProduct, ...]:
     products = {p.product_id: p for p in catalog.products}
     sources = {s.source_id: s for s in catalog.sources}
@@ -31,11 +45,8 @@ def _product_links(
     }
     priority = {"manufacturer": 0, "retailer": 1, "dataset": 2, "document": 3}
     result = []
-    selected_candidates = sorted(
-        (c for c in candidates if c.status == status), key=lambda c: c.product_id
-    )
-    for candidate in selected_candidates[:5]:
-        product = products[candidate.product_id]
+    for product_id in product_ids:
+        product = products[product_id]
         references = sorted(
             (
                 o

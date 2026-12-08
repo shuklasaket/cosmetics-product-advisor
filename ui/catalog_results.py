@@ -188,7 +188,7 @@ def _render_empty(result: CatalogSearchResult) -> None:
 
 
 def _render_cards(result: CatalogSearchResult) -> None:
-    st.subheader("Matching products")
+    st.subheader("Catalog discovery")
     st.caption("Discovery results are ordered by product name, then stable product ID.")
     for product in result.catalog.products:
         with st.container(border=True, key=f"result_{product.product_id}"):

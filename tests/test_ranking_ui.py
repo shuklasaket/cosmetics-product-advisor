@@ -61,8 +61,10 @@ def test_changed_exclusions_and_clear_do_not_reuse_recommendations():
     page.text_area(key="search_exclusions").set_value("Synthetic A")
     page.form_submit_button[0].click().run()
     assert not any(c.value.startswith("Recommendation ") for c in page.caption)
-    assert page.get_by_key("withheld_products").text[0].value == (
-        "1. Synthetic Brand · Synthetic Screen"
+    assert (
+        page.table[0]
+        .value["Withheld Products"][0]
+        .startswith(r"1\. Synthetic Brand · Synthetic Screen")
     )
     assert not any("personal_exclusion_match" in t.value for t in page.text)
     page.button(key="clear_search").click().run()
@@ -85,10 +87,12 @@ def test_verification_group_is_separate():
     store(ingredient_declaration=None)
     page = find()
     assert not page.exception
-    assert "Requires verification" in [s.value for s in page.subheader]
+    assert "Requires Verification" in page.table[0].value.columns
     assert not any(c.value.startswith("Recommendation ") for c in page.caption)
-    assert page.get_by_key("verification_products").text[0].value == (
-        "1. Synthetic Brand · Synthetic Screen"
+    assert (
+        page.table[0]
+        .value["Requires Verification"][0]
+        .startswith(r"1\. Synthetic Brand · Synthetic Screen")
     )
     assert not any("incomplete_ingredient_evidence" in t.value for t in page.text)
 
@@ -103,8 +107,10 @@ def test_freshness_rechecked(monkeypatch):
     monkeypatch.setattr(ranking, "assessment_time", lambda: datetime.now(UTC) + timedelta(days=8))
     page.run()
     assert not any(c.value.startswith("Recommendation ") for c in page.caption)
-    assert page.get_by_key("verification_products").text[0].value == (
-        "1. Synthetic Brand · Synthetic Screen"
+    assert (
+        page.table[0]
+        .value["Requires Verification"][0]
+        .startswith(r"1\. Synthetic Brand · Synthetic Screen")
     )
     assert not any("stale_price" in t.value for t in page.text)
 
@@ -200,6 +206,7 @@ def test_audit_failure_suppresses_previous_result_and_keeps_catalog(monkeypatch,
     assert not any(c.value.startswith("Recommendation ") for c in page.caption)
     assert not page.dataframe
     assert any("Ranking unavailable" in e.value for e in page.error)
+    assert not page.table
     assert "PRIVATE_SENTINEL" not in " ".join(e.value for e in page.error) + caplog.text
     assert CatalogRepository(Path("database/advisor.db")).read() == original
 
@@ -252,14 +259,17 @@ def test_catalog_change_and_invalid_resubmit_never_show_old_shortlist():
     store(price_paise=80_001)
     page.run()
     assert not page.dataframe
-    assert page.get_by_key("withheld_products").text[0].value == (
-        "1. Synthetic Brand · Synthetic Screen"
+    assert (
+        page.table[0]
+        .value["Withheld Products"][0]
+        .startswith(r"1\. Synthetic Brand · Synthetic Screen")
     )
     assert not any("over_budget" in t.value for t in page.text)
     page.text_input(key="search_budget").set_value("invalid")
     page.form_submit_button[0].click().run()
     assert "active_search_request" not in page.session_state
     assert not page.dataframe
+    assert not page.table
 
 
 def test_private_form_values_never_enter_database_logs_or_url(caplog, capsys):
