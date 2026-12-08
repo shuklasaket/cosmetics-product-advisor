@@ -278,6 +278,9 @@ def test_tampered_widget_values_are_rejected_by_save_handler(tmp_path, monkeypat
 
 
 def test_corrupt_database_does_not_prevent_opening_session_conversation(tmp_path, monkeypatch):
+    from ui import conversation
+
+    monkeypatch.setattr(conversation, "CONVERSATION_UI_ENABLED", True)
     page, path = fresh_page(tmp_path, monkeypatch)
     path.write_bytes(b"synthetic corrupt database")
     page.segmented_control(key="input_mode").set_value("Conversation").run()

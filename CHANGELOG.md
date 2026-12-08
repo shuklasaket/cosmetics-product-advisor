@@ -246,6 +246,11 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Changed
 
+- Temporarily hide the nonworking Conversation option from the UI while retaining
+  its implementation and tests. Form and Usage remain available; existing
+  Conversation selections return to Form.
+  ([#122](https://github.com/shuklasaket/cosmetics-product-advisor/issues/122))
+
 - A dated India catalog recheck with 46 observations for 19 existing variants,
   including nine full ingredient declarations and explicit gaps where availability
   could not be confirmed. ([#115](https://github.com/shuklasaket/cosmetics-product-advisor/issues/115))

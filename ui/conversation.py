@@ -16,6 +16,9 @@ from ui.preferences import current_preferences
 from ui.search_form import clear_search_state
 from ui.withheld_products import render_verification_products, render_withheld_products
 
+# Temporarily hidden at the maintainer's request; keep the feature available for repair.
+CONVERSATION_UI_ENABLED = False
+
 
 def new_worker(settings: Settings) -> ConversationWorker:
     return ConversationWorker(settings)
