@@ -15,6 +15,31 @@ from ui.search_form import build_search_request
 APP = Path(__file__).resolve().parents[1] / "app.py"
 
 
+@pytest.mark.parametrize("previous_mode", [None, "Conversation"])
+def test_conversation_hidden_while_form_and_usage_remain_available(previous_mode) -> None:
+    page = AppTest.from_file(str(APP))
+    if previous_mode is not None:
+        page.session_state["input_mode"] = previous_mode
+    page.run()
+
+    assert not page.exception
+    assert page.segmented_control(key="input_mode").options == ["Form", "Usage"]
+    assert page.segmented_control(key="input_mode").value == "Form"
+    assert page.text_input(key="search_budget")
+    assert not page.chat_input
+    assert "conversation_worker" not in page.session_state
+
+    page.segmented_control(key="input_mode").set_value("Usage").run()
+    assert not page.exception
+    assert any("Usage" in heading.value for heading in page.subheader)
+    assert not page.chat_input
+
+    page.segmented_control(key="input_mode").set_value("Form").run()
+    assert not page.exception
+    assert page.text_input(key="search_budget")
+    assert not page.chat_input
+
+
 def store_app_catalog(*products: dict) -> None:
     data = catalog()
     for table in ("products", "observations", "resolutions"):

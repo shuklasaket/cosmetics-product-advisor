@@ -1,7 +1,19 @@
 # Private recommendation conversations
 
-Select **Conversation** in the application's Recommendation input control. The
-existing Form path remains available. Use `make setup`, explicitly migrate to the
+**Current availability (8 December 2026):** Conversation is temporarily hidden
+from Recommendation input because it is not working. **Form** and **Usage** remain
+available. The renderer, worker, controller and tests are retained. This change
+does not repair or revalidate live conversation behavior.
+
+The internal `CONVERSATION_UI_ENABLED` constant in `ui/conversation.py` controls
+visibility and is false. Existing conversation UI tests explicitly enable it only
+within isolated tests. Restore it only after a separately verified repair; no
+environment setting, migration or dependency change is required. Sessions with an
+old Conversation selection return to Form.
+
+The following instructions describe the retained feature when it is restored.
+Select **Conversation** in the application's Recommendation input control. Use
+`make setup`, explicitly migrate to the
 existing schema v9 as described in [catalog storage](catalog-storage.md), configure
 the already installed local model with `ADVISOR_OLLAMA_MODEL=qwen3:4b`, and `make run`.
 There are no new dependencies, settings, source permissions or database changes.
