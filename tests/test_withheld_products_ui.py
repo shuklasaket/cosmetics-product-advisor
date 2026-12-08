@@ -32,7 +32,6 @@ def test_only_five_numbered_brand_name_and_url_rows(tmp_path, monkeypatch, mode,
         assert list(table.columns) == [
             "Catalog Discovery",
             "Ranked Shortlist",
-            "Matching products",
             "Withheld Products",
             "Requires verification",
         ]

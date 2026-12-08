@@ -143,3 +143,25 @@ def test_failed_upgrade_rolls_back_schema_and_preserves_backup(tmp_path, monkeyp
     assert list(path.parent.glob("catalog.db.backups/v6-*.db"))
     migrate(path)
     assert CatalogRepository(path).read() == snapshot()
+
+
+def test_historical_v1_audit_remains_readable_alongside_v2(tmp_path):
+    from schemas.ranking_scores import RankingAudit
+
+    path = tmp_path / "catalog.db"
+    migrate(path)
+    repo = RankingAuditRepository(path)
+    current = rank().audit_artifact()
+    old = current.model_dump()
+    old["policy"]["version"] = "ranking-proposed-v1"
+    old["policy"]["optional_freshness_days"] = 30
+    old["eligibility_policy_version"] = "hard-eligibility-v1"
+    historical = RankingAudit.model_validate(old)
+    repo.save(historical)
+    repo.save(current)
+    stored = [RankingAudit.model_validate_json(p) for p in payloads(path)]
+    assert {item.policy.version for item in stored} == {
+        "ranking-proposed-v1",
+        "ranking-proposed-v2",
+    }
+    assert current.policy.optional_freshness_days == 90

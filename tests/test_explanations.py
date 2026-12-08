@@ -18,13 +18,13 @@ def manifest(count=1, **facts):
     return build_manifest(requirements, catalog, rules(), ranking, now=NOW), ranking
 
 
-@pytest.mark.parametrize("count", [0, 1, 3, 5])
+@pytest.mark.parametrize("count", [0, 1, 3, 5, 7])
 def test_ac1_minimized_immutable_selected_handoff(count):
     value, ranking = manifest(count)
     assert tuple(p.facts.product_id for p in value.products) == tuple(
         p.product_id for p in ranking.shortlist
     )
-    assert len(value.products) == min(count, 3)
+    assert len(value.products) == min(count, 5)
     serialized = value.model_dump_json()
     for secret in ("Hexachlorophene", "budget", "input_fingerprint", "raw_reviews", "exclusions"):
         assert secret not in serialized
@@ -43,7 +43,7 @@ def test_ac1_stale_or_tampered_ranking_is_rejected_without_payload(caplog):
     ranking = rank(catalog)
     for changed, now in (
         (ranking.model_copy(update={"ranked": ()}), NOW),
-        (ranking, NOW + timedelta(days=8)),
+        (ranking, NOW + timedelta(days=91)),
     ):
         with pytest.raises(ValueError, match="Invalid explanation inputs"):
             build_manifest(request(), catalog, rules(), changed, now=now)
@@ -331,8 +331,8 @@ def test_ac3_restriction_references_and_stale_optional_claims():
     data = snapshot().model_dump()
     for observation in data["observations"]:
         if observation["field_name"] in ("skin_type_claims", "rating"):
-            observation["verified_at"] = NOW - timedelta(days=31)
-            observation["retrieved_at"] = NOW - timedelta(days=31)
+            observation["verified_at"] = NOW - timedelta(days=91)
+            observation["retrieved_at"] = NOW - timedelta(days=91)
     stale = CatalogEnvelope.model_validate(data)
     result = build_manifest(request(), stale, rules(), rank(stale), now=NOW)
     assert not any(c.code == "skin_type_claim" for c in result.products[0].options)
@@ -379,3 +379,11 @@ def test_ac4_personal_exclusion_result_never_reaches_model_handoff():
     assert value.products == ()
     assert "PRIVATE_SENTINEL" not in value.model_dump_json()
     assert "PRIVATE_SENTINEL" not in explain(value).model_dump_json()
+
+
+def test_top_five_claim_choices_validate_for_entire_shortlist():
+    value, _ = manifest(7)
+    result = explain(value, candidate(value))
+    assert result.status == "validated"
+    assert len(result.products) == 5
+    assert [p.facts.rank for p in result.products] == [1, 2, 3, 4, 5]

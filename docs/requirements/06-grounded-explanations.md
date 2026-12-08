@@ -40,7 +40,7 @@ Use the local model and validated evidence already available. Exclude fresh web 
 
 ## Release verification
 
-Generate explanations for a normal three-product shortlist and a one-product shortlist. Follow each displayed citation to its actual supporting fact. Check that a mixed review remains mixed, a manufacturer claim remains a claim, and missing review data produces an explicit limitation.
+Generate explanations for a normal five-product shortlist and a one-product shortlist. Follow each displayed citation to its actual supporting fact. Check that a mixed review remains mixed, a manufacturer claim remains a claim, and missing review data produces an explicit limitation.
 
 Use fixtures with a fabricated citation ID, a real citation attached to an unrelated claim, an altered price, an extra product, embedded hostile instructions, and an unavailable model. Each failure must produce removal/rejection or the factual fallback; recommendation identity/order and hard constraints remain unchanged.
 

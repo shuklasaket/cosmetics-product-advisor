@@ -97,7 +97,7 @@ def test_ac4_new_search_clear_and_freshness_discard_generation(monkeypatch):
     assert "AI explanation validated" not in text(page)
     assert len(calls) == 1
     page.button(key="generate_explanations").click().run()
-    monkeypatch.setattr(ranking, "assessment_time", lambda: datetime.now(UTC) + timedelta(days=8))
+    monkeypatch.setattr(ranking, "assessment_time", lambda: datetime.now(UTC) + timedelta(days=91))
     page.run()
     assert "Why this recommendation" not in text(page)
     assert "explanation_snapshot" not in page.session_state

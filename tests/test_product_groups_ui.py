@@ -13,7 +13,6 @@ from schemas.ranking import WithheldProduct
 HEADERS = [
     "Catalog Discovery",
     "Ranked Shortlist",
-    "Matching products",
     "Withheld Products",
     "Requires verification",
 ]
@@ -46,7 +45,7 @@ def test_mixed_groups_preserve_eligibility_order_caps_and_details():
     assert not page.exception
     table = summary(page)
     assert list(table.columns) == HEADERS
-    assert table.shape == (11, 5)
+    assert table.shape == (11, 4)
     expected_discovery = sorted(
         (p for i, p in enumerate(data["products"]) if i < 5 or i >= 11),
         key=lambda p: (p["name"], p["product_id"]),
@@ -56,7 +55,7 @@ def test_mixed_groups_preserve_eligibility_order_caps_and_details():
         for row, product in enumerate(expected_discovery)
     )
     assert not any("Screen 5" in cell for cell in table["Catalog Discovery"])
-    for row, index in enumerate((4, 3, 2)):
+    for row, index in enumerate((4, 3, 2, 1, 0)):
         assert f"Synthetic Screen {index}" in table["Ranked Shortlist"][row]
         actual_total = (
             page.dataframe[0]
@@ -70,20 +69,15 @@ def test_mixed_groups_preserve_eligibility_order_caps_and_details():
         if column != "Ranked Shortlist"
         for cell in table[column]
     )
-    assert all(
-        f"Synthetic Screen {index}" in table["Matching products"][row]
-        for row, index in enumerate((4, 3, 2))
-    )
-    assert table["Matching products"].tolist()[3:] == [""] * 8
-    assert table["Ranked Shortlist"].tolist()[3:] == [""] * 8
+    assert table["Ranked Shortlist"].tolist()[5:] == [""] * 6
     for column, candidates in (
         ("Withheld Products", ids[5:11]),
         ("Requires verification", ids[11:]),
     ):
         for row, pid in enumerate(sorted(candidates)[:5]):
             assert f"Synthetic Screen {ids.index(pid)}" in table[column][row]
-    assert all("https://example.test/facts" in table.iloc[0, col] for col in range(5))
-    assert len([c for c in page.caption if c.value.startswith("Recommendation ")]) == 3
+    assert all("https://example.test/facts" in table.iloc[0, col] for col in range(4))
+    assert len([c for c in page.caption if c.value.startswith("Recommendation ")]) == 5
     assert page.dataframe and "Catalog discovery" in [s.value for s in page.subheader]
     page.button(key="detail_synthetic-50ml-4").click().run()
     assert not page.exception
@@ -113,7 +107,6 @@ def test_literal_names_and_unsafe_urls(url):
         from ui.product_groups import render_product_groups
 
         render_product_groups(
-            (),
             (st.session_state["product"],),
             (),
             discovery=(st.session_state["product"],),
@@ -139,16 +132,17 @@ def test_literal_names_and_unsafe_urls(url):
 
 def test_sourced_url_markdown_syntax_is_encoded():
     def script():
+        from decimal import Decimal
+
         import streamlit as st
 
         from ui.product_groups import render_product_groups
 
         render_product_groups(
-            (st.session_state["product"],),
             (),
             (),
             discovery=(st.session_state["product"],),
-            ranked=(),
+            ranked=((st.session_state["product"], Decimal("50")),),
         )
 
     page = AppTest.from_function(script)
@@ -160,16 +154,16 @@ def test_sourced_url_markdown_syntax_is_encoded():
     )
     page.run()
     assert not page.exception
-    assert "https://example.test/p%28a%29?q=%5Bx%5D" in summary(page)["Matching products"][0]
+    assert "https://example.test/p%28a%29?q=%5Bx%5D" in summary(page)["Ranked Shortlist"][0]
 
 
 def test_table_recomputes_and_invalid_search_removes_previous_result():
     store()
     page = find()
-    assert "Synthetic Screen" in summary(page)["Matching products"][0]
+    assert "Synthetic Screen" in summary(page)["Ranked Shortlist"][0]
     page.text_area(key="search_exclusions").set_value("Synthetic A")
     page.form_submit_button[0].click().run()
-    assert summary(page)["Matching products"][0] == "None"
+    assert summary(page)["Ranked Shortlist"][0] == "None"
     assert "Synthetic Screen" in summary(page)["Withheld Products"][0]
     assert "Synthetic Screen" in summary(page)["Catalog Discovery"][0]
     assert summary(page)["Ranked Shortlist"][0] == "None"

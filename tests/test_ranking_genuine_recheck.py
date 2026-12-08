@@ -36,7 +36,8 @@ def test_genuine_recheck_enables_both_examples_without_losing_history(tmp_path):
     ):
         request = UserRequirements(category=category, skin_type=skin, budget_inr=Decimal(budget))
         result = rank_products(request, after, rules, now=NOW)
-        assert [p.product_id for p in result.shortlist] == [expected]
+        assert result.shortlist[0].product_id == expected
+        assert len(result.shortlist) <= 5
         score = result.shortlist[0]
         assert score.review == 0
         assert score.suitability == score.ingredient == 100
@@ -45,7 +46,7 @@ def test_genuine_recheck_enables_both_examples_without_losing_history(tmp_path):
             result.audit_artifact()
             == rank_products(request, after, rules, now=NOW).audit_artifact()
         )
-        stale = rank_products(request, after, rules, now=NOW + timedelta(days=8))
+        stale = rank_products(request, after, rules, now=NOW + timedelta(days=91))
         assert not stale.shortlist
         excluded = rank_products(
             request.model_copy(update={"exclusions": ("Niacinamide",)}), after, rules, now=NOW

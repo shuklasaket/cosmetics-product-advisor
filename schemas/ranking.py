@@ -54,7 +54,7 @@ class CandidateEligibility(Contract):
 
 class EligibilityResult(Contract):
     contract_version: Literal["ranking-eligibility-v1"] = "ranking-eligibility-v1"
-    policy_version: Literal["hard-eligibility-v1"] = "hard-eligibility-v1"
+    policy_version: Literal["hard-eligibility-v2"] = "hard-eligibility-v2"
     assessed_at: UtcTimestamp
     # Includes private request identity; like the entire handoff this stays in memory.
     input_fingerprint: Text = Field(repr=False)

@@ -11,26 +11,24 @@ and pending release gates.
 
 Select category, skin type, INR ceiling, optional exact ingredient exclusions and
 texture/finish preferences, then select **Find products**. The ranked shortlist
-contains at most three eligible products. One, two and zero are honest outcomes;
+contains at most five eligible products. Partial and zero results are honest outcomes;
 the app keeps all constraints. Edit and resubmit the form to retry.
 [US-124](https://github.com/shuklasaket/cosmetics-product-advisor/issues/124)
 introduced the **Product results** summary above the detailed shortlist.
-[US-126](https://github.com/shuklasaket/cosmetics-product-advisor/issues/126)
-extends it to five columns in this exact order:
+[US-130](https://github.com/shuklasaket/cosmetics-product-advisor/issues/130)
+uses four columns in this exact order, removing the duplicate Matching products column:
 
 1. **Catalog Discovery** — all existing category/India-availability/budget matches,
    ordered by product name then stable ID. These products are unscored; discovery
    does not establish ingredient eligibility.
-2. **Ranked Shortlist** — up to three eligible recommendations in score order,
+2. **Ranked Shortlist** — up to five eligible recommendations in score order,
    including each total comparative score out of 100.
-3. **Matching products** — the same eligible shortlist as compact identity/link
-   summaries in score order.
-4. **Withheld Products** — at most five excluded products in stable product-ID order.
-5. **Requires verification** — at most five verification-required products in stable
+3. **Withheld Products** — at most five excluded products in stable product-ID order.
+4. **Requires verification** — at most five verification-required products in stable
    product-ID order.
 
 [US-128](https://github.com/shuklasaket/cosmetics-product-advisor/issues/128)
-adds brief definitions of all five groups before the table, including why products
+adds brief definitions of all four groups before the table, including why products
 are withheld or require verification. Comparative-score limitations also appear
 before the table. The duplicate **Ranked shortlist** heading and introductory
 paragraph below the table are removed; recommendation cards, comparison and

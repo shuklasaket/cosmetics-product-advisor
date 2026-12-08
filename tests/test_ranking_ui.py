@@ -35,17 +35,17 @@ def find(page=None, budget="800"):
     return page.form_submit_button[0].click().run()
 
 
-@pytest.mark.parametrize("count", [0, 1, 2, 3, 5])
+@pytest.mark.parametrize("count", [0, 1, 2, 3, 5, 7])
 def test_find_shows_truthful_shortlist_and_comparison(count):
     store(count)
     page = find()
     assert not page.exception
     assert "Ranked shortlist" not in [s.value for s in page.subheader]
     cards = [c for c in page.caption if c.value.startswith("Recommendation ")]
-    assert len(cards) == min(3, count)
+    assert len(cards) == min(5, count)
     if count:
         assert len(page.dataframe) == 1
-        assert len(page.dataframe[0].value.columns) == min(3, count) + 1
+        assert len(page.dataframe[0].value.columns) == min(5, count) + 1
         text = " ".join(t.value for t in (*page.text, *page.caption))
         for expected in ("₹800.00", "50 ml", "Ingredient evidence", "Affordability", "Unknown"):
             assert expected in text
@@ -98,13 +98,13 @@ def test_verification_group_is_separate():
 
 
 def test_freshness_rechecked(monkeypatch):
-    # An existing successful view cannot survive the critical seven-day boundary.
+    # An existing successful view cannot survive the critical 90-day boundary.
     from ui import ranking
 
     store()
     page = find()
     assert any(c.value == "Recommendation 1" for c in page.caption)
-    monkeypatch.setattr(ranking, "assessment_time", lambda: datetime.now(UTC) + timedelta(days=8))
+    monkeypatch.setattr(ranking, "assessment_time", lambda: datetime.now(UTC) + timedelta(days=91))
     page.run()
     assert not any(c.value.startswith("Recommendation ") for c in page.caption)
     assert (

@@ -70,8 +70,7 @@ uv run --frozen python -m scripts.verify_prd02_release database/advisor.db
 
 The gate requires 20–30 exact variants (at least 10 per category), five reviewed
 variant mappings with accepted refresh outcomes, approved source permission and
-attribution, and freshness no older than 7 days for India/INR price or availability
-and 30 days for other facts. It emits only counts, fixed limits and sanitized failure
+attribution, and freshness within the inclusive 0–90-day window for all catalog facts. It emits only counts, fixed limits and sanitized failure
 reasons; it never prints source payloads. The expanded seed and release-evidence import
 satisfy the product-count, five exact-mapping, and five accepted-outcome checks. The gate
 passed at the recorded 26 November 2026 assessment after the reviewed evidence import,
@@ -106,3 +105,33 @@ observed target-Mac run and the exact acceptance mapping.
 The [PRD 02 release evidence report](reports/prd-02-catalog-release-report.md) records
 the refreshed 25-product catalog, reviewed mappings/outcomes, corrected identity
 evidence, startup/restart checks, and fail-closed identity-correction recovery check.
+
+## Recover a legacy catalog without replacing its database
+
+The app never seeds on startup. A legacy ten-product database may reject the current
+seed because its immutable Mamaearth identity predates the reviewed PA-rating
+correction. Keep that database intact and initialize a new unused path:
+
+```sh
+uv run --frozen python -c 'from pathlib import Path; from repositories.catalog import migrate; migrate(Path("database/advisor-recovered.db"))'
+uv run --frozen python -m scripts.import_catalog data/seed/catalog-v1.json --database database/advisor-recovered.db
+uv run --frozen python -m scripts.verify_catalog_release database/advisor-recovered.db
+uv run --frozen python -m scripts.import_catalog data/seed/catalog-recheck-20261206.json --database database/advisor-recovered.db --update-resolutions
+uv run --frozen python -m scripts.import_catalog data/seed/catalog-recheck-20261207.json --database database/advisor-recovered.db --update-resolutions
+uv run --frozen python -m scripts.import_prd02_release_evidence data/seed/prd02-release-evidence-v1.json database/advisor-recovered.db
+uv run --frozen python -m scripts.verify_prd02_release database/advisor-recovered.db
+```
+
+The legacy PRD 01 verifier checks the base seed's selected retailer/manufacturer
+provenance before rechecks. The 7 December batch selects a newer official
+manufacturer offer, so run the current PRD 02 gate after applying that batch.
+
+Stop the app before switching `ADVISOR_DATABASE_PATH` in the ignored local `.env`,
+then restart and submit both documented example searches. Validate existing review
+sample mappings before reimporting them. Retain the old database for review/usage
+history and any previously saved preferences; do not print or export those values.
+A trusted local recovery may preserve an existing validated three-field preference
+record in the new store without changing its values; it must not invent an opt-in
+or new preferences. App-managed backups intentionally omit preferences.
+Rollback by restoring the previous database setting and restarting. No source dates
+are renewed by imports; the 90-day policy still expires dated evidence.

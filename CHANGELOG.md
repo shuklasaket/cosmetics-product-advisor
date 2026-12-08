@@ -12,6 +12,11 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Changed
 
+- Use an inclusive 0–90-day freshness window for catalog evidence, return up to five
+  eligible recommendations, and remove the duplicate Matching products column.
+  Preserve historical audit policies and document recovery of legacy local catalogs.
+  ([US-130](https://github.com/shuklasaket/cosmetics-product-advisor/issues/130))
+
 - Explain all five result groups before the summary table and remove the duplicate
   Ranked shortlist heading and paragraph below it, retaining recommendation cards,
   comparison and explanation controls.

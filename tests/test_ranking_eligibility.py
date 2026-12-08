@@ -115,13 +115,14 @@ def test_restriction_conditions_and_mismatched_screening_are_checked() -> None:
 
 
 @pytest.mark.parametrize("field", ["price_paise", "availability"])
-def test_seven_day_boundary_and_future_evidence(field: str) -> None:
+def test_ninety_day_boundary_and_future_evidence(field: str) -> None:
     from datetime import timedelta
 
     for offset, reason in [
-        (timedelta(days=7), None),
+        (timedelta(days=0), None),
+        (timedelta(days=90), None),
         (
-            timedelta(days=7, microseconds=1),
+            timedelta(days=90, microseconds=1),
             f"stale_{'price' if field == 'price_paise' else field}",
         ),
         (timedelta(seconds=-1), "future_critical_evidence"),

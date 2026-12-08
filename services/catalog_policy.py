@@ -7,6 +7,8 @@ from typing import Literal
 from schemas.catalog import CatalogEnvelope, FactName, FactObservation
 from schemas.common import Contract, Identifier
 
+CATALOG_FRESHNESS_DAYS = 90
+
 Freshness = Literal["fresh", "stale", "unknown"]
 QualificationReason = Literal[
     "stale_availability",
@@ -79,8 +81,10 @@ class CatalogPolicyResult(Contract):
 def _freshness(observation: FactObservation | None, now: datetime) -> Freshness:
     if observation is None:
         return "unknown"
-    window = timedelta(days=7 if observation.field_name in {"availability", "price_paise"} else 30)
-    return "fresh" if now - observation.verified_at <= window else "stale"
+    age = now - observation.verified_at
+    if age < timedelta(0):
+        return "unknown"
+    return "fresh" if age <= timedelta(days=CATALOG_FRESHNESS_DAYS) else "stale"
 
 
 def _preferred_observation(

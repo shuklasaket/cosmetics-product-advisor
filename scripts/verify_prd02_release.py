@@ -11,13 +11,14 @@ from typing import NoReturn
 from repositories.catalog import CatalogRepository, CatalogStorageError
 from repositories.refresh import RefreshRepository
 from repositories.source_registry import SourceRegistryRepository, SourceRegistryStorageError
+from services.catalog_policy import CATALOG_FRESHNESS_DAYS
 
 MIN_PRODUCTS = 20
 MAX_PRODUCTS = 30
 MIN_PER_CATEGORY = 10
 MIN_REVIEWED_MAPPINGS = 5
-PRICE_AVAILABILITY_MAX_AGE = timedelta(days=7)
-OTHER_FACT_MAX_AGE = timedelta(days=30)
+PRICE_AVAILABILITY_MAX_AGE = timedelta(days=CATALOG_FRESHNESS_DAYS)
+OTHER_FACT_MAX_AGE = timedelta(days=CATALOG_FRESHNESS_DAYS)
 
 
 @dataclass(frozen=True)
@@ -49,7 +50,17 @@ def verify_prd02_release(database: Path, *, today: date | None = None) -> Prd02R
     except (CatalogStorageError, SourceRegistryStorageError, ValueError, OSError):
         failures.append("catalog, approved-source registry, or refresh history is unavailable")
         return Prd02ReleaseReport(
-            "failed", 0, 0, 0, 0, 0, {"price_availability": 7, "other_facts": 30}, tuple(failures)
+            "failed",
+            0,
+            0,
+            0,
+            0,
+            0,
+            {
+                "price_availability": CATALOG_FRESHNESS_DAYS,
+                "other_facts": CATALOG_FRESHNESS_DAYS,
+            },
+            tuple(failures),
         )
 
     product_count = len(catalog.products)
@@ -109,7 +120,7 @@ def verify_prd02_release(database: Path, *, today: date | None = None) -> Prd02R
             if observation.field_name in {"price_paise", "availability"}
             else OTHER_FACT_MAX_AGE
         )
-        if _age(observation.verified_at, checked) > limit:
+        if not timedelta(0) <= _age(observation.verified_at, checked) <= limit:
             failures.append("catalog facts exceed the approved freshness window")
             break
 
@@ -120,7 +131,10 @@ def verify_prd02_release(database: Path, *, today: date | None = None) -> Prd02R
         moisturiser_count,
         mapping_count,
         accepted_count,
-        {"price_availability": 7, "other_facts": 30},
+        {
+            "price_availability": CATALOG_FRESHNESS_DAYS,
+            "other_facts": CATALOG_FRESHNESS_DAYS,
+        },
         tuple(dict.fromkeys(failures)),
     )
 

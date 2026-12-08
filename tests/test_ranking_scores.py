@@ -174,11 +174,11 @@ def test_zero_budget_and_ambient_decimal_context_independence():
     assert actual.ranked[0].affordability == 100
 
 
-@pytest.mark.parametrize("count", [0, 1, 2, 3, 5])
-def test_top_three_stable_ties_permutation_and_sponsorship(count):
+@pytest.mark.parametrize("count", [0, 1, 2, 3, 5, 7])
+def test_top_five_stable_ties_permutation_and_sponsorship(count):
     value = snapshot(count)
     baseline = rank(value)
-    assert len(baseline.shortlist) == min(3, count)
+    assert len(baseline.shortlist) == min(5, count)
     assert [s.product_id for s in baseline.ranked] == sorted(p.product_id for p in value.products)
     assert (
         rank(value.model_copy(update={"products": tuple(reversed(value.products))})).ranked
@@ -199,7 +199,7 @@ def test_withheld_products_receive_no_score():
 
 
 def test_ingredient_and_optional_evidence_freshness():
-    for age, expected in [(30, 100), (31, 50)]:
+    for age, expected in [(0, 100), (90, 100), (91, 50)]:
         value = snapshot()
         value = value.model_copy(
             update={
@@ -222,8 +222,8 @@ def test_ingredient_and_optional_evidence_freshness():
             "observations": tuple(
                 o.model_copy(
                     update={
-                        "retrieved_at": NOW - timedelta(days=31),
-                        "verified_at": NOW - timedelta(days=31),
+                        "retrieved_at": NOW - timedelta(days=91),
+                        "verified_at": NOW - timedelta(days=91),
                     }
                 )
                 if o.field_name in {"skin_type_claims", "rating", "review_count"}
@@ -390,7 +390,7 @@ def test_recomputation_across_request_evidence_rule_and_time_changes():
     next_rules = rank_products(req, value, rules().model_copy(update={"version": "v2"}), now=NOW)
     assert next_rules.input_fingerprint != baseline.input_fingerprint
     assert next_rules.audit_artifact().rule_set_version == "v2"
-    assert rank_products(req, value, rules(), now=NOW + timedelta(days=8)).ranked == ()
+    assert rank_products(req, value, rules(), now=NOW + timedelta(days=91)).ranked == ()
     old = evaluate_eligibility(req, value, rules(), now=NOW)
     assert rank(value, req, eligibility=old).ranked
     for handoff, current_request in [
@@ -515,3 +515,37 @@ def test_negative_or_unknown_review_skin_metadata_does_not_invent_positive_suppo
         }
     )
     assert rank(snapshot(skin_type_claims=None), review_evidence=value).ranked[0].suitability == 0
+
+
+@pytest.mark.parametrize(
+    "age, current",
+    [
+        (timedelta(0), True),
+        (timedelta(days=90), True),
+        (timedelta(days=90, microseconds=1), False),
+        (timedelta(microseconds=-1), False),
+    ],
+)
+def test_optional_scoring_evidence_uses_inclusive_ninety_day_window(age, current):
+    value = snapshot()
+    value = value.model_copy(
+        update={
+            "observations": tuple(
+                o.model_copy(update={"retrieved_at": NOW - age, "verified_at": NOW - age})
+                if o.field_name in {"skin_type_claims", "rating", "review_count"}
+                else o
+                for o in value.observations
+            )
+        }
+    )
+    score = rank(value, review_evidence=review_evidence(skin="dry")).ranked[0]
+    assert (score.suitability > 0) is current
+    assert (score.review > 0) is current
+
+
+def test_historical_policy_cannot_label_new_ninety_day_results():
+    from schemas.ranking_scores import ScoringPolicy
+
+    historical = ScoringPolicy(version="ranking-proposed-v1", optional_freshness_days=30)
+    with pytest.raises(RankingInputError, match="Invalid ranking inputs"):
+        rank(policy=historical)

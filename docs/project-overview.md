@@ -1,7 +1,7 @@
 # Cosmetic Product Advisor
 
 A private, local Streamlit advisor compares sunscreen and moisturiser for India/INR.
-It returns up to three products with price, comparative scores, source citations,
+It returns up to five products with price, comparative scores, source citations,
 review coverage and explicit ingredient/evidence limitations. Fewer qualifying products
 produce fewer results. It makes no guarantee of safety, allergy suitability, clinical
 effectiveness or complete regulatory compliance. Genuine catalog/rule/review release

@@ -120,7 +120,7 @@ def test_prd02_gate_fails_closed_until_refresh_history_exists(
 
     assert report.status == "failed"
     assert report.product_count == 25
-    assert report.freshness_limits_days == {"price_availability": 7, "other_facts": 30}
+    assert report.freshness_limits_days == {"price_availability": 90, "other_facts": 90}
     assert "catalog must contain between 20 and 30 exact product variants" not in report.failures
     assert "at least five exact reviewed variant mappings are required" in report.failures
     assert "catalog facts exceed the approved freshness window" not in report.failures

@@ -24,7 +24,7 @@ from services.review_summary import summarize_findings
 from services.review_validation import cache_key
 from services.withheld_products import (
     discovery_product_links,
-    matching_product_links,
+    ranked_product_links,
     verification_product_links,
     withheld_product_links,
 )
@@ -235,20 +235,19 @@ def render_ranking(settings: Settings) -> None:
         return
     if not result.shortlist:
         st.info("No eligible products. Edit the inputs above and select Find products again.")
-    elif len(result.shortlist) < 3:
+    elif len(result.shortlist) < 5:
         st.info(f"Only {len(result.shortlist)} eligible products; constraints were kept.")
     st.caption(f"Assessed at {result.assessed_at.isoformat()} · {result.policy.version}")
-    matching = matching_product_links(
+    ranked_links = ranked_product_links(
         catalog, tuple(score.product_id for score in result.shortlist)
     )
     render_product_groups(
-        matching,
         withheld_product_links(catalog, result.eligibility.excluded),
         verification_product_links(catalog, result.eligibility.verification_required),
         discovery=discovery_product_links(discovery),
         ranked=tuple(
             (product, score.total)
-            for product, score in zip(matching, result.shortlist, strict=True)
+            for product, score in zip(ranked_links, result.shortlist, strict=True)
         ),
     )
     rules = outcome.rules

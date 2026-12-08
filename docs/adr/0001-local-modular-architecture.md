@@ -79,7 +79,7 @@ The companion choices favor the documented MVP boundary: SQLite keeps structured
 - Exact model quality, memory use, and latency need benchmarking. Token/call ceilings may produce partial findings.
 - The operator must curate sources, review imports, rule references, conflicts, and freshness.
 - Session-only sensitive state is lost on restart. A real user's full conversation cannot be replayed from audit logs.
-- Missing critical evidence can reduce the shortlist to fewer than three products, including zero.
+- Missing critical evidence can reduce the shortlist to fewer than five products, including zero.
 
 ## Validation and action items
 

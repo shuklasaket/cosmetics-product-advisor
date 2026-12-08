@@ -134,7 +134,7 @@ transcriptions; declarations are not safety findings.
 Actual review timestamp: 6 December 2026, 05:22:49 UTC (10:52:49 IST). Old identity
 observations retain their original dates; only the ten newly reviewed observations
 receive this timestamp. No old evidence timestamp is rewritten. The batch is dated
-and expires under the same seven-day offer and thirty-day other-fact policy.
+and expires under the current inclusive 0–90-day catalog-fact policy (updated in US-130).
 
 With writers stopped and a verified backup, load the base seed, then:
 

@@ -124,7 +124,7 @@ def _result(result: ControllerResult) -> None:
             "No eligible products. Correct your requirements to try again; "
             "constraints stay in force."
         )
-    elif len(ranking.shortlist) < 3:
+    elif len(ranking.shortlist) < 5:
         st.info(f"Only {len(ranking.shortlist)} eligible products; constraints were kept.")
     for index, score in enumerate(ranking.shortlist, 1):
         with st.container(border=True):

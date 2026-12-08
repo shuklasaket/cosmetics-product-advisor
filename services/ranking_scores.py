@@ -19,6 +19,7 @@ from schemas.ranking_scores import (
 )
 from schemas.requirements import UserRequirements
 from schemas.review_analysis import ReviewCandidate, ReviewFinding
+from services.catalog_policy import CATALOG_FRESHNESS_DAYS
 from services.ranking_eligibility import (
     evaluate_eligibility,
     fingerprint,
@@ -55,6 +56,8 @@ def rank_products(
         req = UserRequirements.model_validate(requirements.model_dump(warnings=False))
         snap = CatalogEnvelope.model_validate(catalog.model_dump(warnings=False))
         selected_policy = ScoringPolicy.model_validate(policy.model_dump(warnings=False))
+        if selected_policy != DEFAULT_POLICY:
+            raise ValueError("New rankings require the current policy.")
         assessed = TypeAdapter(UtcTimestamp).validate_python(now)
         hard = (
             evaluate_eligibility(req, snap, rules, now=assessed, screening_inputs=screening_inputs)
@@ -136,7 +139,7 @@ def _selected(snap: CatalogEnvelope, pid: str, field: FactName) -> tuple[FactObs
 def _current(items: tuple[FactObservation, ...], now: datetime) -> bool:
     return bool(items) and all(
         o.validation_status == "verified"
-        and timedelta(0) <= now - o.verified_at <= timedelta(days=30)
+        and timedelta(0) <= now - o.verified_at <= timedelta(days=CATALOG_FRESHNESS_DAYS)
         for o in items
     )
 
