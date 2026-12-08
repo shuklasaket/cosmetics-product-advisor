@@ -75,7 +75,7 @@ class ExplanationCitation(Contract):
 
 class ExplanationFacts(Contract):
     product_id: Identifier
-    rank: Annotated[int, Field(strict=True, ge=1, le=3)]
+    rank: Annotated[int, Field(strict=True, ge=1, le=5)]
     brand: Text
     name: Text
     variant: Text
@@ -83,7 +83,7 @@ class ExplanationFacts(Contract):
     price_paise: NonNegativeInt
     score: Decimal
     components: NumericScore
-    policy_version: Literal["ranking-proposed-v1"]
+    policy_version: Literal["ranking-proposed-v1", "ranking-proposed-v2"]
     screening_status: Literal["eligible_within_checks"]
     citations: tuple[ExplanationCitation, ...]
 
@@ -102,7 +102,7 @@ class ExplanationManifest(Contract):
     catalog_version: Text
     review_version: Text | None
     rule_set_version: Text
-    products: Annotated[tuple[ExplanationProduct, ...], Field(max_length=3, repr=False)]
+    products: Annotated[tuple[ExplanationProduct, ...], Field(max_length=5, repr=False)]
 
     @model_validator(mode="after")
     def selected_products_only(self) -> Self:
@@ -132,7 +132,7 @@ class ProductClaimChoices(Contract):
 
 
 class ExplanationCandidate(Contract):
-    products: Annotated[tuple[ProductClaimChoices, ...], Field(max_length=3)]
+    products: Annotated[tuple[ProductClaimChoices, ...], Field(max_length=5)]
 
 
 class RenderedClaim(Contract):

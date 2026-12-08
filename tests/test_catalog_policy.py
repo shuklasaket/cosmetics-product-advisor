@@ -2,6 +2,7 @@
 
 from datetime import UTC, datetime, timedelta
 
+import pytest
 from test_catalog_contracts import catalog, observation, source
 
 from schemas.catalog import CatalogEnvelope
@@ -56,7 +57,7 @@ def test_policy_prefers_explicit_sources_and_retains_conflicts() -> None:
 
 def test_policy_withholds_unresolved_same_precedence_and_stale_critical_facts() -> None:
     data = catalog()
-    stale_at = (NOW - timedelta(days=8)).isoformat().replace("+00:00", "Z")
+    stale_at = (NOW - timedelta(days=91)).isoformat().replace("+00:00", "Z")
     price = next(item for item in data["observations"] if item["field_name"] == "price_paise")
     price["retrieved_at"] = stale_at
     price["verified_at"] = stale_at
@@ -97,14 +98,35 @@ def test_policy_withholds_missing_critical_facts() -> None:
     assert result.qualification("synthetic-50ml").reason_codes == ("unresolved_ingredient",)
 
 
-def test_policy_applies_30_day_window_to_non_offer_facts_at_boundary() -> None:
+def test_policy_applies_90_day_window_to_non_offer_facts_at_boundary() -> None:
     data = catalog()
     ingredient = next(
         item for item in data["observations"] if item["field_name"] == "ingredient_declaration"
     )
-    ingredient["retrieved_at"] = (NOW - timedelta(days=30)).isoformat().replace("+00:00", "Z")
+    ingredient["retrieved_at"] = (NOW - timedelta(days=90)).isoformat().replace("+00:00", "Z")
     ingredient["verified_at"] = ingredient["retrieved_at"]
 
     result = evaluate_catalog(CatalogEnvelope.model_validate(data), now=NOW)
 
     assert result.fact("synthetic-50ml", "ingredient_declaration").freshness == "fresh"
+
+
+@pytest.mark.parametrize(
+    "field", ["price_paise", "availability", "ingredient_declaration", "skin_type_claims"]
+)
+@pytest.mark.parametrize(
+    "age, expected",
+    [
+        (timedelta(0), "fresh"),
+        (timedelta(days=90), "fresh"),
+        (timedelta(days=90, microseconds=1), "stale"),
+        (timedelta(microseconds=-1), "unknown"),
+    ],
+)
+def test_all_catalog_freshness_boundaries(field, age, expected):
+    data = catalog()
+    for item in data["observations"]:
+        if item["field_name"] == field:
+            item["retrieved_at"] = item["verified_at"] = (NOW - age).isoformat()
+    result = evaluate_catalog(CatalogEnvelope.model_validate(data), now=NOW)
+    assert result.fact("synthetic-50ml", field).freshness == expected

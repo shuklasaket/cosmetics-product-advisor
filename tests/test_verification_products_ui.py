@@ -32,7 +32,6 @@ def test_compact_verification_rows_and_snapshot(tmp_path, monkeypatch, mode, cou
         assert list(table.columns) == [
             "Catalog Discovery",
             "Ranked Shortlist",
-            "Matching products",
             "Withheld Products",
             "Requires verification",
         ]

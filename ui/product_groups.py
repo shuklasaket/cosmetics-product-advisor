@@ -26,7 +26,6 @@ def _cell(index: int, product: WithheldProduct) -> str:
 
 
 def render_product_groups(
-    matching: tuple[WithheldProduct, ...],
     withheld: tuple[WithheldProduct, ...],
     verification: tuple[WithheldProduct, ...],
     *,
@@ -36,8 +35,7 @@ def render_product_groups(
     """Keep independent group positions aligned without implying cross-group ranking."""
     columns = {
         "Catalog Discovery": discovery,
-        "Ranked Shortlist": tuple(product for product, _ in ranked[:3]),
-        "Matching products": matching[:3],
+        "Ranked Shortlist": tuple(product for product, _ in ranked[:5]),
         "Withheld Products": withheld[:5],
         "Requires verification": verification[:5],
     }
@@ -48,7 +46,7 @@ def render_product_groups(
         if title == "Ranked Shortlist" and products:
             cells = [
                 f"{cell}\n\nTotal score: {score:.2f} / 100"
-                for cell, (_, score) in zip(cells, ranked[:3], strict=True)
+                for cell, (_, score) in zip(cells, ranked[:5], strict=True)
             ]
         table[title] = cells + [""] * (rows - len(cells))
     with st.container(key="product_groups"):
@@ -56,9 +54,8 @@ def render_product_groups(
         st.markdown(
             "- **Catalog Discovery:** Category, India availability and budget matches; "
             "ingredient eligibility is not yet established.\n"
-            "- **Ranked Shortlist:** Up to three eligible recommendations, ordered by "
+            "- **Ranked Shortlist:** Up to five eligible recommendations, ordered by "
             "total comparative score.\n"
-            "- **Matching products:** The same shortlist as compact product links.\n"
             "- **Withheld Products:** Up to five products excluded by the current constraints.\n"
             "- **Requires verification:** Up to five products needing evidence checks "
             "before eligibility can be established."
@@ -74,5 +71,5 @@ def render_product_groups(
             table,
             hide_index=True,
             hide_header=False,
-            alt="Catalog discovery, scored shortlist, matching, withheld and verification products",
+            alt="Catalog discovery, scored shortlist, withheld and verification products",
         )

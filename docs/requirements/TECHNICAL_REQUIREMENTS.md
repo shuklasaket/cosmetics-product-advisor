@@ -163,7 +163,7 @@ retains authority. Old prompt caches miss and historical usage remains readable.
 The [private review report](../reports/prd-04-review-evidence-report.md) records the
 executed boundary; no review redistribution or new retrieval adapter is authorized.
 
-**TR-15 — Eligibility and ranking.** Hard-filter before scoring. Apply the versioned component definitions in [PRD 05](05-ranking-and-comparison.md): `0.35S + 0.30R + 0.20I + 0.15P`. Sponsorship is display metadata only. Use a recorded decimal precision, sort by unrounded total then stable product ID, and round only for display. Return at most three products and preserve truthful zero/partial results. Do not silently relax constraints.
+**TR-15 — Eligibility and ranking.** Hard-filter before scoring. Apply the versioned component definitions in [PRD 05](05-ranking-and-comparison.md): `0.35S + 0.30R + 0.20I + 0.15P`. Sponsorship is display metadata only. Use a recorded decimal precision, sort by unrounded total then stable product ID, and round only for display. Return at most five products and preserve truthful zero/partial results. Do not silently relax constraints.
 
 **TR-16 — Grounded explanation.** Pass selected IDs, immutable computed facts, validated findings, and an evidence manifest to the model. Validate both citation identity and claim support; a real source ID attached to an unrelated statement fails validation. Prefer constrained claim structures/templates when free-form support cannot be checked reliably. Render rank, price, score, and screening status from application data. Use the factual fallback after bounded generation failure, as specified in [PRD 06](06-grounded-explanations.md). The [implemented claim boundary](../explanation-claims.md) now supplies the immutable manifest, constrained validation and factual rendering; bounded local generation now enforces two calls/one authorized repair with redacted usage; ranked cards now show validated claim-level citations and session-only explanations with explicit generation, snapshot invalidation and factual fallback.
 
@@ -192,7 +192,7 @@ Use valid cached review findings first. At most five products receive fresh revi
 | Explanation work | Two calls total including one repair; 1,500 output tokens/call for the full shortlist |
 | Recommendation run | 30 tool invocations, 20 model calls including nested calls, five-minute deadline, at most five freshly analyzed products |
 | Hosted expenditure | $0.25/run and $25/project ceilings; dated rates and bounded next-call cost required before dispatch |
-| Fact freshness | Prices/availability: 7 days; other product facts: 30 days; failed retrieval does not renew verification |
+| Fact freshness | All catalog facts: inclusive 0–90 days since verification; future evidence is not current; failed retrieval does not renew verification |
 
 Every model call also needs an explicit timeout and output allowance within the remaining deadline/context. Proposed additional default: 512 output tokens and at most one repair for requirement extraction, counted inside the 20-call total. Reject or shrink oversized input deterministically rather than relying on model-side truncation.
 

@@ -224,7 +224,7 @@ def _product(
         kind="computed",
         origin="computed",
         original_id=pid,
-        reference="document:ranking-proposed-v1",
+        reference=f"document:{ranking.policy.version}",
         dated_on=ranking.assessed_at.date(),
         version=ranking.policy.version,
     )

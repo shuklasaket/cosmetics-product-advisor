@@ -24,7 +24,7 @@ ranking and manifest together when these change; do not reuse an old assessment
 time to bypass freshness. Invalid inputs raise only a fixed
 `ExplanationInputError`; a stale ranking is never rendered as successful fallback.
 
-The `explanation-claims-v1` manifest carries only the first zero to three selected
+The `explanation-claims-v1` manifest carries only the first zero to five selected
 products in their deterministic order. Each contains immutable identity/pack,
 integer-paise price, rank, Decimal components/total, policy version, screening
 status, supported claim choices, citations and limitations. Only the requested
@@ -90,7 +90,7 @@ UTC date, origin and content version. Ingredient citations include rule ID,
 reference, exact section, version and checked date. Review citations include the
 original review reference/date, sample ID, supporting unique IDs/count, collected
 and analyzed counts, and source total (null when unknown). A computed score citation
-is explicitly a `document:ranking-proposed-v1` application reference, not an
+is explicitly a `document:ranking-proposed-v2` application reference (or the recorded historical policy version), not an
 external product endorsement. Session-only opaque citation IDs retain 128 bits of SHA-256 and resolve to the
 unchanged original evidence IDs. All external strings remain data; the UI uses plain-text display rather than
 executing HTML or source instructions.

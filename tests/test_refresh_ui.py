@@ -10,6 +10,19 @@ from test_refresh_commit import lookup, mapping, seeded
 from repositories.refresh import RefreshRepository
 
 
+@pytest.fixture
+def expired_catalog_clock(monkeypatch):
+    from datetime import UTC, datetime
+
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime(2027, 2, 1, tzinfo=UTC).astimezone(tz)
+
+    monkeypatch.setattr("ui.catalog_results.datetime", Clock)
+    monkeypatch.setattr("ui.refresh_status.datetime", Clock)
+
+
 def mapped_page(tmp_path: Path, monkeypatch) -> AppTest:
     path, _ = seeded(tmp_path)
     assert RefreshRepository(path).commit(lookup(), mapping()).status == "committed"
@@ -142,7 +155,7 @@ def test_click_fetches_once_then_cached_without_changing_selected_facts(
     ],
 )
 def test_refresh_failures_preserve_dated_facts(
-    tmp_path: Path, monkeypatch, caplog, capsys, kind, status, code, attempts
+    tmp_path: Path, monkeypatch, caplog, capsys, kind, status, code, attempts, expired_catalog_clock
 ) -> None:
     import httpx
 
@@ -188,7 +201,7 @@ def test_refresh_failures_preserve_dated_facts(
 
 
 def test_operator_status_shows_counts_and_recovery_without_search_inputs(
-    tmp_path: Path, monkeypatch
+    tmp_path: Path, monkeypatch, expired_catalog_clock
 ) -> None:
     page = mapped_page(tmp_path, monkeypatch)
     page.toggle(key="show_operator_status").set_value(True).run()

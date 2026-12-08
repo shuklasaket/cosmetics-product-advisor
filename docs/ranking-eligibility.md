@@ -26,8 +26,8 @@ prevent eligibility. Source precedence from the existing catalog policy never
 substitutes for an explicit resolution. Conflicting historical critical values remain
 withheld under that policy, even when one observation has been selected.
 
-The existing seven-day price/availability window is inclusive at exactly seven days;
-the next instant is stale. The existing 30-day ingredient age classification does
+The catalog window is inclusive from age zero through exactly 90 days;
+the next instant is stale. Future-dated evidence is never current. Ingredient age does
 not itself exclude complete sourced declarations: later scoring measures ingredient
 evidence age separately. Missing/conflicting declarations or completeness and
 unresolved relevant restriction conditions still require verification.
@@ -65,3 +65,5 @@ No migration or rollback is needed: callers can stop using this boundary while t
 existing discovery, ingredient detail and review services continue independently.
 The [scoring service](ranking-scoring.md) now consumes this boundary in #74;
 comparison/UI and audit persistence remain dependent story #75.
+
+The current policy identifier is `hard-eligibility-v2` ([US-130](https://github.com/shuklasaket/cosmetics-product-advisor/issues/130)); retained v1 audits describe the earlier seven/thirty-day policy.

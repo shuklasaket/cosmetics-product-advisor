@@ -46,7 +46,7 @@ Include local usage reporting, configurable budget enforcement, benchmark eviden
 | Oily skin, sunscreen, ₹800 | Only qualifying, evidence-backed sunscreen recommendations within budget |
 | Dry skin, moisturiser, ₹600 | Only qualifying moisturiser recommendations; evidence supports claimed fit |
 | Sensitive skin with an explicit exclusion | Confirmed matching ingredients are excluded; no safety guarantee |
-| Very limited budget | Fewer than three or zero results, with actual limiting reasons |
+| Very limited budget | Fewer than five or zero results, with actual limiting reasons |
 | Sponsorship-only metadata change | Identical eligible IDs, scores, and order |
 | Missing ingredient declaration | Unverified; outside the recommended set |
 | Source/API failure | Bounded retry and visible fallback/partial result/error |

@@ -19,11 +19,11 @@ def verification_product_links(
     return _product_links(catalog, candidates, "requires_verification")
 
 
-def matching_product_links(
+def ranked_product_links(
     catalog: CatalogEnvelope, product_ids: tuple[str, ...]
 ) -> tuple[WithheldProduct, ...]:
     """Use the same sourced-link policy while retaining shortlist score order."""
-    return _links_for_ids(catalog, product_ids[:3])
+    return _links_for_ids(catalog, product_ids[:5])
 
 
 def discovery_product_links(catalog: CatalogEnvelope) -> tuple[WithheldProduct, ...]:

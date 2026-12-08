@@ -15,7 +15,7 @@ Score = Annotated[Decimal, Field(ge=0, le=100, allow_inf_nan=False)]
 
 
 class ScoringPolicy(Contract):
-    version: Literal["ranking-proposed-v1"] = "ranking-proposed-v1"
+    version: Literal["ranking-proposed-v1", "ranking-proposed-v2"] = "ranking-proposed-v2"
     calibration: Literal["uncalibrated-release-review-required"] = (
         "uncalibrated-release-review-required"
     )
@@ -23,7 +23,7 @@ class ScoringPolicy(Contract):
     rounding: Literal["ROUND_HALF_EVEN"] = "ROUND_HALF_EVEN"
     prior_count: Literal[50] = 50
     fallback_mean: Literal[3] = 3
-    optional_freshness_days: Literal[30] = 30
+    optional_freshness_days: Literal[30, 90] = 90
     suitability_vocabulary: Literal["review-support-v1-exact-positive"] = (
         "review-support-v1-exact-positive"
     )
@@ -48,6 +48,8 @@ class ScoringPolicy(Contract):
 
     @model_validator(mode="after")
     def fixed_parameters(self) -> Self:
+        if self.optional_freshness_days != (30 if self.version == "ranking-proposed-v1" else 90):
+            raise ValueError("Freshness must match the frozen policy version.")
         if self.weights != (
             Decimal(".35"),
             Decimal(".30"),
@@ -126,7 +128,9 @@ class RankingAudit(Contract):
     rule_set_id: Identifier
     rule_set_version: Text
     rule_set_fingerprint: Text
-    eligibility_policy_version: Literal["hard-eligibility-v1"] = "hard-eligibility-v1"
+    eligibility_policy_version: Literal["hard-eligibility-v1", "hard-eligibility-v2"] = (
+        "hard-eligibility-v2"
+    )
     policy: ScoringPolicy
     scores: tuple[NumericScore, ...]
 
@@ -145,7 +149,7 @@ class RankingResult(Contract):
 
     @property
     def shortlist(self) -> tuple[ProductScore, ...]:
-        return self.ranked[:3]
+        return self.ranked[:5]
 
     def audit_artifact(self) -> RankingAudit:
         return RankingAudit(
@@ -154,6 +158,7 @@ class RankingResult(Contract):
             rule_set_id=self.eligibility.rule_set_id,
             rule_set_version=self.eligibility.rule_set_version,
             rule_set_fingerprint=self.eligibility.rule_set_fingerprint,
+            eligibility_policy_version=self.eligibility.policy_version,
             policy=self.policy,
             scores=tuple(
                 NumericScore.model_validate(score.numeric_fields()) for score in self.ranked

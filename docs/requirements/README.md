@@ -34,7 +34,7 @@ The release boundaries and numerical defaults identified as **proposed** are pla
 - Audience: shoppers comparing sunscreen or moisturiser available in India; a local operator maintains the small evidence dataset.
 - Inputs: category, skin type (oily, dry, combination, normal, sensitive), INR budget, ingredients to avoid, and optional texture/finish preferences.
 - Data: approximately 20–30 genuine products across both categories by the completed MVP; 2–3 approved source families, genuine review samples, and a limited, verified ingredient-rule dataset.
-- Output: up to three evidence-backed recommendations, comparable facts, limitations, and explanations. Fewer qualifying products produce fewer results.
+- Output: up to five evidence-backed recommendations, comparable facts, limitations, and explanations. Fewer qualifying products produce fewer results.
 - Stack carried forward from the report: Python 3.11/3.12, Streamlit, SQLite, Pydantic, Ollama, and one trusted LangGraph controller coordinating five fixed, typed specialist roles. HTTPX and permitted HTML parsing support retrieval where needed.
 - Deployment: a runnable local application on a supported MacBook. A cloud service, public hosting, accounts, and multi-user operation are outside this MVP.
 
@@ -94,7 +94,7 @@ Future product work needs its own GitHub story; this table is not a second backl
 | --- | --- | --- |
 | Budget | Required non-negative INR maximum; an explicit zero is valid and may produce no matches | Product; adopted for 01 and 07 |
 | User exclusions | Every explicit avoid-list entry is a hard exclusion when matched; unresolved critical checks remain outside recommendations | Product; adopted for 03 and 05 |
-| Freshness | Accepted for the local demo: price/availability 7 days, other facts 30 days; actual current time and visible dates | Maintainer decision recorded in #33; automatic expiry remains active |
+| Freshness | Accepted for the local demo: all catalog facts inclusive 0–90 days; actual current time and visible dates | Maintainer update recorded in #130; automatic expiry remains active |
 | Regulatory coverage | Reviewed `india-limited-v1`: one scoped CDSCO rule, authoritative section/date and explicit limitations | Bounded manifest review recorded in #57 and maintainer-merged #61; no full compliance certification |
 | Data access | Confirm access/reuse per source. PRD 04's expanded review sample is maintainer-authorized for private local work only; text is ignored and not redistributed | Maintainer/data operator; a wider use requires separate permission |
 | Local model | Installed `qwen3:4b` is selected and exercised on the current Apple M1/8 GB MacBook for PRD 04; use the dated acceptance report | Engineering; recheck bounds/performance if the target machine changes |
@@ -102,7 +102,7 @@ Future product work needs its own GitHub story; this table is not a second backl
 
 ## Completed-MVP evidence
 
-Release 09 collects results from the existing product rather than deferring testing until the end. The final evidence must include five successful end-to-end runs: oily-skin sunscreen at ₹800; dry-skin moisturiser at ₹600; a sensitive-skin request with an explicit exclusion; a budget producing fewer than three results; and a sponsorship-neutrality comparison. It must also include missing-ingredient and failed-source edge cases, source validation, prompt-injection resistance, preference reuse, and reproducible usage reporting.
+Release 09 collects results from the existing product rather than deferring testing until the end. The final evidence must include five successful end-to-end runs: oily-skin sunscreen at ₹800; dry-skin moisturiser at ₹600; a sensitive-skin request with an explicit exclusion; a budget producing fewer than five results; and a sponsorship-neutrality comparison. It must also include missing-ingredient and failed-source edge cases, source validation, prompt-injection resistance, preference reuse, and reproducible usage reporting.
 
 Success targets from the report are: 100% of recommended products satisfy tested hard constraints; 100% of recommendations include traceable sources, screening status, and limitations; and at least five successful end-to-end test scenarios. These are release targets, not claims of clinical efficacy or measured consumer outcomes.
 

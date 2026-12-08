@@ -20,7 +20,7 @@ for product in result.shortlist:
 ```
 
 `RankingResult.ranked` contains every eligible product, ordered by descending
-unrounded total and stable product ID. `shortlist` takes at most three. The embedded
+unrounded total and stable product ID. `shortlist` takes at most five. The embedded
 eligibility result accounts for excluded and verification-required products; none
 receive numeric scores. Empty and partial results are preserved. Sponsorship is
 verified display metadata (`yes`, `no`, or `unknown`) and never enters arithmetic
@@ -28,7 +28,7 @@ or tie-breaking. The service does no I/O, persistence, caching or model dispatch
 
 ## Frozen proposed policy
 
-[`ScoringPolicy`](../schemas/ranking_scores.py) records `ranking-proposed-v1`,
+[`ScoringPolicy`](../schemas/ranking_scores.py) records `ranking-proposed-v2`,
 weights, smoothing and coverage parameters, vocabulary, freshness and category
 membership. Its exact parameters are immutable and revalidated at the boundary;
 changing parameters requires an explicitly supported new policy version. This is
@@ -48,10 +48,9 @@ context; ambient precision, rounding and traps do not affect results. The total 
 | I: ingredient evidence | Complete sourced declarations with resolved relevant checks score 100 when both declaration/completeness evidence are current, otherwise 50 for stale evidence. Absent or unresolved critical declarations are withheld by eligibility and never scored. `catalog-v1` requires verification timestamps: an absent date is rejected rather than silently treated as current. |
 | P: affordability proxy | `100*(1-price_paise/budget_paise)` bounded to 0–100. A verified zero price at zero budget scores 100. This does not normalize pack sizes. |
 
-Optional catalog claim/rating/count evidence is current through exactly 30 days
-after verification, and cannot be future-dated. Ingredient freshness uses that
-same inclusive 30-day window. Hard price/availability checks retain the existing
-seven-day window. Each invocation takes an explicit timezone-aware assessment
+All catalog evidence used by ranking is current from age zero through exactly
+90 days after verification, and cannot be future-dated. This includes optional
+claims/ratings/counts, ingredient evidence, price and availability. Each invocation takes an explicit timezone-aware assessment
 time; callers must invoke it again when evidence, inputs or a freshness boundary
 changes.
 
@@ -118,3 +117,5 @@ changes, immutable inputs/results, private audit sentinels and changed/forged
 handoffs. These do not certify genuine catalog freshness, model quality or a PRD
 release. Existing discovery/screening/review callers continue independently;
 stopping use of this service requires no migration or data restoration.
+
+Policy v2 changes freshness and the shortlist cap to five; score weights, smoothing and coverage factors remain unchanged. Historical `ranking-proposed-v1` audit payloads with their recorded 30-day optional-evidence parameter remain readable without rewriting them. New results and computed explanation citations identify v2.
