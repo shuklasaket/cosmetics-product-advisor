@@ -29,6 +29,13 @@ extends it to five columns in this exact order:
 5. **Requires verification** — at most five verification-required products in stable
    product-ID order.
 
+[US-128](https://github.com/shuklasaket/cosmetics-product-advisor/issues/128)
+adds brief definitions of all five groups before the table, including why products
+are withheld or require verification. Comparative-score limitations also appear
+before the table. The duplicate **Ranked shortlist** heading and introductory
+paragraph below the table are removed; recommendation cards, comparison and
+explanation controls remain available.
+
 Rows across columns are independent lists; a discovery product can also appear in
 its corresponding eligibility column. An empty list shows **None**; shorter lists
 have blank trailing cells. Each product shows its numbered brand/name and a

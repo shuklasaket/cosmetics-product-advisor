@@ -251,12 +251,6 @@ def render_ranking(settings: Settings) -> None:
             for product, score in zip(matching, result.shortlist, strict=True)
         ),
     )
-    st.subheader("Ranked shortlist")
-    st.caption(
-        "Scores describe comparative fit, review evidence, ingredient evidence and affordability. "
-        "They do not measure effectiveness, safety probability or pack-normalized value. "
-        "Proposed policy: uncalibrated; product/data release review required."
-    )
     rules = outcome.rules
     explanation = None
     try:
