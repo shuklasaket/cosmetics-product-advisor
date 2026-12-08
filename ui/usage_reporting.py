@@ -22,10 +22,7 @@ def render_usage(settings: Settings) -> None:
         if current and current.run_id not in runs:
             runs = (current.run_id, *runs)
         if not runs:
-            st.info(
-                "No recorded runs. Complete a conversation or explicitly analyze "
-                "public reviews first."
-            )
+            st.info("No recorded runs. Explicitly analyze public reviews first.")
             return
         identity = st.selectbox("Recorded run", runs, key="usage_run")
         result = current if current and current.run_id == identity else None

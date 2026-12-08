@@ -7,7 +7,7 @@ from repositories.catalog import CatalogRepository
 from schemas.settings import Settings
 from services.catalog_search import CatalogSearchService
 from ui.catalog_results import execute_search, render_catalog_results
-from ui.conversation import cancel_conversation, render_conversation
+from ui.conversation import CONVERSATION_UI_ENABLED, cancel_conversation, render_conversation
 from ui.explanations import clear_explanations
 from ui.preferences import render_preferences
 from ui.ranking import render_ranking
@@ -33,8 +33,13 @@ def main() -> None:
         st.stop()
 
     preferences = render_preferences(settings)
+    input_modes = ["Form", "Usage"]
+    if CONVERSATION_UI_ENABLED:
+        input_modes.insert(1, "Conversation")
+    if st.session_state.get("input_mode") not in input_modes:
+        st.session_state["input_mode"] = "Form"
     mode = st.segmented_control(
-        "Recommendation input", ["Form", "Conversation", "Usage"], default="Form", key="input_mode"
+        "Recommendation input", input_modes, default="Form", key="input_mode"
     )
     if mode == "Usage":
         render_usage(settings)

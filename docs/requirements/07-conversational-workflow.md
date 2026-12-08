@@ -5,6 +5,13 @@ Status: Implemented; scoped local acceptance reconciled 7 December 2026 · Depen
 See the [dated acceptance reconciliation](../reports/mvp-acceptance-reconciliation.md)
 for maintainer merges, verification evidence and continuing data/model limits.
 
+**Current availability — 8 December 2026:** the maintainer requested hiding the
+nonworking Conversation option from the UI while preserving its implementation.
+[US-122](https://github.com/shuklasaket/cosmetics-product-advisor/issues/122) tracks
+this temporary availability override. Form and Usage remain available; earlier
+acceptance records describe their executed historical evidence. See the
+[conversation guide](../conversation-ui.md) for restoration and verification.
+
 ## Problem and outcome
 
 Shoppers should be able to describe a need in natural language and receive the same validated result as the structured interface. Missing details and failed evidence retrieval need clear, bounded paths rather than an unrestricted agent loop.

@@ -11,6 +11,10 @@ See the [7 December acceptance audit](docs/reports/mvp-acceptance-reconciliation
 for genuine versus synthetic results and remaining boundaries. Dated product facts
 expire normally; review text remains private and the scoring baseline uncalibrated.
 
+Conversation is temporarily hidden from the UI at the maintainer's request because
+it is not working. Its implementation is retained; use **Form** for recommendations
+and **Usage** for reports. See [conversation availability](docs/conversation-ui.md).
+
 ## Quick start
 
 Prerequisites: Python **3.12.15**, uv **0.13.1**, and Git. The default `python3` on this development Mac is older; use the pinned interpreter through uv. Install instructions are available in the [uv guide](https://docs.astral.sh/uv/getting-started/installation/).
