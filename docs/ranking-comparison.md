@@ -12,22 +12,29 @@ and pending release gates.
 Select category, skin type, INR ceiling, optional exact ingredient exclusions and
 texture/finish preferences, then select **Find products**. The ranked shortlist
 contains at most three eligible products. One, two and zero are honest outcomes;
-the app keeps all constraints. Edit and resubmit the form to retry. Withheld
-products appear in a separate **Withheld products** section: at most five rows,
-numbered from 1, with brand, product name and one product URL only. The first five
-follow stable product-ID order; their list numbers are not recommendation ranks.
+the app keeps all constraints. Edit and resubmit the form to retry.
+[US-124](https://github.com/shuklasaket/cosmetics-product-advisor/issues/124)
+adds one **Product results** table above the detailed shortlist in structured search,
+with three columns in this order: **Matching products**, **Withheld Products**, and
+**Requires Verification**. Matching products are the eligible shortlist (up to three,
+in score order). Each other column contains at most five products in stable product-ID
+order; their list numbers are not recommendation ranks. Rows across columns are
+independent lists, not comparisons between products on the same row. An empty group
+shows **None**; shorter groups have blank trailing cells. Each product shows its
+numbered brand/name and a **Product URL** link.
 Verified manufacturer product references are preferred, then other verified
 product references. Missing usable HTTPS links display **URL unavailable**. No
-technical IDs, reason codes, scores or detail controls appear in this section.
-Products requiring verification appear under **Requires verification** with the
-same compact format and their own five-product limit and navigation-only numbering.
-Neither section shows reason codes or scores. Policy reasons remain available in
+technical IDs, reason codes, scores or detail controls appear in the summary table.
+Policy reasons remain available in
 the session-only eligibility handoff. Neither group can be promoted by sponsorship
-or model text. The unranked discovery list remains available to inspect evidence and
-explicitly refresh/analyze individual products.
+or model text. The unranked **Catalog discovery** list remains available below the
+details to inspect evidence and explicitly refresh/analyze individual products.
+Discovery matches category/availability/budget and is distinct from the ingredient-screened
+eligible shortlist in the table.
 
 [US-107](https://github.com/shuklasaket/cosmetics-product-advisor/issues/107)
-shares this compact withheld renderer with the conversation. The controller
+introduced the compact withheld renderer retained by the hidden conversation. Its
+**Withheld products** and **Requires verification** sections remain separate. The controller
 publishes only the five public identity/link summaries from its assessed snapshot;
 rerendering never reloads withheld names or links from a newer database. Unsafe
 references remain inert, and source-controlled names render as literal text.

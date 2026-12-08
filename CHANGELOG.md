@@ -18,6 +18,11 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Added
 
+- Compare eligible matches, withheld products and products requiring verification
+  in one three-column search summary with sourced product links and explicit empty
+  groups; retain detailed recommendations and separate catalog discovery.
+  ([US-124](https://github.com/shuklasaket/cosmetics-product-advisor/issues/124))
+
 - Private local review evidence for three exact-pack moisturisers and a text-free
   verifier manifest, extending the earlier four sunscreen variants.
   ([#112](https://github.com/shuklasaket/cosmetics-product-advisor/issues/112))
