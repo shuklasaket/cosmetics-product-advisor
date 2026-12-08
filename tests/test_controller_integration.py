@@ -56,7 +56,8 @@ def response(req):
         else:
             result = {
                 "products": [
-                    {"product_id": p["facts"]["product_id"], "claims": []} for p in data["products"]
+                    {"product_id": p["facts"]["product_id"], "option_ids": []}
+                    for p in data["products"]
                 ]
             }
     return httpx.Response(

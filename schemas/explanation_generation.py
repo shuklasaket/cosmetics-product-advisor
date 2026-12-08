@@ -30,10 +30,12 @@ class ExplanationAttempt(Contract):
     model_digest: str | None = None
     role: Literal["explanation-and-citation"] = "explanation-and-citation"
     protocol_version: Literal["explanation-claims-v1"] = "explanation-claims-v1"
-    prompt_version: Literal["explanation-selection-v1", "explanation-selection-v2"] = (
-        "explanation-selection-v2"
+    prompt_version: Literal[
+        "explanation-selection-v1", "explanation-selection-v2", "explanation-selection-v3"
+    ] = "explanation-selection-v3"
+    schema_version: Literal["explanation-candidate-v1", "explanation-candidate-v2"] = (
+        "explanation-candidate-v2"
     )
-    schema_version: Literal["explanation-candidate-v1"] = "explanation-candidate-v1"
     started_at: str
     duration_ms: Count
     repair: bool = False

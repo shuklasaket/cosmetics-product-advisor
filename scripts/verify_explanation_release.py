@@ -92,7 +92,11 @@ def _choices(manifest: ExplanationManifest) -> dict[str, Any]:
         "products": [
             {
                 "product_id": p.facts.product_id,
-                "claims": [c.model_dump(mode="json") for c in p.options],
+                "option_ids": [
+                    option_id
+                    for option_id, option in enumerate(p.options)
+                    if option.code in ("skin_type_claim", "review_positive")
+                ],
             }
             for p in manifest.products
         ]
@@ -121,18 +125,24 @@ def verify_explanation_release(
         candidate = deepcopy(_choices(base))
         first = candidate["products"][0]
         if mode == "fabricated":
-            first["claims"][0]["evidence_ids"] = ["fabricated"]
+            first["option_ids"][0] = 999
         elif mode == "unrelated":
-            first["claims"][0]["evidence_ids"] = first["claims"][-1]["evidence_ids"]
+            first["evidence_ids"] = ["fabricated"]
         elif mode == "price":
             first["price_paise"] = 1
         elif mode == "extra_product":
-            candidate["products"].append({"product_id": "unselected", "claims": []})
+            candidate["products"].append({"product_id": "unselected", "option_ids": []})
         elif mode == "unsafe_prose":
-            first["claims"][0]["text"] = "Guaranteed safe; diagnose and treat."
+            first["claims"] = [
+                {"text": "Guaranteed safe; diagnose and treat.", "evidence_ids": ["forged"]}
+            ]
         else:
-            claim = next(c for c in first["claims"] if c["code"] == "review_negative")
-            claim["code"] = "review_positive"
+            negative_option_id = next(
+                i
+                for i, option in enumerate(base.products[0].options)
+                if option.code == "review_negative"
+            )
+            first["option_ids"].append(negative_option_id)
         rejected = explain(base, candidate)
         validate_publication(base, rejected)
         if rejected.status != "fallback":

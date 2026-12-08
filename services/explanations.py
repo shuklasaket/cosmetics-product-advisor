@@ -371,6 +371,7 @@ def explain(manifest: ExplanationManifest, candidate: object = None) -> Explanat
             "Invalid explanation inputs; rebuild validated snapshots."
         ) from None
     checked = None
+    resolved_choices: tuple[tuple[ClaimChoice, ...], ...] | None = None
     code: Literal["supported_choices", "invalid_candidate", "unavailable"] = (
         "unavailable" if candidate is None else "invalid_candidate"
     )
@@ -385,17 +386,26 @@ def explain(manifest: ExplanationManifest, candidate: object = None) -> Explanat
                 p.facts.product_id for p in trusted.products
             ):
                 raise ValueError("Selection mismatch")
+            resolved: list[tuple[ClaimChoice, ...]] = []
             for product, choices in zip(trusted.products, checked.products, strict=True):
-                if len(set(choices.claims)) != len(choices.claims) or any(
-                    c not in product.options for c in choices.claims
+                selectable = {
+                    option_id
+                    for option_id, option in enumerate(product.options)
+                    if option.code in ("skin_type_claim", "review_positive")
+                }
+                if len(set(choices.option_ids)) != len(choices.option_ids) or any(
+                    option_id not in selectable for option_id in choices.option_ids
                 ):
                     raise ValueError("Unsupported claim")
+                resolved.append(tuple(product.options[i] for i in choices.option_ids))
+            resolved_choices = tuple(resolved)
             code = "supported_choices"
         except (ValueError, TypeError, AttributeError):
             checked = None
+            resolved_choices = None
     rendered = []
     for index, product in enumerate(trusted.products):
-        chosen = set(product.options if checked is None else checked.products[index].claims)
+        chosen = set(product.options if resolved_choices is None else resolved_choices[index])
         chosen.update(
             c
             for c in product.options

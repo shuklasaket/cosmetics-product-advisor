@@ -39,7 +39,7 @@ def install_model(monkeypatch, outcomes=("valid",)):
         calls.append(body)
         data = json.loads(body["messages"][1]["content"])
         products = [
-            {"product_id": p["facts"]["product_id"], "claims": []} for p in data["products"]
+            {"product_id": p["facts"]["product_id"], "option_ids": []} for p in data["products"]
         ]
         mode = outcomes[min(len(calls) - 1, len(outcomes) - 1)]
         if mode == "timeout":
@@ -246,7 +246,7 @@ def test_ac4_generated_explanations_do_not_persist_private_inputs(monkeypatch, c
     assert not page.exception and calls
     persisted = Path("database/advisor.db").read_bytes().decode(errors="ignore")
     assert "PRIVATE_TEXTURE_SENTINEL" not in persisted + caplog.text
-    assert "explanation-candidate-v1" in persisted
+    assert "explanation-candidate-v2" in persisted
     assert "fact_evidence_ids" not in persisted
     page.button(key="clear_search").click().run()
     assert "explanation_snapshot" not in page.session_state
