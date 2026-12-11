@@ -67,9 +67,10 @@ def test_genuine_catalog_is_discoverable_with_separate_price_and_ingredient_evid
     page.form_submit_button[0].click().run()
 
     assert not page.exception
-    detail_buttons = [button for button in page.button if button.key.startswith("detail_")]
-    assert len(detail_buttons) == 11
-    page.button(key=f"detail_{product_id}").click().run()
+    assert len(page.table[0].value["Catalog Discovery"]) == 11
+    # Evidence detail remains covered independently of the removed discovery cards.
+    page.session_state["selected_product_id"] = product_id
+    page.run()
 
     visible_text = [item.value for item in page.text]
     assert sources[price["source_id"]]["attribution"] in visible_text

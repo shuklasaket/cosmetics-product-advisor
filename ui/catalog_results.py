@@ -174,10 +174,6 @@ def execute_search(service: CatalogSearchService, request: UserRequirements) -> 
         st.session_state["catalog_search_error"] = str(error)
 
 
-def _select_product(product_id: str) -> None:
-    st.session_state["selected_product_id"] = product_id
-
-
 def _render_empty(result: CatalogSearchResult) -> None:
     filters = result.filters
     budget = f"₹{filters.budget_paise // 100:,}.{filters.budget_paise % 100:02d}"
@@ -185,34 +181,6 @@ def _render_empty(result: CatalogSearchResult) -> None:
         f"No {filters.category} products matched India at or below {budget}. "
         "Change the filters and search again; no fallback products were invented."
     )
-
-
-def _render_cards(result: CatalogSearchResult) -> None:
-    st.subheader("Catalog discovery")
-    st.caption("Discovery results are ordered by product name, then stable product ID.")
-    for product in result.catalog.products:
-        with st.container(border=True, key=f"result_{product.product_id}"):
-            st.caption("Product name")
-            st.text(product.name)
-            st.caption("India price")
-            st.text(
-                _fact_text(
-                    "price_paise", result.catalog.resolved_value(product.product_id, "price_paise")
-                )
-            )
-            st.caption("Pack size")
-            st.text(
-                _fact_text(
-                    "pack_size", result.catalog.resolved_value(product.product_id, "pack_size")
-                )
-            )
-            st.button(
-                "View details",
-                key=f"detail_{product.product_id}",
-                icon=":material/fact_check:",
-                on_click=_select_product,
-                args=(product.product_id,),
-            )
 
 
 def _render_detail(
@@ -266,7 +234,6 @@ def render_catalog_results(
     if result.status == "empty":
         _render_empty(result)
         return
-    _render_cards(result)
     selected = st.session_state.get("selected_product_id")
     if isinstance(selected, str):
         _render_detail(service, selected, refresh_service)

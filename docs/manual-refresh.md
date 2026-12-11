@@ -17,10 +17,13 @@ to the local Streamlit app. No source is enabled or mapping supplied by this cha
    [reviewed mapping and commit handoff](approved-source-registry.md#reviewed-variant-and-refresh-commit-handoff)
    outside the browser to persist the first successful reviewed mapping. Do not infer
    mappings from similar names or import synthetic test mappings as genuine evidence.
-4. Start the local app, search the catalog, and choose **View details**. The refresh
-   button remains disabled if the approved source, current schema, or unique reviewed
-   mapping is unavailable. Multiple external IDs for one product need operator review;
-   the app will not guess which barcode to request.
+4. The structured results no longer expose **View details** discovery-card navigation
+   ([US-134](https://github.com/shuklasaket/cosmetics-product-advisor/issues/134)).
+   The retained detail component can refresh an already selected product; the operator
+   can also invoke `ManualRefreshService.refresh(product_id)` through the reviewed
+   service handoff or the disposable acceptance check below. It requires an approved
+   source, current schema and unique reviewed mapping. Multiple external IDs for one
+   product need operator review; the service will not guess a barcode.
 
 ## Refresh and interpret the result
 
@@ -87,7 +90,9 @@ application or restore the corresponding pre-migration backup when downgrading f
 uses synthetic public evidence, real temporary SQLite storage, AppTest, and mocked HTTP
 transport with routine outbound sockets disabled. It covers explicit action, cached and
 stale paths, failures, storage rejection, approval revocation, provenance/conflicts,
-operator recovery, and payload/private-input exclusion. These checks do not satisfy
+operator recovery, and payload/private-input exclusion. Detail-component tests seed
+the selected product directly, independently of the removed discovery navigation.
+These checks do not satisfy
 [US-035's genuine catalog and live release evidence](https://github.com/shuklasaket/cosmetics-product-advisor/issues/35).
 
 ## Five-product live acceptance check

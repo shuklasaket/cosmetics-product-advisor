@@ -181,7 +181,7 @@ def test_invalid_settings_show_redacted_error(monkeypatch: pytest.MonkeyPatch) -
     assert not page.info
 
 
-def test_search_renders_ordered_entries_and_inspectable_detail_evidence() -> None:
+def test_search_table_preserves_discovery_order_and_detail_evidence() -> None:
     store_app_catalog(
         product("beta", name="Beta"),
         product("alpha-z", name="Alpha"),
@@ -190,14 +190,15 @@ def test_search_renders_ordered_entries_and_inspectable_detail_evidence() -> Non
     page = submit_default_search(AppTest.from_file(str(APP)).run())
 
     assert not page.exception
-    result_names = [item.value for item in page.text if item.value in {"Alpha", "Beta"}]
-    assert result_names == ["Alpha", "Alpha", "Beta"]
-    assert [
-        page.button(key=key).label for key in ("detail_alpha-a", "detail_alpha-z", "detail_beta")
-    ] == ["View details", "View details", "View details"]
+    cells = page.table[0].value["Catalog Discovery"].tolist()
+    assert ["Alpha" in cell for cell in cells] == [True, True, False]
+    assert "Beta" in cells[2]
+    assert not any(button.key.startswith("detail_") for button in page.button)
     assert not any("suitability score" in item.value.lower() for item in page.markdown)
 
-    page.button(key="detail_alpha-a").click().run()
+    # Exercise retained evidence rendering without the removed discovery-card navigation.
+    page.session_state["selected_product_id"] = "alpha-a"
+    page.run()
 
     assert not page.exception
     assert any(s.value == "Product details" for s in page.subheader)
@@ -222,7 +223,8 @@ def test_detail_labels_unknown_sponsorship_and_declared_claims_honestly() -> Non
     next(o for o in item["observations"] if o["field_name"] == "pack_size")["value"] = None
     store_app_catalog(item)
     page = submit_default_search(AppTest.from_file(str(APP)).run())
-    page.button(key="detail_unknowns").click().run()
+    page.session_state["selected_product_id"] = "unknowns"
+    page.run()
 
     assert not page.exception
     labels = [item.value for item in page.caption]
@@ -249,7 +251,7 @@ def test_empty_result_explains_active_filters_and_allows_retry() -> None:
     page.text_input(key="search_budget").set_value("800.01")
     page.form_submit_button[0].click().run()
 
-    assert page.button(key="detail_over-budget").label == "View details"
+    assert "Synthetic Screen" in page.table[0].value["Catalog Discovery"][0]
     assert not page.error
 
 
@@ -266,14 +268,15 @@ def test_unavailable_catalog_clears_results_and_recovers_after_restore() -> None
     page.form_submit_button[0].click().run()
 
     assert not page.error
-    assert page.button(key="detail_restored").label == "View details"
+    assert "Synthetic Screen" in page.table[0].value["Catalog Discovery"][0]
 
 
 def test_external_text_is_inert_and_unsafe_references_are_not_links() -> None:
     script_like = '<script>alert("synthetic")</script>'
     store_app_catalog(product("hostile", ingredient_declaration=script_like))
     page = submit_default_search(AppTest.from_file(str(APP)).run())
-    page.button(key="detail_hostile").click().run()
+    page.session_state["selected_product_id"] = "hostile"
+    page.run()
 
     assert script_like in [item.value for item in page.text]
     assert not page.html
