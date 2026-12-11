@@ -1,8 +1,8 @@
 # Private recommendation conversations
 
 **Current availability (11 December 2026):** Conversation is visible as a disabled,
-gray button next to **Form**. **Usage** is separate at the top-right beside Deploy;
-select **Form** to return to structured search. The renderer, worker, controller
+gray button next to **Form**. Borderless **Usage** occupies the hidden Deploy
+control’s top-right position; select **Form** to return to structured search. The renderer, worker, controller
 and tests are retained. This change does not repair or revalidate live conversation
 behavior.
 

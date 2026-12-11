@@ -5,10 +5,11 @@ Status: Accepted for the local MVP · Dependencies: [PRD 07](07-conversational-w
 See the [dated acceptance reconciliation](../reports/mvp-acceptance-reconciliation.md)
 for maintainer merges, verification evidence and continuing data/model limits.
 
-Current navigation: **Usage** is separate at the top-right beside Deploy. **Form**
-returns to structured search; **Conversation** remains visible but disabled beside
+Current navigation: borderless **Usage** occupies the hidden Deploy control’s
+top-right position. **Form** returns to structured search; **Conversation** remains visible but disabled beside
 Form. This presentation update is tracked by
-[US-136](https://github.com/shuklasaket/cosmetics-product-advisor/issues/136).
+[US-136](https://github.com/shuklasaket/cosmetics-product-advisor/issues/136) and
+[US-140](https://github.com/shuklasaket/cosmetics-product-advisor/issues/140).
 
 ## Problem and outcome
 

@@ -205,7 +205,9 @@ def render_search_form(defaults: SavedPreferences | None = None) -> UserRequirem
             key="search_review_basis",
         )
         st.caption(REVIEW_BASIS_DESCRIPTIONS[review_basis_label])
-        submitted = st.button("Find products", key="submit_search", icon=":material/search:")
+        submitted = st.button(
+            "Find products", key="submit_search", icon=":material/search:", type="primary"
+        )
 
     st.button(
         "Clear",

@@ -159,6 +159,8 @@ It also loads compatible persisted extractions into new Form/detail sessions.
 Rendering never dispatches inference; existing extraction triggers a bounded local
 model-tag/digest metadata lookup before reuse. Empty caches do not contact Ollama.
 Evidence/model/settings/prompt/support changes and corrupt batches miss rather than
-publishing stale findings. Analyzed-only filtering does not hide the analysis action
-needed to fill coverage. Source totals, collected/unique/analyzed counts and sample
-ratings remain separate; unknown source-wide counts are never filled from the sample.
+publishing stale findings. The results-level action and its guidance are temporarily
+hidden behind `SHORTLIST_ANALYSIS_UI_ENABLED = False` in `ui/review_coverage.py`,
+including for analyzed-only filtering. Its bounded implementation remains intact;
+product-detail analysis and compatible cached evidence remain available. Source
+totals, collected/unique/analyzed counts and sample ratings remain separate; unknown source-wide counts are never filled from the sample.

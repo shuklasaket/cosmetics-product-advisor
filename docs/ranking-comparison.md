@@ -82,9 +82,10 @@ view until resubmission. Source, rule, settings and freshness changes cannot reu
 an earlier result. Clear removes the private request/results, inputs, selected
 detail and active review runs. Detail screening uses the same submitted exclusions.
 
-Review analysis remains explicit, in product details or **Analyze reviews for these
-results**. Ranking also rehydrates compatible persisted extraction in a fresh
-session, resolving the installed model digest with a bounded local metadata
+Review analysis remains explicit in product details. **Analyze reviews for these
+results** is temporarily hidden with its guidance; its bounded implementation is
+retained behind an internal UI flag. Ranking also rehydrates compatible persisted
+extraction in a fresh session, resolving the installed model digest with a bounded local metadata
 lookup only when extraction exists. Rendering makes no inference request.
 Findings are revalidated against imported evidence. Missing/failed analysis leaves
 raw reviews and real sample ratings usable; unsupported benefits stay unavailable.

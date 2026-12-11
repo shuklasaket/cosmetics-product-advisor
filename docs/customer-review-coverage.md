@@ -14,7 +14,14 @@ availability, budget, ingredient checks and exclusions are preserved; fewer than
 five or zero reviewed matches remain explicit. Catalog Discovery remains an
 unscored list under its original category/market/budget filters.
 
-**Analyze reviews for these results** explicitly analyzes at most five eligible
+**Analyze reviews for these results** is temporarily hidden, together with its
+action-specific guidance. The implementation is retained behind the internal
+`SHORTLIST_ANALYSIS_UI_ENABLED = False` flag in `ui/review_coverage.py`; restore it
+through a reviewed code change. Hidden actions do not dispatch inference, including
+stale button state. Compatible cache reuse, collected/analyzed filters and the
+coverage audit remain available.
+
+When enabled, the action explicitly analyzes at most five eligible
 products with imported reviews, including products hidden by an analyzed-only
 filter. The whole action stops scheduling work at five minutes; each product
 retains its six-call/one-repair and per-call timeout limits. Ordinary rendering
