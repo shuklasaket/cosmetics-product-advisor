@@ -283,7 +283,7 @@ def test_corrupt_database_does_not_prevent_opening_session_conversation(tmp_path
     monkeypatch.setattr(conversation, "CONVERSATION_UI_ENABLED", True)
     page, path = fresh_page(tmp_path, monkeypatch)
     path.write_bytes(b"synthetic corrupt database")
-    page.segmented_control(key="input_mode").set_value("Conversation").run()
+    page.button(key="show_conversation").click().run()
     assert not page.exception
     assert page.chat_input
     assert any("storage is unavailable" in t.value for t in page.text)

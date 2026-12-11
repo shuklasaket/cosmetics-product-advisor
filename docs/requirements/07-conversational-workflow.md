@@ -5,12 +5,13 @@ Status: Implemented; scoped local acceptance reconciled 7 December 2026 · Depen
 See the [dated acceptance reconciliation](../reports/mvp-acceptance-reconciliation.md)
 for maintainer merges, verification evidence and continuing data/model limits.
 
-**Current availability — 8 December 2026:** the maintainer requested hiding the
-nonworking Conversation option from the UI while preserving its implementation.
-[US-122](https://github.com/shuklasaket/cosmetics-product-advisor/issues/122) tracks
-this temporary availability override. Form and Usage remain available; earlier
-acceptance records describe their executed historical evidence. See the
-[conversation guide](../conversation-ui.md) for restoration and verification.
+**Current availability — 11 December 2026:** the maintainer requested showing
+Conversation as a disabled gray button beside Form. Usage is separate at the
+top-right beside Deploy. [US-136](https://github.com/shuklasaket/cosmetics-product-advisor/issues/136)
+updates the earlier [US-122](https://github.com/shuklasaket/cosmetics-product-advisor/issues/122)
+availability override; conversation remains unavailable and its implementation is
+preserved. Earlier acceptance records describe historical executed evidence. See
+the [conversation guide](../conversation-ui.md) for restoration and verification.
 
 ## Problem and outcome
 

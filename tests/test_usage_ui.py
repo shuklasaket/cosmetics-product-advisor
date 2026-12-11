@@ -19,7 +19,7 @@ def test_usage_navigation_displays_measured_totals_and_download_without_inferenc
     ModelUsageRepository(database).save(attempt())
     monkeypatch.setenv("ADVISOR_DATABASE_PATH", str(database))
     app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=20).run()
-    app.segmented_control(key="input_mode").set_value("Usage").run()
+    app.button(key="show_usage").click().run()
     assert not app.exception
     assert any(m.value == "10" for m in app.metric)
     assert any("API expenditure $0" in c.value for c in app.caption)
@@ -30,7 +30,7 @@ def test_usage_navigation_displays_measured_totals_and_download_without_inferenc
 def test_usage_storage_error_is_actionable_not_zero(tmp_path, monkeypatch):
     monkeypatch.setenv("ADVISOR_DATABASE_PATH", str(tmp_path / "absent.db"))
     app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=20).run()
-    app.segmented_control(key="input_mode").set_value("Usage").run()
+    app.button(key="show_usage").click().run()
     assert not app.exception
     assert any("Usage history unavailable" in e.value for e in app.warning)
     assert not app.metric and not app.get("download_button")
