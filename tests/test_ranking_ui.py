@@ -32,7 +32,7 @@ def store(count=1, **facts):
 def find(page=None, budget="800"):
     page = page or AppTest.from_file(str(APP), default_timeout=15).run()
     page.text_input(key="search_budget").set_value(budget)
-    return page.form_submit_button[0].click().run()
+    return page.button(key="submit_search").click().run()
 
 
 @pytest.mark.parametrize("count", [0, 1, 2, 3, 5, 7])
@@ -59,7 +59,7 @@ def test_changed_exclusions_and_clear_do_not_reuse_recommendations():
     page = find()
     assert any(c.value == "Recommendation 1" for c in page.caption)
     page.text_area(key="search_exclusions").set_value("Synthetic A")
-    page.form_submit_button[0].click().run()
+    page.button(key="submit_search").click().run()
     assert not any(c.value.startswith("Recommendation ") for c in page.caption)
     assert (
         page.table[0]
@@ -76,7 +76,7 @@ def test_detail_uses_the_same_submitted_exclusions_as_ranking():
     store()
     page = find()
     page.text_area(key="search_exclusions").set_value("Synthetic A")
-    page.form_submit_button[0].click().run()
+    page.button(key="submit_search").click().run()
     page.session_state["selected_product_id"] = "synthetic-50ml"
     page.run()
     assert not page.exception
@@ -267,7 +267,7 @@ def test_catalog_change_and_invalid_resubmit_never_show_old_shortlist():
     )
     assert not any("over_budget" in t.value for t in page.text)
     page.text_input(key="search_budget").set_value("invalid")
-    page.form_submit_button[0].click().run()
+    page.button(key="submit_search").click().run()
     assert "active_search_request" not in page.session_state
     assert not page.dataframe
     assert not page.table

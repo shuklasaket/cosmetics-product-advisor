@@ -64,7 +64,7 @@ def test_genuine_catalog_is_discoverable_with_separate_price_and_ingredient_evid
 
     page = AppTest.from_file(str(APP)).run()
     page.text_input(key="search_budget").set_value("800")
-    page.form_submit_button[0].click().run()
+    page.button(key="submit_search").click().run()
 
     assert not page.exception
     assert len(page.table[0].value["Catalog Discovery"]) == 11

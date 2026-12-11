@@ -93,7 +93,7 @@ def test_ac4_new_search_clear_and_freshness_discard_generation(monkeypatch):
     page = find()
     page.button(key="generate_explanations").click().run()
     assert "AI explanation validated" in text(page)
-    page.form_submit_button[0].click().run()
+    page.button(key="submit_search").click().run()
     assert "AI explanation validated" not in text(page)
     assert len(calls) == 1
     page.button(key="generate_explanations").click().run()

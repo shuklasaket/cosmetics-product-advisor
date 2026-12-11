@@ -17,6 +17,9 @@ from services.manual_refresh import (
     RefreshUnavailableError,
 )
 
+# Temporary UI availability switch; retain the report for a later re-enable.
+OPERATOR_STATUS_UI_ENABLED = False
+
 
 def session_refresh_service(path: Path) -> ManualRefreshService:
     service = st.session_state.get("manual_refresh_service")
@@ -109,6 +112,8 @@ def render_refresh_history(service: ManualRefreshService, product_id: str) -> No
 
 def render_operator_status(service: ManualRefreshService) -> None:
     """Read-only catalog-wide attention view, independent of private search criteria."""
+    if not OPERATOR_STATUS_UI_ENABLED:
+        return
     if not st.toggle("Show operator status", key="show_operator_status"):
         return
     with st.container(border=True, key="operator_status"):

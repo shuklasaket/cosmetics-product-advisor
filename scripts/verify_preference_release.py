@@ -48,7 +48,7 @@ def _stage(stage: str, path: Path) -> None:
         assert repository.read() is None
         page.text_input(key="search_budget").set_value("523.17")
         page.text_area(key="search_exclusions").set_value(SENTINEL)
-        page.form_submit_button[0].click().run()
+        page.button(key="submit_search").click().run()
         page.toggle(key="remember_preferences").set_value(True).run()
         assert repository.read() is None
         page.button(key="save_preferences").click().run()
@@ -66,7 +66,7 @@ def _stage(stage: str, path: Path) -> None:
         assert page.text_area(key="search_exclusions").value == ""
         page.text_input(key="search_finish").set_value("dewy")
         page.text_input(key="search_budget").set_value("523.17")
-        page.form_submit_button[0].click().run()
+        page.button(key="submit_search").click().run()
         assert page.session_state["active_search_request"].preferences.finish == "dewy"
         assert _finish(repository) == "matte"
         page.button(key="clear_current_session").click().run()

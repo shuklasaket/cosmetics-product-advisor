@@ -11,6 +11,18 @@ from schemas.requirements import Preferences, UserRequirements
 from ui.explanations import clear_explanations
 
 CATEGORY_LABELS: Final = {"Sunscreen": "sunscreen", "Moisturiser": "moisturiser"}
+TEXTURE_EXAMPLES: Final = {
+    "Sunscreen": "gel, cream, lotion or fluid",
+    "Moisturiser": "gel, cream, lotion or balm",
+}
+REVIEW_BASIS_DESCRIPTIONS: Final = {
+    "Collected reviews": (
+        "Collected reviews are customer reviews saved from sources, ready to read."
+    ),
+    "Analyzed reviews": (
+        "Analyzed reviews have been checked by the local model for benefits and drawbacks."
+    ),
+}
 SKIN_TYPE_LABELS: Final = {
     "Oily": "oily",
     "Dry": "dry",
@@ -118,7 +130,9 @@ def render_search_form(defaults: SavedPreferences | None = None) -> UserRequirem
             "changes memory."
         )
 
-    with st.form("catalog_search"):
+    # Category and review basis rerun for immediate guidance. Other inputs commit
+    # on the next interaction; only Find products validates and dispatches a search.
+    with st.container(border=True, key="catalog_search"):
         category_label = st.segmented_control(
             "Category",
             list(CATEGORY_LABELS),
@@ -129,6 +143,7 @@ def render_search_form(defaults: SavedPreferences | None = None) -> UserRequirem
             "Skin type",
             list(SKIN_TYPE_LABELS),
             key="search_skin_type",
+            on_change="ignore",
         )
         market, money = st.columns(2)
         with market:
@@ -139,26 +154,41 @@ def render_search_form(defaults: SavedPreferences | None = None) -> UserRequirem
             "Maximum budget (INR)",
             placeholder="For example, 800.00",
             key="search_budget",
+            on_change="ignore",
         )
         exclusions = st.text_area(
             "Ingredient exclusions (optional)",
             placeholder="Enter one ingredient per line",
             key="search_exclusions",
+            on_change="ignore",
         )
         texture = st.text_input(
             "Preferred texture (optional)",
             placeholder="For example, gel",
             key="search_texture",
+            on_change="ignore",
+        )
+        if category_label in TEXTURE_EXAMPLES:
+            st.caption(f"{category_label} textures: {TEXTURE_EXAMPLES[category_label]}.")
+        st.caption(
+            "Texture is how a product feels. Examples are suggestions; you can enter your own."
         )
         finish = st.text_input(
             "Preferred finish (optional)",
             placeholder="For example, matte",
             key="search_finish",
+            on_change="ignore",
+        )
+        if category_label in CATEGORY_LABELS:
+            st.caption(f"{category_label} finishes: matte, natural or dewy.")
+        st.caption(
+            "Finish is how skin looks after use: matte (less shine), natural or dewy (glowy)."
         )
         has_reviews = st.checkbox(
             "Has customer reviews",
             key="search_has_reviews",
             help="Require real imported reviews for the exact product variant.",
+            on_change="ignore",
         )
         minimum_reviews = st.number_input(
             "Minimum unique customer reviews",
@@ -167,13 +197,15 @@ def render_search_form(defaults: SavedPreferences | None = None) -> UserRequirem
             value=5,
             step=1,
             key="search_minimum_reviews",
+            on_change="ignore",
         )
         review_basis_label = st.selectbox(
             "Review coverage to require",
-            ["Collected reviews", "Analyzed reviews"],
+            list(REVIEW_BASIS_DESCRIPTIONS),
             key="search_review_basis",
         )
-        submitted = st.form_submit_button("Find products", icon=":material/search:")
+        st.caption(REVIEW_BASIS_DESCRIPTIONS[review_basis_label])
+        submitted = st.button("Find products", key="submit_search", icon=":material/search:")
 
     st.button(
         "Clear",

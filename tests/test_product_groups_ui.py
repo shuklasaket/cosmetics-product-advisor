@@ -206,11 +206,11 @@ def test_table_recomputes_and_invalid_search_removes_previous_result():
     page = find()
     assert "Synthetic Screen" in summary(page)["Ranked Shortlist"][0]
     page.text_area(key="search_exclusions").set_value("Synthetic A")
-    page.form_submit_button[0].click().run()
+    page.button(key="submit_search").click().run()
     assert summary(page)["Ranked Shortlist"][0] == "None"
     assert "Synthetic Screen" in summary(page)["Withheld Products"][0]
     assert "Synthetic Screen" in summary(page)["Catalog Discovery"][0]
     assert summary(page)["Ranked Shortlist"][0] == "None"
     page.text_input(key="search_budget").set_value("invalid")
-    page.form_submit_button[0].click().run()
+    page.button(key="submit_search").click().run()
     assert not page.exception and not page.table

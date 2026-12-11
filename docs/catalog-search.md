@@ -16,6 +16,19 @@ without dispatching a request. Correcting the value and resubmitting validates t
 new request.
 
 Ingredient exclusions accept one value per line. Texture and finish are optional.
+Each field shows examples for the selected category: sunscreen textures include
+gel, cream, lotion and fluid; moisturiser textures include gel, cream, lotion and
+balm. Both categories suggest matte, natural and dewy finishes. These are examples
+of what to enter, not a guarantee of catalog availability; custom free text remains
+supported. Texture describes feel; finish describes the appearance after use.
+
+Category and review-coverage selections update their guidance immediately.
+Collected reviews are saved source reviews that can be read; analyzed reviews have
+already been processed by the local model for benefits and drawbacks. Selecting an
+option does not start analysis. Other inputs defer reruns until the next interaction,
+and only **Find products** validates and dispatches the search. Draft values survive
+guidance changes; Clear restores the initial category and review description.
+
 Find products now uses these inputs for [hard eligibility and ranking](ranking-comparison.md).
 The separate unranked discovery query retains its original category/India/budget filters.
 A successful submit hands an immutable `UserRequirements` instance

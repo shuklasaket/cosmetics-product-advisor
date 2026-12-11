@@ -19,12 +19,12 @@ def test_review_filter_and_coverage_audit_do_not_relax_or_invent_evidence():
     ReviewRepository(Path("database/advisor.db")).replace(evidence.sample)
     page = find()
     page.checkbox(key="search_has_reviews").check()
-    page.form_submit_button[0].click().run()
+    page.button(key="submit_search").click().run()
     assert not page.exception
     assert len([c for c in page.caption if c.value.startswith("Recommendation ")]) == 1
     assert "5 unique customer reviews collected" in " ".join(t.value for t in page.text)
     page.selectbox(key="search_review_basis").select("Analyzed reviews")
-    page.form_submit_button[0].click().run()
+    page.button(key="submit_search").click().run()
     assert not any(c.value.startswith("Recommendation ") for c in page.caption)
     assert any("review coverage" in i.value for i in page.info)
     assert page.button(key="analyze_result_reviews").disabled  # Unconfigured model stays explicit.
@@ -107,7 +107,7 @@ def test_explicit_results_analysis_can_satisfy_analyzed_only_filter(monkeypatch)
     page = find()
     page.checkbox(key="search_has_reviews").check()
     page.selectbox(key="search_review_basis").select("Analyzed reviews")
-    page.form_submit_button[0].click().run()
+    page.button(key="submit_search").click().run()
     assert not page.exception and not chats
     assert not any(c.value.startswith("Recommendation ") for c in page.caption)
     page.button(key="analyze_result_reviews").click().run()
