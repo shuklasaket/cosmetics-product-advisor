@@ -1,7 +1,7 @@
 """Session-only shopper input; never use as a persistence or logging record."""
 
 from decimal import Decimal, InvalidOperation
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import Field, field_validator
 
@@ -13,6 +13,11 @@ class Preferences(Contract):
     finish: Text | None = Field(default=None, repr=False)
 
 
+class ReviewFilter(Contract):
+    minimum: Annotated[int, Field(strict=True, ge=1, le=60)] = 5
+    basis: Literal["collected", "analyzed"] = "collected"
+
+
 class UserRequirements(Contract):
     category: Category = Field(repr=False)
     skin_type: SkinType = Field(repr=False)
@@ -21,6 +26,7 @@ class UserRequirements(Contract):
     budget_inr: Decimal = Field(repr=False)
     exclusions: tuple[Text, ...] = Field(default=(), repr=False)
     preferences: Preferences | None = Field(default=None, repr=False)
+    review_filter: ReviewFilter | None = Field(default=None, repr=False)
 
     @field_validator("budget_inr", mode="before")
     @classmethod

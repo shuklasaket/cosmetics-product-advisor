@@ -121,6 +121,15 @@ For a pip-only runtime installation, create a Python 3.12 virtual environment, a
 The supported MVP is single-user and local. Each PRD adds a usable increment with
 its own acceptance evidence. An implementation PR does not certify every release gate.
 
+Customer-review recommendations now support a minimum unique-review filter,
+persisted validated findings, explicit analysis for eligible results, and a
+customer-review fallback when the initial top five have no reviews. Source-wide
+ratings/counts remain separate from sample ratings. Use **Customer review coverage**
+to inspect gaps and download a collection plan; see the
+[coverage, intake and scoring guide](docs/customer-review-coverage.md).
+Private review samples must be imported into the configured database separately;
+a catalog-only setup does not contain customer reviews.
+
 Local review extraction: see the [Ollama setup and bounded analysis guide](docs/review-analysis.md).
 The [PRD 04 private evidence report](docs/reports/prd-04-review-evidence-report.md)
 records the expanded 20-review/four-product sample, genuine recurring complaints and

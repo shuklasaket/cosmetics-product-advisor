@@ -83,7 +83,7 @@ class ExplanationFacts(Contract):
     price_paise: NonNegativeInt
     score: Decimal
     components: NumericScore
-    policy_version: Literal["ranking-proposed-v1", "ranking-proposed-v2"]
+    policy_version: Literal["ranking-proposed-v1", "ranking-proposed-v2", "ranking-reviews-v3"]
     screening_status: Literal["eligible_within_checks"]
     citations: tuple[ExplanationCitation, ...]
 

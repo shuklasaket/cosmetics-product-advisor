@@ -12,6 +12,13 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Changed
 
+- Use genuine customer-review coverage in recommendations, with collected/analyzed
+  minimum filters, persisted validated findings, explicit results-level analysis,
+  conservative sample-based scoring and a disclosed customer-review fallback.
+  Add catalog-wide collection planning and approved atomic merge/refresh imports;
+  keep sample statistics separate from unknown source-wide ratings/counts.
+  ([US-132](https://github.com/shuklasaket/cosmetics-product-advisor/issues/132))
+
 - Use an inclusive 0–90-day freshness window for catalog evidence, return up to five
   eligible recommendations, and remove the duplicate Matching products column.
   Preserve historical audit policies and document recovery of legacy local catalogs.

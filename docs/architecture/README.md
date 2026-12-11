@@ -45,8 +45,11 @@ first pure Python Policy and Ranking handoff over existing catalog, freshness an
 ingredient services. It stays in memory and introduces no new process or storage
 edge. [Scoring and comparison](../ranking-comparison.md) now run directly from the
 structured form, with a schema-v7 public score/version audit in the same SQLite
-repository boundary. Review extraction is an explicit detail action; ranking reuses
-only current session analysis and never dispatches a model. The
+repository boundary. Review extraction is an explicit detail/results action; ranking reuses current
+session analysis or compatible persisted extraction and never dispatches inference.
+A bounded local metadata lookup verifies the model digest for persisted reuse.
+[Review coverage and selection](../customer-review-coverage.md) extend the existing
+services and stores without adding a process, role or topology edge. The
 [explanation claim boundary](../explanation-claims.md) now validates constrained
 choices and renders factual fallback as another pure service. It adds no model
 dispatch, I/O or storage edge itself. The separate bounded explanation generation

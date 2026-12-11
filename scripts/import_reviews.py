@@ -19,6 +19,14 @@ def main() -> int:
         help="local review sample JSON (default: data/local/reviews-v1.json)",
     )
     parser.add_argument("--database", type=Path, help="catalog SQLite database")
+    parser.add_argument("--mode", choices=("replace", "merge", "refresh"), default="replace")
+    parser.add_argument("--dry-run", action="store_true", help="validate without changing reviews")
+    parser.add_argument(
+        "--approved-source", action="append", default=[], help="reviewed source ID; repeatable"
+    )
+    parser.add_argument(
+        "--permission-reference", help="reviewed private-use or reuse authorization reference"
+    )
     arguments = parser.parse_args()
     database = arguments.database or Settings().database_path
     try:
@@ -29,9 +37,17 @@ def main() -> int:
             json.dumps({"status": "failed", "issues": ["Catalog unavailable; import was not run."]})
         )
         return 1
-    report = import_review_sample(arguments.sample, database, catalog)
+    report = import_review_sample(
+        arguments.sample,
+        database,
+        catalog,
+        mode=arguments.mode,
+        dry_run=arguments.dry_run,
+        approved_sources=tuple(arguments.approved_source),
+        permission_reference=arguments.permission_reference,
+    )
     print(report.model_dump_json(indent=2))
-    return 0 if report.status in {"committed", "unchanged"} else 1
+    return 0 if report.status in {"committed", "unchanged", "preview"} else 1
 
 
 if __name__ == "__main__":

@@ -31,6 +31,7 @@ def render_product_groups(
     *,
     discovery: tuple[WithheldProduct, ...],
     ranked: tuple[tuple[WithheldProduct, Decimal], ...],
+    customer_review_fallback: bool = False,
 ) -> None:
     """Keep independent group positions aligned without implying cross-group ranking."""
     columns = {
@@ -51,11 +52,16 @@ def render_product_groups(
         table[title] = cells + [""] * (rows - len(cells))
     with st.container(key="product_groups"):
         st.subheader("Product results")
+        shortlist_order = (
+            "customer review evidence before comparative fit (review fallback)."
+            if customer_review_fallback
+            else "total comparative score."
+        )
         st.markdown(
             "- **Catalog Discovery:** Category, India availability and budget matches; "
             "ingredient eligibility is not yet established.\n"
             "- **Ranked Shortlist:** Up to five eligible recommendations, ordered by "
-            "total comparative score.\n"
+            f"{shortlist_order}\n"
             "- **Withheld Products:** Up to five products excluded by the current constraints.\n"
             "- **Requires verification:** Up to five products needing evidence checks "
             "before eligibility can be established."

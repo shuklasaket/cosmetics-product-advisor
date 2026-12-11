@@ -118,3 +118,14 @@ changing the sample, then update its manifest and repeat acceptance. Keep the la
 valid local sample/database until that succeeds. To use the accepted sample in the
 app, run the existing importer with its path and your intended `--database`; this
 replaces the complete current review sample transactionally.
+
+## Maintained collection and partial refresh
+
+[US-132 coverage and intake](customer-review-coverage.md#maintained-intake-and-coverage-target)
+adds an offline all-product target audit, a downloadable UI collection plan,
+explicitly approved `--mode merge` and `--mode refresh`, and `--dry-run` preview.
+Use these modes for continued private collection rather than replacing all products
+with each incoming batch. Both require source-ID approval and a reviewed permission
+reference. They retain unrelated evidence, reject stable-ID conflicts, and preserve
+per-source collection dates. Optional source metadata remains compatible with
+legacy reviews-v1 inputs; restricted text is still excluded from Git.

@@ -7,7 +7,7 @@ from repositories.review_cache import ReviewCacheRepository
 from repositories.reviews import ReviewRepository, ReviewStorageError
 from schemas.common import SkinType
 from schemas.settings import Settings
-from services.review_analysis import OllamaAdapter, ReviewAnalysisService
+from services.review_analysis import AnalysisRun, OllamaAdapter, ReviewAnalysisService
 from services.review_summary import summarize_reviews
 from services.review_validation import cache_key
 
@@ -50,7 +50,32 @@ def render_reviews(product_id: str, settings: Settings, skin_type: SkinType | No
     identity = cache_key(records, settings.model_dump_json())
     state_key = f"review_run_{product_id}"
     stored = st.session_state.get(state_key)
-    run = stored[1] if isinstance(stored, tuple) and stored[0] == identity else None
+    run = (
+        stored[1]
+        if (
+            isinstance(stored, tuple)
+            and len(stored) == 2
+            and stored[0] == identity
+            and isinstance(stored[1], AnalysisRun)
+        )
+        else None
+    )
+    cache = ReviewCacheRepository(settings.database_path)
+    if (
+        run is not None
+        and settings.ollama_model
+        and run.model_digest is not None
+        and adapter.model_digest() != run.model_digest
+    ):
+        run = None
+    if run is None and settings.ollama_model and cache.has_entries():
+        cached = ReviewAnalysisService(
+            adapter,
+            ModelUsageRepository(settings.database_path),
+            cache=ReviewCacheRepository(settings.database_path),
+        ).cached(sample, product_id, digest=adapter.model_digest())
+        if cached.candidates:
+            run = cached
     if st.button(
         "Analyze customer reviews",
         key=f"review_analyze_{product_id}",

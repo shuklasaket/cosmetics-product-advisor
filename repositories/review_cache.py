@@ -13,6 +13,15 @@ class ReviewCacheRepository:
     def __init__(self, path: Path) -> None:
         self.path = path
 
+    def has_entries(self) -> bool:
+        try:
+            with connection(self.path, readonly=True) as con:
+                return (
+                    con.execute("SELECT 1 FROM review_extractions LIMIT 1").fetchone() is not None
+                )
+        except (sqlite3.Error, OSError, ValueError):
+            return False
+
     def read(self, key: str, batch: tuple[ReviewRecord, ...]) -> ReviewCandidate | None:
         try:
             with connection(self.path, readonly=True) as con:

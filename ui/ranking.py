@@ -6,7 +6,9 @@ from datetime import UTC, datetime
 import streamlit as st
 
 from repositories.catalog import CatalogRepository, CatalogStorageError
+from repositories.model_usage import ModelUsageRepository
 from repositories.ranking_audit import RankingAuditError, RankingAuditRepository
+from repositories.review_cache import ReviewCacheRepository
 from repositories.reviews import ReviewRepository, ReviewStorageError
 from schemas.catalog import CatalogEnvelope, FactName
 from schemas.explanations import ExplanationManifest
@@ -19,7 +21,7 @@ from services.catalog_policy import CatalogPolicyResult, evaluate_catalog
 from services.explanations import ExplanationInputError, build_manifest
 from services.ingredient_rules import RULE_MANIFEST_PATH
 from services.ranking_scores import RankingInputError, rank_products
-from services.review_analysis import AnalysisRun
+from services.review_analysis import AnalysisRun, OllamaAdapter, ReviewAnalysisService
 from services.review_summary import summarize_findings
 from services.review_validation import cache_key
 from services.withheld_products import (
@@ -38,6 +40,7 @@ from ui.explanations import (
 )
 from ui.ingredient_screening import _store
 from ui.product_groups import render_product_groups
+from ui.review_coverage import render_shortlist_analysis
 from ui.search_form import build_search_request
 
 
@@ -53,6 +56,21 @@ def session_review_evidence(
     if sample is None:
         return None
     candidates: list[ReviewCandidate] = []
+    missing: list[str] = []
+    adapter = OllamaAdapter(settings)
+    cache = ReviewCacheRepository(settings.database_path)
+    bound_session = any(
+        isinstance(stored, tuple)
+        and len(stored) == 2
+        and isinstance(stored[1], AnalysisRun)
+        and stored[1].model_digest
+        for stored in state.values()
+    )
+    digest = (
+        adapter.model_digest()
+        if settings.ollama_model and (cache.has_entries() or bound_session)
+        else None
+    )
     for pid in sorted({r.product_id for r in sample.reviews}):
         records = tuple(r for r in sample.reviews if r.product_id == pid)
         stored = state.get(f"review_run_{pid}")
@@ -62,8 +80,25 @@ def session_review_evidence(
             and len(stored) == 2
             and stored[0] == identity
             and isinstance(stored[1], AnalysisRun)
+            and (
+                not settings.ollama_model
+                or stored[1].model_digest is None
+                or digest is not None
+                and stored[1].model_digest == digest
+            )
         ):
             candidates.extend(stored[1].candidates)
+        else:
+            missing.append(pid)
+    if missing and settings.ollama_model:
+        # One bounded local metadata lookup; no inference is dispatched during rendering.
+        service = ReviewAnalysisService(
+            adapter,
+            ModelUsageRepository(settings.database_path),
+            cache=cache,
+        )
+        for pid in missing:
+            candidates.extend(service.cached(sample, pid, digest=digest).candidates)
     return ReviewScoringEvidence(sample=sample, candidates=tuple(candidates))
 
 
@@ -93,6 +128,12 @@ def comparison_fields(
 ) -> dict[str, str]:
     """One factual presentation contract shared by cards and side-by-side columns."""
     pid = score.product_id
+    basis_label = {
+        "source_aggregate": "Source-wide rating with analyzed coverage",
+        "sample_ratings": "Collected customer star ratings",
+        "validated_sentiment": "Supported customer review sentiment",
+        "unavailable": "Unavailable",
+    }[score.review_details.basis]
     product = next(p for p in catalog.products if p.product_id == pid)
     policy = evaluate_catalog(catalog, now=result.assessed_at)
     fields = {
@@ -128,9 +169,23 @@ def comparison_fields(
         fields["Review coverage"] = "Unavailable — analyzed: 0; review evidence score R=0."
         fields["Benefits"] = fields["Drawbacks"] = "Unknown — no validated review analysis."
     fields["Review availability"] = (
-        "Unavailable — no validated review analysis; R=0."
-        if score.review_details.confidence == "unavailable"
-        else "Validated analysis available; coverage and compatible aggregate rating limit R."
+        "No imported customer reviews; customer findings unavailable."
+        if not score.review_details.unique_count
+        else f"{score.review_details.unique_count} unique customer reviews collected; "
+        f"{score.review_details.analyzed_count} analyzed. "
+        f"Ranking evidence: {basis_label}."
+    )
+    details = score.review_details
+    fields["Sample customer rating"] = (
+        f"{details.sample_rating_mean:.2f} / 5 from "
+        f"{details.sample_rating_count} unique sample reviews. "
+        "Collected sample only; this is not the source-wide rating or count."
+        if details.sample_rating_mean is not None
+        else "Unknown — no compatible sample star ratings."
+    )
+    fields["Review ranking basis"] = (
+        f"{basis_label}; coverage factor {details.coverage_factor}; "
+        "small convenience samples are limited evidence, not customer consensus."
     )
     fields["Ingredient status"] = (
         "Eligible within limited checks; no safety or allergy guarantee. "
@@ -152,7 +207,8 @@ def comparison_fields(
     rating_ids = ", ".join(score.review_details.rating_evidence_ids) or "Unavailable"
     fields["Score evidence / policy"] = (
         f"{result.policy.version}; precision {result.policy.precision}; "
-        f"C={score.review_details.category_mean}; prior n={result.policy.prior_count}; "
+        f"C={score.review_details.category_mean}; aggregate prior n={result.policy.prior_count}; "
+        f"sample prior n={result.policy.sample_prior_count}; "
         f"coverage factor={score.review_details.coverage_factor}; "
         f"compatible rating evidence: {rating_ids}; "
         "attribute support: "
@@ -180,6 +236,11 @@ def render_ranking(settings: Settings) -> None:
             exclusions=st.session_state["search_exclusions"],
             texture=st.session_state["search_texture"],
             finish=st.session_state["search_finish"],
+            has_reviews=st.session_state.get("search_has_reviews", False),
+            minimum_reviews=st.session_state.get("search_minimum_reviews", 5),
+            review_basis="analyzed"
+            if st.session_state.get("search_review_basis") == "Analyzed reviews"
+            else "collected",
         )
     except ValueError:
         current = None
@@ -234,10 +295,35 @@ def render_ranking(settings: Settings) -> None:
         )
         return
     if not result.shortlist:
-        st.info("No eligible products. Edit the inputs above and select Find products again.")
+        st.info(
+            "No eligible products meet the selected review coverage and other requirements. "
+            "Edit the inputs above and select Find products again."
+            if request.review_filter
+            else "No eligible products. Edit the inputs above and select Find products again."
+        )
     elif len(result.shortlist) < 5:
         st.info(f"Only {len(result.shortlist)} eligible products; constraints were kept.")
     st.caption(f"Assessed at {result.assessed_at.isoformat()} · {result.policy.version}")
+    if result.selection_mode == "customer_reviews_fallback":
+        st.info(
+            "The initial top five had no customer reviews. Showing the best customer-review "
+            "evidence among eligible products first; "
+            "your budget and ingredient constraints are unchanged. "
+            "Review quality is considered before comparative fit in this fallback."
+        )
+    elif result.shortlist and not any(s.review_details.unique_count for s in result.shortlist):
+        st.info(
+            "No eligible product has imported customer reviews. "
+            "These results use factual fit only. "
+            "Import approved exact-variant reviews or enable Has customer reviews "
+            "to require coverage."
+        )
+    if result.review_filtered_count:
+        st.caption(
+            f"{result.review_filtered_count} eligible products "
+            "did not meet the selected review minimum."
+        )
+    render_shortlist_analysis(settings, request, catalog, result, review)
     ranked_links = ranked_product_links(
         catalog, tuple(score.product_id for score in result.shortlist)
     )
@@ -249,6 +335,7 @@ def render_ranking(settings: Settings) -> None:
             (product, score.total)
             for product, score in zip(ranked_links, result.shortlist, strict=True)
         ),
+        customer_review_fallback=result.selection_mode == "customer_reviews_fallback",
     )
     rules = outcome.rules
     explanation = None

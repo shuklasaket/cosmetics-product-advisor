@@ -326,10 +326,16 @@ def test_review_failure_preserves_missing_review_policy_and_eligibility(tmp_path
             return httpx.Response(200, json=data)
         return response(req)
 
-    runner, _, catalog, _ = prepare(tmp_path, handler=handler)
+    runner, database, catalog, _ = prepare(tmp_path, handler=handler)
     result = runner.run(ready(), RunSignal(1), rules=rules())
     assert result.status == "partial" and result.ranking is not None
-    expected = rank_products(request(), catalog, rules(), now=NOW)
+    from repositories.reviews import ReviewRepository
+    from schemas.ranking_scores import ReviewScoringEvidence
+
+    sample = ReviewRepository(database).read()
+    expected = rank_products(
+        request(), catalog, rules(), now=NOW, review_evidence=ReviewScoringEvidence(sample=sample)
+    )
     assert [s.numeric_fields() for s in result.ranking.ranked] == [
         s.numeric_fields() for s in expected.ranked
     ]
