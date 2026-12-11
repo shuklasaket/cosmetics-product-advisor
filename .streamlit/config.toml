@@ -4,3 +4,26 @@ headless = true
 
 [browser]
 gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#006b5e"
+backgroundColor = "#f7faf8"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#111111"
+linkColor = "#075e54"
+borderColor = "#a8bbb2"
+baseFontSize = 17
+baseFontWeight = 400
+headingFontWeights = [800, 700, 700, 650, 600, 600]
+baseRadius = "0.75rem"
+buttonRadius = "0.5rem"
+showWidgetBorder = true
+dataframeHeaderBackgroundColor = "#e3eee8"
+dataframeHeaderTextColor = "#111111"
+dataframeBorderColor = "#b8c9c0"
+
+[theme.sidebar]
+backgroundColor = "#edf4ef"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#111111"

@@ -15,11 +15,13 @@ from ui.ranking import render_ranking
 from ui.refresh_status import render_operator_status, session_refresh_service
 from ui.review_coverage import render_coverage_audit
 from ui.search_form import render_search_form
+from ui.styling import render_styles
 from ui.usage_reporting import render_usage
 
 
 def main() -> None:
     st.set_page_config(page_title="AI Cosmetic Product Advisor", page_icon="🧴")
+    render_styles()
     st.title("AI Cosmetic Product Advisor")
     st.caption("Private, local catalog search")
 

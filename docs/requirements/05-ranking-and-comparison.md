@@ -9,6 +9,8 @@ Current availability — [US-140](https://github.com/shuklasaket/cosmetics-produ
 the results-level **Analyze reviews for these results** action and its guidance are
 temporarily hidden. Preserve its implementation, compatible cached findings, review
 filters and coverage audit; rendering must not dispatch action inference.
+Use dark, readable general text and distinguish headings, helper text, editable
+fields, read-only values and actions through a consistent visual hierarchy.
 
 ## Problem and outcome
 

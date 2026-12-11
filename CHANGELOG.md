@@ -15,6 +15,8 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 - Hide Deploy in the header and place borderless Usage in its position, retaining
   deployment support. Temporarily hide the results-level review-analysis action
   and its guidance while preserving its implementation and cached review views.
+  Improve readability with near-black text, stronger headings and labels, readable
+  helper captions, distinct field treatments and teal primary actions.
   ([US-140](https://github.com/shuklasaket/cosmetics-product-advisor/issues/140))
 
 - Show category-specific texture and finish examples and immediate plain-language
