@@ -16,27 +16,32 @@ APP = Path(__file__).resolve().parents[1] / "app.py"
 
 
 @pytest.mark.parametrize("previous_mode", [None, "Conversation"])
-def test_conversation_hidden_while_form_and_usage_remain_available(previous_mode) -> None:
+def test_conversation_disabled_beside_form_with_separate_usage(previous_mode) -> None:
     page = AppTest.from_file(str(APP))
     if previous_mode is not None:
         page.session_state["input_mode"] = previous_mode
     page.run()
 
     assert not page.exception
-    assert page.segmented_control(key="input_mode").options == ["Form", "Usage"]
-    assert page.segmented_control(key="input_mode").value == "Form"
+    assert page.button(key="show_conversation").label == "Conversation"
+    assert page.button(key="show_conversation").disabled
+    assert page.session_state["input_mode"] == "Form"
+    assert "input_mode" not in {control.key for control in page.segmented_control}
+    page.text_input(key="search_budget").set_value("600.25")
+    page.form_submit_button[0].click().run()
     assert page.text_input(key="search_budget")
     assert not page.chat_input
     assert "conversation_worker" not in page.session_state
 
-    page.segmented_control(key="input_mode").set_value("Usage").run()
+    page.button(key="show_usage").click().run()
     assert not page.exception
     assert any("Usage" in heading.value for heading in page.subheader)
+    page.run()
     assert not page.chat_input
 
-    page.segmented_control(key="input_mode").set_value("Form").run()
+    page.button(key="show_form").click().run()
     assert not page.exception
-    assert page.text_input(key="search_budget")
+    assert page.text_input(key="search_budget").value == "600.25"
     assert not page.chat_input
 
 
@@ -279,7 +284,7 @@ def test_external_text_is_inert_and_unsafe_references_are_not_links() -> None:
     page.run()
 
     assert script_like in [item.value for item in page.text]
-    assert not page.html
+    assert all(script_like not in item.proto.body for item in page.html)
     assert script_like not in " ".join(item.value for item in page.markdown)
     assert safe_https_reference("javascript:alert(1)") is None
     assert safe_https_reference("data:text/html,unsafe") is None

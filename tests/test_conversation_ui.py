@@ -32,7 +32,7 @@ def page_with(tmp_path, monkeypatch, handler=turns, *, count=1):
     monkeypatch.setattr(conversation, "new_worker", lambda s: worker)
     monkeypatch.setattr(conversation, "load_rules", rules)
     page = AppTest.from_file(str(APP), default_timeout=15).run()
-    page.segmented_control(key="input_mode").set_value("Conversation").run()
+    page.button(key="show_conversation").click().run()
     return page, worker
 
 

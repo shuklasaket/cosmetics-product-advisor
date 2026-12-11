@@ -1,6 +1,8 @@
 # Local usage and redacted reports
 
-Select **Usage** beside Form and Conversation. Viewing reports never starts inference,
+Select **Usage** at the top-right beside Deploy. Select **Form** to return to
+structured search; submitted form inputs remain in the current session. Conversation
+remains visible but disabled beside Form. Viewing reports never starts inference,
 refreshes a source, or cancels an active conversation. Choose one of up to 50 stored
 run IDs. After a conversation finishes, its current session result supplies selected
 product IDs, catalog/review/rule/scoring versions, terminal status and cache coverage.

@@ -12,6 +12,10 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Changed
 
+- Move Usage to a separate top-right control beside Deploy and restore Conversation
+  as a disabled button next to Form. Preserve submitted form inputs across Usage visits.
+  ([US-136](https://github.com/shuklasaket/cosmetics-product-advisor/issues/136))
+
 - Show Side-by-side comparison immediately after the product results table and
   before Recommendation details. Keep Catalog Discovery in the table and remove
   its repeated bottom cards and detail-navigation buttons.

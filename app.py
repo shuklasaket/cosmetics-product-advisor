@@ -9,6 +9,7 @@ from services.catalog_search import CatalogSearchService
 from ui.catalog_results import execute_search, render_catalog_results
 from ui.conversation import CONVERSATION_UI_ENABLED, cancel_conversation, render_conversation
 from ui.explanations import clear_explanations
+from ui.navigation import render_navigation
 from ui.preferences import render_preferences
 from ui.ranking import render_ranking
 from ui.refresh_status import render_operator_status, session_refresh_service
@@ -34,14 +35,7 @@ def main() -> None:
         st.stop()
 
     preferences = render_preferences(settings)
-    input_modes = ["Form", "Usage"]
-    if CONVERSATION_UI_ENABLED:
-        input_modes.insert(1, "Conversation")
-    if st.session_state.get("input_mode") not in input_modes:
-        st.session_state["input_mode"] = "Form"
-    mode = st.segmented_control(
-        "Recommendation input", input_modes, default="Form", key="input_mode"
-    )
+    mode = render_navigation(conversation_enabled=CONVERSATION_UI_ENABLED)
     if mode == "Usage":
         render_usage(settings)
         return
