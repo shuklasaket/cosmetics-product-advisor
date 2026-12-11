@@ -27,6 +27,9 @@ SEARCH_WIDGET_DEFAULTS: Final = {
     "search_exclusions": "",
     "search_texture": "",
     "search_finish": "",
+    "search_has_reviews": False,
+    "search_minimum_reviews": 5,
+    "search_review_basis": "Collected reviews",
 }
 SEARCH_TRANSIENT_KEYS: Final = (
     "active_search_request",
@@ -64,6 +67,9 @@ def build_search_request(
     exclusions: str,
     texture: str,
     finish: str,
+    has_reviews: bool = False,
+    minimum_reviews: int = 5,
+    review_basis: str = "collected",
 ) -> UserRequirements:
     """Validate widget values at the UI-to-domain boundary."""
     texture_value = _optional_text(texture)
@@ -81,6 +87,9 @@ def build_search_request(
             "budget_inr": budget,
             "exclusions": tuple(line.strip() for line in exclusions.splitlines() if line.strip()),
             "preferences": preferences,
+            "review_filter": {"minimum": minimum_reviews, "basis": review_basis}
+            if has_reviews
+            else None,
         }
     )
 
@@ -146,6 +155,24 @@ def render_search_form(defaults: SavedPreferences | None = None) -> UserRequirem
             placeholder="For example, matte",
             key="search_finish",
         )
+        has_reviews = st.checkbox(
+            "Has customer reviews",
+            key="search_has_reviews",
+            help="Require real imported reviews for the exact product variant.",
+        )
+        minimum_reviews = st.number_input(
+            "Minimum unique customer reviews",
+            min_value=1,
+            max_value=60,
+            value=5,
+            step=1,
+            key="search_minimum_reviews",
+        )
+        review_basis_label = st.selectbox(
+            "Review coverage to require",
+            ["Collected reviews", "Analyzed reviews"],
+            key="search_review_basis",
+        )
         submitted = st.form_submit_button("Find products", icon=":material/search:")
 
     st.button(
@@ -170,6 +197,11 @@ def render_search_form(defaults: SavedPreferences | None = None) -> UserRequirem
                 exclusions=exclusions,
                 texture=texture,
                 finish=finish,
+                has_reviews=has_reviews,
+                minimum_reviews=minimum_reviews,
+                review_basis="analyzed"
+                if review_basis_label == "Analyzed reviews"
+                else "collected",
             )
         except ValidationError as error:
             messages = UserRequirements.validation_messages(error)

@@ -12,6 +12,7 @@ from ui.explanations import clear_explanations
 from ui.preferences import render_preferences
 from ui.ranking import render_ranking
 from ui.refresh_status import render_operator_status, session_refresh_service
+from ui.review_coverage import render_coverage_audit
 from ui.search_form import render_search_form
 from ui.usage_reporting import render_usage
 
@@ -55,6 +56,7 @@ def main() -> None:
         execute_search(service, request)
     refresh_service = session_refresh_service(settings.database_path)
     render_operator_status(refresh_service)
+    render_coverage_audit(settings)
     render_ranking(settings)
     render_catalog_results(service, refresh_service)
 

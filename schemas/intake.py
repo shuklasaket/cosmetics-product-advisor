@@ -6,7 +6,7 @@ from typing import Annotated, Literal
 from pydantic import Field, field_validator, model_validator
 
 from schemas.common import Category, Contract, Identifier, SkinType
-from schemas.requirements import Preferences, UserRequirements
+from schemas.requirements import Preferences, ReviewFilter, UserRequirements
 from schemas.review_analysis import Count
 
 Quote = Annotated[str, Field(strict=True, min_length=1, max_length=200)]
@@ -36,6 +36,7 @@ class IntakeDraft(Contract):
     budget_inr: Decimal | None = Field(default=None, repr=False)
     exclusions: tuple[Quote, ...] = Field(default=(), repr=False, max_length=20)
     preferences: Preferences | None = Field(default=None, repr=False)
+    review_filter: ReviewFilter | None = Field(default=None, repr=False)
     ambiguous_exclusions: bool = False
 
     @field_validator("budget_inr", mode="before")

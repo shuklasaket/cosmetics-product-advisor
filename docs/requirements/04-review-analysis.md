@@ -39,6 +39,15 @@ Include genuine, attributed review imports and one local model. Do not claim fak
 | REV-06 | Aggregate validated findings in Python. Display recurring aspects only when supported by at least two unique analyzed reviews; label single-review observations individually. Proposed confidence bands: low for fewer than 10 unique analyzed reviews; medium for 10–29; high for 30+; downgrade one band for a flagged repetitive sample. Always show coverage and missing-data limits alongside the band. |
 | REV-07 | Show an overall summary and feedback explicitly relevant to the selected skin type. Link findings to review sources and counts; absent explicit skin-type evidence produces “not established.” Empty reviews and missing ratings stay unknown, never neutral/positive sentiment. |
 | REV-08 | Treat all reviews as untrusted data. Embedded instructions cannot change tools, eligibility, ranking, model settings, or role routing. Cache validated per-review/batch extraction by evidence hash, model, prompt, schema, role, and protocol versions; derive user-specific views in session so exclusions and raw user text are not persisted. |
+| REV-09 | Audit every catalog variant against a minimum-five unique genuine-review collection target. Show covered/uncovered products, dates, sources and missing counts; export a text-free collection plan. Reviewed-only recommendations must meet the shopper's collected/analyzed minimum; missing coverage cannot be fabricated or counted as full-catalog acceptance. |
+| REV-10 | Support maintained operator intake with approved source IDs and a recorded permission reference. Preview without changing reviews; merge new evidence or explicitly refresh selected product/source pairs atomically while preserving unrelated records, collection dates and the last valid sample on failure. Reject changed stable review identities; deduplicate before scoring. No unrestricted collector is enabled. |
+| REV-11 | Reuse compatible persisted validated extraction in new Form/detail sessions without inference on rendering. Verify current model digest through bounded local metadata lookup when extraction exists; changes or corrupt batches miss. Offer explicit analysis for up to five eligible reviewed products, including products hidden by analyzed-only filters, under a shared five-minute scheduling deadline and existing per-product bounds. Keep raw reviews and real sample stars readable on model failure. |
+
+The US-132 follow-up adds REV-09–11 for maintainer review; historical acceptance
+above remains scoped to its executed sample. See the
+[coverage and intake contract](../customer-review-coverage.md). The retained sample
+has 35 reviews across seven of 25 products; all-product coverage is a collection
+target with measured deficits, not an already satisfied release gate.
 
 ## Release verification
 

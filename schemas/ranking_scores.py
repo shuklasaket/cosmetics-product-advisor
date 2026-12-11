@@ -15,13 +15,19 @@ Score = Annotated[Decimal, Field(ge=0, le=100, allow_inf_nan=False)]
 
 
 class ScoringPolicy(Contract):
-    version: Literal["ranking-proposed-v1", "ranking-proposed-v2"] = "ranking-proposed-v2"
+    version: Literal["ranking-proposed-v1", "ranking-proposed-v2", "ranking-reviews-v3"] = (
+        "ranking-reviews-v3"
+    )
     calibration: Literal["uncalibrated-release-review-required"] = (
         "uncalibrated-release-review-required"
     )
     precision: Literal[50] = 50
     rounding: Literal["ROUND_HALF_EVEN"] = "ROUND_HALF_EVEN"
     prior_count: Literal[50] = 50
+    sample_prior_count: Literal[5] = 5
+    selection_policy: Literal["top-five-fit-else-reviewed-quality-v1"] = (
+        "top-five-fit-else-reviewed-quality-v1"
+    )
     fallback_mean: Literal[3] = 3
     optional_freshness_days: Literal[30, 90] = 90
     suitability_vocabulary: Literal["review-support-v1-exact-positive"] = (
@@ -90,6 +96,14 @@ class ReviewScoreDetails(Contract):
     confidence: Literal["unavailable", "low", "medium", "high"]
     repetitive: bool
     coverage_factor: Annotated[Decimal, Field(ge=0, le=1)]
+    basis: Literal["source_aggregate", "sample_ratings", "validated_sentiment", "unavailable"] = (
+        "unavailable"
+    )
+    unique_count: NonNegativeInt = 0
+    sample_rating_count: NonNegativeInt = 0
+    sample_rating_mean: Annotated[Decimal, Field(ge=1, le=5)] | None = None
+    sample_rating_review_ids: tuple[Identifier, ...] = ()
+    sentiment_review_ids: tuple[Identifier, ...] = ()
 
 
 class NumericScore(Contract):
@@ -146,6 +160,8 @@ class RankingResult(Contract):
     policy: ScoringPolicy
     eligibility: EligibilityResult = Field(repr=False)
     ranked: tuple[ProductScore, ...] = Field(repr=False)
+    selection_mode: Literal["comparative_fit", "customer_reviews_fallback"] = "comparative_fit"
+    review_filtered_count: NonNegativeInt = 0
 
     @property
     def shortlist(self) -> tuple[ProductScore, ...]:

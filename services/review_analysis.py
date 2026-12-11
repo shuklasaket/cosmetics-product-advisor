@@ -246,6 +246,7 @@ class AnalysisRun:
     unprocessed_count: int
     truncated_count: int = 0
     cache_hit_count: int = 0
+    model_digest: str | None = None
 
 
 class ReviewAnalysisService:
@@ -262,6 +263,46 @@ class ReviewAnalysisService:
         self.clock = clock
         self.cache = cache
 
+    def _key(self, batch: tuple[ReviewRecord, ...], digest: str | None) -> str:
+        settings = self.adapter.settings
+        return cache_key(
+            batch,
+            json.dumps(
+                {
+                    "model": settings.ollama_model,
+                    "digest": digest,
+                    "context": settings.review_context_tokens,
+                    "output": settings.review_output_tokens,
+                    "temperature": 0,
+                },
+                sort_keys=True,
+            ),
+        )
+
+    def cached(self, sample: ReviewSample, product_id: str, *, digest: str | None) -> AnalysisRun:
+        """Read supported batches only. No adapter request, inference or usage reservation."""
+        plan = plan_reviews(sample, product_id, self.adapter.settings)
+        candidates = []
+        if self.cache is not None and digest and self.adapter.settings.ollama_model:
+            for batch in plan.batches:
+                candidate = self.cache.read(self._key(batch, digest), batch)
+                if candidate is not None:
+                    candidates.append(candidate)
+        count = sum(len(c.findings) for c in candidates)
+        return AnalysisRun(
+            uuid4().hex,
+            "candidates" if count else "unavailable",
+            plan,
+            (),
+            tuple(candidates),
+            count,
+            count,
+            0,
+            plan.unique_count - count,
+            cache_hit_count=len(candidates),
+            model_digest=digest,
+        )
+
     def analyze(
         self,
         sample: ReviewSample,
@@ -270,11 +311,14 @@ class ReviewAnalysisService:
         cancelled: Callable[[], bool] = lambda: False,
         authorize_repair: bool = False,
         allow_fresh: bool = True,
+        deadline_at: float | None = None,
     ) -> AnalysisRun:
         settings = self.adapter.settings
         plan = plan_reviews(sample, product_id, settings)
         run_id = uuid4().hex
-        deadline = self.clock() + 300
+        deadline = (
+            min(self.clock() + 300, deadline_at) if deadline_at is not None else self.clock() + 300
+        )
         attempts: list[ModelAttempt] = []
         candidates: list[ReviewCandidate] = []
         submitted = candidate_count = failed = 0
@@ -288,19 +332,7 @@ class ReviewAnalysisService:
             retrying = False
             while queue:
                 index, batch = queue.pop(0)
-                key = cache_key(
-                    batch,
-                    json.dumps(
-                        {
-                            "model": settings.ollama_model,
-                            "digest": digest,
-                            "context": settings.review_context_tokens,
-                            "output": settings.review_output_tokens,
-                            "temperature": 0,
-                        },
-                        sort_keys=True,
-                    ),
-                )
+                key = self._key(batch, digest)
                 if cancelled() or self.clock() >= deadline:
                     status = "cancelled" if cancelled() else "deadline"
                     break
@@ -461,4 +493,5 @@ class ReviewAnalysisService:
             failed,
             plan.unique_count - submitted,
             cache_hit_count=cache_hits,
+            model_digest=digest,
         )

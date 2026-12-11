@@ -42,6 +42,8 @@ class ReviewSourceAggregate(Contract):
     source_id: Identifier
     source_reference: Reference
     source_total_count: Annotated[int, Field(strict=True, ge=0)] | None = None
+    collected_on: date | None = None
+    permission_reference: Annotated[str, Field(min_length=1, max_length=500)] | None = None
 
 
 class ReviewSample(Contract):
@@ -83,6 +85,11 @@ class ReviewSample(Contract):
             (aggregate.product_id, aggregate.source_id): aggregate
             for aggregate in self.source_aggregates
         }
+        if any(
+            a.collected_on is not None and a.collected_on > self.collection_date
+            for a in self.source_aggregates
+        ):
+            raise ValueError("Source collection date cannot follow the sample date.")
         for review in self.reviews:
             aggregate = aggregates.get((review.product_id, review.source_id))
             if (
@@ -110,7 +117,7 @@ class ProductReviewCounts(Contract):
 class ReviewImportReport(Contract):
     """Payload-free result for one complete review-sample import attempt."""
 
-    status: Literal["committed", "unchanged", "rejected", "failed"]
+    status: Literal["committed", "unchanged", "rejected", "failed", "preview"]
     sample_id: Identifier | None = None
     source_total_count: Annotated[int, Field(strict=True, ge=0)] | None = None
     collected_count: Annotated[int, Field(strict=True, ge=0)] = 0

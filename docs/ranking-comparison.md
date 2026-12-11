@@ -78,13 +78,15 @@ view until resubmission. Source, rule, settings and freshness changes cannot reu
 an earlier result. Clear removes the private request/results, inputs, selected
 detail and active review runs. Detail screening uses the same submitted exclusions.
 
-Review analysis remains an explicit product-detail action. Ranking consumes only
-the current session's evidence/settings-matched `AnalysisRun.candidates`, including
-validated cache hits or partial successful batches from that action. Findings are
-revalidated against actual imported review records at scoring and publication.
-A new session does not automatically rehydrate old extractions or contact Ollama.
-No, failed or invalid analysis gives factual eligible results with R=0 and explicit
-unavailable review findings. Changed review text cannot reuse an older extraction.
+Review analysis remains explicit, in product details or **Analyze reviews for these
+results**. Ranking also rehydrates compatible persisted extraction in a fresh
+session, resolving the installed model digest with a bounded local metadata
+lookup only when extraction exists. Rendering makes no inference request.
+Findings are revalidated against imported evidence. Missing/failed analysis leaves
+raw reviews and real sample ratings usable; unsupported benefits stay unavailable.
+The optional minimum collected/analyzed review filter and automatic customer-review
+fallback preserve all hard constraints. Source aggregates and sample statistics
+are separate. See [US-132 coverage and policy](customer-review-coverage.md).
 
 ## Audit and migration
 

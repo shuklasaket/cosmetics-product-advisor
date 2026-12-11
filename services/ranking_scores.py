@@ -3,6 +3,7 @@
 from datetime import datetime, timedelta
 from decimal import ROUND_HALF_EVEN, Context, Decimal, DecimalException, localcontext
 from hashlib import sha256
+from typing import Literal
 
 from pydantic import TypeAdapter
 
@@ -20,6 +21,7 @@ from schemas.ranking_scores import (
 from schemas.requirements import UserRequirements
 from schemas.review_analysis import ReviewCandidate, ReviewFinding
 from services.catalog_policy import CATALOG_FRESHNESS_DAYS
+from services.customer_reviews import sample_quality, unique_reviews
 from services.ranking_eligibility import (
     evaluate_eligibility,
     fingerprint,
@@ -98,10 +100,46 @@ def rank_products(
                     tuple(sorted(peers)),
                     tuple(sorted(e.evidence_id for rating in peers.values() for e in rating[2])),
                     selected_policy,
+                    review,
                 )
                 for candidate in hard.eligible
             )
             ranked = tuple(sorted(scores, key=lambda s: (-s.total, s.product_id)))
+            filtered_count = 0
+            if req.review_filter is not None:
+                ranked = tuple(
+                    s
+                    for s in ranked
+                    if (
+                        s.review_details.unique_count
+                        if req.review_filter.basis == "collected"
+                        else s.review_details.analyzed_count
+                    )
+                    >= req.review_filter.minimum
+                )
+                filtered_count = len(scores) - len(ranked)
+            selection_mode: Literal["comparative_fit", "customer_reviews_fallback"] = (
+                "comparative_fit"
+            )
+            if (
+                ranked
+                and not any(s.review_details.unique_count for s in ranked[:5])
+                and any(s.review_details.unique_count for s in ranked)
+            ):
+                ranked = tuple(
+                    sorted(
+                        ranked,
+                        key=lambda s: (
+                            -int(s.review_details.unique_count > 0),
+                            -s.review,
+                            -s.review_details.analyzed_count,
+                            -s.review_details.unique_count,
+                            -s.total,
+                            s.product_id,
+                        ),
+                    )
+                )
+                selection_mode = "customer_reviews_fallback"
         review_version = fingerprint(review) if review else None
         identity = ":".join(
             (
@@ -119,6 +157,8 @@ def rank_products(
             policy=selected_policy,
             eligibility=hard,
             ranked=ranked,
+            selection_mode=selection_mode,
+            review_filtered_count=filtered_count,
         )
     except (ValueError, TypeError, AttributeError, KeyError, StopIteration, DecimalException):
         raise RankingInputError("Invalid ranking inputs; reload validated snapshots.") from None
@@ -216,6 +256,7 @@ def _score(
     peer_ids: tuple[str, ...],
     category_evidence_ids: tuple[str, ...],
     policy: ScoringPolicy,
+    review_evidence: ReviewScoringEvidence | None,
 ) -> ProductScore:
     support: list[AttributeSupport] = []
     claims = _selected(snap, pid, "skin_type_claims")
@@ -286,6 +327,20 @@ def _score(
         / (rating[1] + policy.prior_count)
     )
     review_score = Decimal(0) if adjusted is None else Decimal(100) * (adjusted - 1) / 4 * factor
+    records = unique_reviews(review_evidence.sample, pid) if review_evidence else ()
+    quality = sample_quality(
+        records,
+        findings,
+        summary.repetitive if summary else False,
+        prior_count=policy.sample_prior_count,
+    )
+    basis: Literal["source_aggregate", "sample_ratings", "validated_sentiment", "unavailable"] = (
+        "source_aggregate" if adjusted is not None and factor else "unavailable"
+    )
+    if rating is None or not factor:
+        review_score = quality.score
+        basis = quality.basis
+        factor = quality.factor
     total = sum(
         (
             w * s
@@ -319,5 +374,11 @@ def _score(
             confidence=confidence,
             repetitive=summary.repetitive if summary else False,
             coverage_factor=factor,
+            basis=basis,
+            unique_count=len(records),
+            sample_rating_count=len(quality.rating_ids),
+            sample_rating_mean=quality.rating_mean,
+            sample_rating_review_ids=quality.rating_ids,
+            sentiment_review_ids=quality.sentiment_ids,
         ),
     )

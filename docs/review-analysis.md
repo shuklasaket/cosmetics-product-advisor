@@ -150,3 +150,15 @@ skin-type feedback alone cannot establish a positive aspect. This fixes an obser
 genuine-sample failure where qwen3:4b inferred moisturizing/hydrating synonyms. The same
 independent support checks and single-repair/six-call limits remain enforced. The prompt
 version invalidates v3 extraction caches; historical v1–v3 usage events remain readable.
+
+## Recommendation coverage and cache reuse
+
+[US-132](customer-review-coverage.md) adds a results-level explicit analysis action
+for at most five eligible reviewed products within a shared five-minute deadline.
+It also loads compatible persisted extractions into new Form/detail sessions.
+Rendering never dispatches inference; existing extraction triggers a bounded local
+model-tag/digest metadata lookup before reuse. Empty caches do not contact Ollama.
+Evidence/model/settings/prompt/support changes and corrupt batches miss rather than
+publishing stale findings. Analyzed-only filtering does not hide the analysis action
+needed to fill coverage. Source totals, collected/unique/analyzed counts and sample
+ratings remain separate; unknown source-wide counts are never filled from the sample.

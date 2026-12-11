@@ -156,7 +156,10 @@ def test_repetition_downgrades_once_and_absent_analysis_stays_zero():
 )
 def test_invalid_or_missing_rating_count_is_never_invented(changes):
     score = rank(snapshot(**changes), review_evidence=review_evidence()).ranked[0]
-    assert score.review == 0
+    assert score.review > 0  # v3 uses separately labeled real sample stars.
+    assert score.review_details.basis == "sample_ratings"
+    assert score.review_details.source_count is None
+    assert score.review_details.adjusted_rating is None
     assert score.review_details.mean_fallback
     assert score.review_details.category_mean == 3
     assert score.review_details.rating_evidence_ids == ()
@@ -233,7 +236,9 @@ def test_ingredient_and_optional_evidence_freshness():
         }
     )
     score = rank(value, review_evidence=review_evidence(skin="dry")).ranked[0]
-    assert score.suitability == score.review == 0
+    assert score.suitability == 0
+    assert score.review_details.rating_evidence_ids == ()
+    assert score.review_details.basis == "sample_ratings"
 
 
 def test_replay_invalidation_immutability_and_audit_allowlist(caplog):
@@ -358,7 +363,9 @@ def test_source_reference_mismatch_is_not_combined_and_invalid_snapshot_rejected
         changed("review_count", {"source_reference": "https://example.test/other"}),
         review_evidence=review_evidence(),
     ).ranked[0]
-    assert score.review == 0
+    assert score.review > 0
+    assert score.review_details.rating_evidence_ids == ()
+    assert score.review_details.basis == "sample_ratings"
     for field, update in [
         ("review_count", {"source_id": "maker"}),
         ("review_count", {"snapshot_id": "other"}),
@@ -540,7 +547,8 @@ def test_optional_scoring_evidence_uses_inclusive_ninety_day_window(age, current
     )
     score = rank(value, review_evidence=review_evidence(skin="dry")).ranked[0]
     assert (score.suitability > 0) is current
-    assert (score.review > 0) is current
+    assert bool(score.review_details.rating_evidence_ids) is current
+    assert score.review_details.basis == ("source_aggregate" if current else "sample_ratings")
 
 
 def test_historical_policy_cannot_label_new_ninety_day_results():

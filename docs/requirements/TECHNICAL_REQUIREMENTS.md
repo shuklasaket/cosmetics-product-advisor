@@ -165,6 +165,14 @@ executed boundary; no review redistribution or new retrieval adapter is authoriz
 
 **TR-15 — Eligibility and ranking.** Hard-filter before scoring. Apply the versioned component definitions in [PRD 05](05-ranking-and-comparison.md): `0.35S + 0.30R + 0.20I + 0.15P`. Sponsorship is display metadata only. Use a recorded decimal precision, sort by unrounded total then stable product ID, and round only for display. Return at most five products and preserve truthful zero/partial results. Do not silently relax constraints.
 
+US-132 adds optional unique-review minimums and policy v3's sample-star/supported
+sentiment scoring when aggregate analysis is unavailable. The explicitly disclosed
+RNK-10 fallback orders eligible reviewed products by customer evidence before total
+only when the initial top five have no review coverage. Source aggregates and sample
+statistics remain separate. Persisted supported extraction is reusable after current
+evidence/settings/model-digest validation; ordinary rendering performs no inference.
+See the [full policy and intake contract](../customer-review-coverage.md).
+
 **TR-16 — Grounded explanation.** Pass selected IDs, immutable computed facts, validated findings, and an evidence manifest to the model. Validate both citation identity and claim support; a real source ID attached to an unrelated statement fails validation. Prefer constrained claim structures/templates when free-form support cannot be checked reliably. Render rank, price, score, and screening status from application data. Use the factual fallback after bounded generation failure, as specified in [PRD 06](06-grounded-explanations.md). The [implemented claim boundary](../explanation-claims.md) now supplies the immutable manifest, constrained validation and factual rendering; bounded local generation now enforces two calls/one authorized repair with redacted usage; ranked cards now show validated claim-level citations and session-only explanations with explicit generation, snapshot invalidation and factual fallback.
 
 **TR-17 — Model adapter and caching.** Centralize controller-authorized model dispatch, context/output bounds, timeout, schema repair, usage capture, and redaction. Review Evidence and Explanation and Citation may request only their assigned model operations. The controller may also authorize local requirement extraction for the tool-free Intake and Clarification role (AGT-01); this grants no tool, routing or persistence capability. Record a stable model identity or digest when available and disclose when an exact model revision cannot be established. Cache only validated public-evidence extractions using evidence hashes, model, prompt/schema, role/protocol versions, and relevant extraction settings. Changing any key invalidates reuse. Personal matching and request-specific explanations stay in memory.

@@ -4,7 +4,7 @@ import json
 from difflib import SequenceMatcher
 from hashlib import sha256
 from pathlib import Path
-from typing import Any, TypedDict
+from typing import Any, Literal, TypedDict
 
 from pydantic import ValidationError
 
@@ -151,7 +151,14 @@ def _sum_known(values: tuple[int | None, ...]) -> int | None:
 
 
 def import_review_sample(
-    path: Path, database: Path, catalog: CatalogEnvelope
+    path: Path,
+    database: Path,
+    catalog: CatalogEnvelope,
+    *,
+    mode: Literal["replace", "merge", "refresh"] = "replace",
+    dry_run: bool = False,
+    approved_sources: tuple[str, ...] = (),
+    permission_reference: str | None = None,
 ) -> ReviewImportReport:
     """Validate, reconcile and atomically replace the current sample."""
     if not path.is_file() or path.stat().st_size > MAX_INPUT_BYTES:
@@ -181,6 +188,18 @@ def import_review_sample(
             status="rejected", issues=("batch: Reviews and source_aggregates must be arrays.",)
         )
 
+    if mode not in {"replace", "merge", "refresh"}:
+        return ReviewImportReport(
+            status="rejected", issues=("batch: Choose a supported intake mode.",)
+        )
+    if mode != "replace" and (
+        not approved_sources or not permission_reference or not permission_reference.strip()
+    ):
+        return ReviewImportReport(
+            status="rejected",
+            issues=("batch: Approve source IDs and record the reviewed permission reference.",),
+        )
+
     aggregates: list[ReviewSourceAggregate] = []
     issues: list[str] = []
     for index, raw in enumerate(raw_aggregates, start=1):
@@ -197,6 +216,8 @@ def import_review_sample(
     for item in aggregates:
         if item.product_id not in product_map:
             issues.append("source_aggregates: Map totals to a known catalog product variant.")
+        if mode != "replace" and item.source_id not in approved_sources:
+            issues.append("source_aggregates: Source is not approved for this intake.")
 
     clean_rows: list[dict[str, Any]] = []
     identifiers_removed = 0
@@ -302,13 +323,33 @@ def import_review_sample(
     }
     if issues or sample is None:
         return ReviewImportReport(status="rejected", issues=tuple(issues), **report_data)
+    if permission_reference:
+        try:
+            sample = ReviewSample.model_validate(
+                {
+                    **sample.model_dump(),
+                    "source_aggregates": tuple(
+                        a.model_copy(
+                            update={
+                                "permission_reference": permission_reference.strip(),
+                                "collected_on": a.collected_on or sample.collection_date,
+                            }
+                        )
+                        for a in sample.source_aggregates
+                    ),
+                }
+            )
+        except ValueError:
+            return ReviewImportReport(
+                status="rejected", issues=("batch: Invalid permission reference.",), **report_data
+            )
     try:
-        changed = ReviewRepository(database).replace(sample)
+        changed = ReviewRepository(database).replace(sample, mode=mode, dry_run=dry_run)
     except ReviewStorageError as error:
         return ReviewImportReport(status="failed", issues=(str(error),), **report_data)
     return ReviewImportReport(
-        status="committed" if changed else "unchanged",
-        committed=changed,
+        status="preview" if dry_run else "committed" if changed else "unchanged",
+        committed=changed and not dry_run,
         issues=(),
         **report_data,
     )
