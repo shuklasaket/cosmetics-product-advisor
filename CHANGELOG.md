@@ -12,6 +12,12 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Changed
 
+- Show category-specific texture and finish examples and immediate plain-language
+  explanations for collected/analyzed reviews. Keep search explicit and preserve
+  draft preferences across guidance changes. Temporarily hide and disable operator
+  status while retaining the feature for a later re-enable.
+  ([US-138](https://github.com/shuklasaket/cosmetics-product-advisor/issues/138))
+
 - Move Usage to a separate top-right control beside Deploy and restore Conversation
   as a disabled button next to Form. Preserve submitted form inputs across Usage visits.
   ([US-136](https://github.com/shuklasaket/cosmetics-product-advisor/issues/136))

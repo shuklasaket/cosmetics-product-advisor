@@ -29,8 +29,8 @@ to the local Streamlit app. No source is enabled or mapping supplied by this cha
 
 **Refresh product** runs one synchronous lookup for the selected mapped product. The
 spinner reports work in progress, with up to three attempts and the adapter's
-10-second per-attempt timeout. Opening details, changing search inputs, and opening
-**Show operator status** never trigger source requests. There is no batch, schedule,
+10-second per-attempt timeout. Opening details, changing search inputs, and the retained
+operator-status view never trigger source requests. There is no batch, schedule,
 background job, arbitrary URL input, or browser mapping editor.
 
 The result distinguishes source execution from storage:
@@ -69,7 +69,14 @@ unverified candidates are labeled **Evidence date (unverified)**. A fresh observ
 is not necessarily verified or suitable. The policy's proposed fallback does not
 replace an unresolved displayed fact, which remains **Unknown**.
 
-**Show operator status** reads the whole public catalog independently of search filters.
+**Show operator status** is temporarily hidden and disabled
+([US-138](https://github.com/shuklasaket/cosmetics-product-advisor/issues/138)).
+The internal `OPERATOR_STATUS_UI_ENABLED = False` switch in `ui/refresh_status.py`
+returns before rendering the toggle or reading storage, even for previously enabled
+sessions. The implementation and enabled-mode tests remain available for a future
+code change to re-enable it; this adds no runtime setting. Manual refresh is unaffected.
+
+When enabled, **Show operator status** reads the whole public catalog independently of search filters.
 For every stable product ID it reports fresh/stale/conflicting facts, unknown or absent
 facts, unresolved recorded facts, latest refresh/error, and recovery guidance. Conflict
 counts follow the deterministic policy; ambiguous unresolved selections are also

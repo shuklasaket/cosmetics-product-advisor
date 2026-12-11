@@ -46,7 +46,7 @@ def test_isolated_demo_has_visible_synthetic_boundary_and_frozen_recommendations
     assert not app.exception
     assert any("Synthetic evaluation demo" in w.value for w in app.warning)
     app.text_input(key="search_budget").set_value("800")
-    app.button(key="FormSubmitter:catalog_search-Find products").click().run()
+    app.button(key="submit_search").click().run()
     assert not app.exception
     assert not any(h.value == "Ranked shortlist" for h in app.subheader)
     assert any("Recommendation 1" in c.value for c in app.caption)
@@ -63,7 +63,7 @@ def test_demo_can_publish_explicit_explanations_without_extra_rerun_calls(tmp_pa
     monkeypatch.setattr(demo, "DEMO_DIR", tmp_path / "demo")
     page = AppTest.from_file(str(ROOT / "evaluation_demo.py"), default_timeout=5).run()
     page.text_input(key="search_budget").set_value("800")
-    page.button(key="FormSubmitter:catalog_search-Find products").click().run()
+    page.button(key="submit_search").click().run()
     assert calls == []
     before = page.dataframe[0].value.copy()
     page.button(key="generate_explanations").click().run()

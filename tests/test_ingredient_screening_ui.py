@@ -19,7 +19,7 @@ def test_detail_shows_limited_screening_and_recomputes_session_exclusions() -> N
     page = AppTest.from_file(str(APP)).run()
     page.segmented_control(key="search_category").set_value("Moisturiser")
     page.text_input(key="search_budget").set_value("2000")
-    page.form_submit_button[0].click().run()
+    page.button(key="submit_search").click().run()
     page.session_state["selected_product_id"] = "cerave-oil-control-gel-cream-52ml"
     page.run()
 
@@ -28,7 +28,7 @@ def test_detail_shows_limited_screening_and_recomputes_session_exclusions() -> N
     assert "limited rule set" in " ".join(item.value for item in page.caption).lower()
 
     page.text_area(key="search_exclusions").set_value("Glycerin")
-    page.form_submit_button[0].click().run()
+    page.button(key="submit_search").click().run()
     page.session_state["selected_product_id"] = "cerave-oil-control-gel-cream-52ml"
     page.run()
 

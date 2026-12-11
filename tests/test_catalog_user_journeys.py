@@ -93,7 +93,7 @@ def test_user_journey_finds_and_inspects_sourced_product(
     page.text_area(key="search_exclusions").set_value(exclusions)
     page.text_input(key="search_texture").set_value(texture)
     page.text_input(key="search_finish").set_value(finish)
-    page.form_submit_button[0].click().run()
+    page.button(key="submit_search").click().run()
 
     assert not page.exception
     assert any(

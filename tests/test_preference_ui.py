@@ -96,7 +96,7 @@ def test_form_override_and_session_clear_keep_only_saved_values(tmp_path, monkey
     page.text_input(key="search_finish").set_value("dewy")
     page.text_input(key="search_budget").set_value("523.17")
     page.text_area(key="search_exclusions").set_value("PRIVATE_MEDICAL_SENTINEL_095")
-    page.form_submit_button[0].click().run()
+    page.button(key="submit_search").click().run()
     assert page.session_state["active_search_request"].preferences.finish == "dewy"
     assert PreferenceRepository(path).read().preferred_product_finish == "matte"
     page.button(key="clear_current_session").click().run()
@@ -233,7 +233,7 @@ def test_unsaved_sensitive_inputs_never_reach_persistent_bytes_or_logs(
     page.text_input(key="search_budget").set_value("523.17")
     page.text_area(key="search_exclusions").set_value(sentinel)
     page.text_input(key="search_finish").set_value(sentinel)
-    page.form_submit_button[0].click().run()
+    page.button(key="submit_search").click().run()
     save(page)
     CatalogRepository(path).backup()
     page.button(key="clear_current_session").click().run()

@@ -11,6 +11,11 @@ from repositories.refresh import RefreshRepository
 
 
 @pytest.fixture
+def operator_view_enabled(monkeypatch):
+    monkeypatch.setattr("ui.refresh_status.OPERATOR_STATUS_UI_ENABLED", True)
+
+
+@pytest.fixture
 def expired_catalog_clock(monkeypatch):
     from datetime import UTC, datetime
 
@@ -203,7 +208,7 @@ def test_refresh_failures_preserve_dated_facts(
 
 
 def test_operator_status_shows_counts_and_recovery_without_search_inputs(
-    tmp_path: Path, monkeypatch, expired_catalog_clock
+    tmp_path: Path, monkeypatch, expired_catalog_clock, operator_view_enabled
 ) -> None:
     page = mapped_page(tmp_path, monkeypatch)
     page.toggle(key="show_operator_status").set_value(True).run()
@@ -346,7 +351,9 @@ def test_no_mapping_keeps_catalog_read_only(tmp_path: Path, monkeypatch) -> None
     assert any("mapping outside" in item.value for item in page.info)
 
 
-def test_operator_unavailable_storage_is_safe_and_does_not_create_database() -> None:
+def test_operator_unavailable_storage_is_safe_and_does_not_create_database(
+    operator_view_enabled,
+) -> None:
     page = AppTest.from_file(str(APP)).run()
     page.toggle(key="show_operator_status").set_value(True).run()
     assert not page.exception
@@ -355,7 +362,7 @@ def test_operator_unavailable_storage_is_safe_and_does_not_create_database() -> 
 
 
 def test_operator_reports_errors_and_excludes_private_session_fields(
-    tmp_path: Path, monkeypatch
+    tmp_path: Path, monkeypatch, operator_view_enabled
 ) -> None:
     import httpx
 

@@ -28,7 +28,7 @@ def test_conversation_disabled_beside_form_with_separate_usage(previous_mode) ->
     assert page.session_state["input_mode"] == "Form"
     assert "input_mode" not in {control.key for control in page.segmented_control}
     page.text_input(key="search_budget").set_value("600.25")
-    page.form_submit_button[0].click().run()
+    page.button(key="submit_search").click().run()
     assert page.text_input(key="search_budget")
     assert not page.chat_input
     assert "conversation_worker" not in page.session_state
@@ -56,7 +56,7 @@ def store_app_catalog(*products: dict) -> None:
 
 def submit_default_search(page: AppTest, *, budget: str = "800") -> AppTest:
     page.text_input(key="search_budget").set_value(budget)
-    return page.form_submit_button[0].click().run()
+    return page.button(key="submit_search").click().run()
 
 
 def test_search_form_shows_supported_choices_and_private_input_disclosure() -> None:
@@ -87,7 +87,7 @@ def test_valid_zero_budget_dispatches_validated_requirements() -> None:
     page.segmented_control(key="search_category").set_value("Moisturiser")
     page.selectbox(key="search_skin_type").set_value("Sensitive")
     page.text_input(key="search_budget").set_value("0")
-    page.form_submit_button[0].click().run()
+    page.button(key="submit_search").click().run()
 
     request = page.session_state["active_search_request"]
     assert isinstance(request, UserRequirements)
@@ -128,14 +128,14 @@ def test_invalid_budget_blocks_dispatch_and_corrected_resubmit_succeeds(budget: 
     page = AppTest.from_file(str(APP)).run()
 
     page.text_input(key="search_budget").set_value(budget)
-    page.form_submit_button[0].click().run()
+    page.button(key="submit_search").click().run()
 
     assert "active_search_request" not in page.session_state
     assert page.session_state.get("search_dispatch_count", 0) == 0
     assert any("finite non-negative INR maximum" in error.value for error in page.error)
 
     page.text_input(key="search_budget").set_value("800.01")
-    page.form_submit_button[0].click().run()
+    page.button(key="submit_search").click().run()
 
     assert page.session_state["active_search_request"].budget_paise == 80_001
     assert page.session_state["search_dispatch_count"] == 1
@@ -150,7 +150,7 @@ def test_private_inputs_clear_without_persistence_or_query_parameters(
     page.text_area(key="search_exclusions").set_value(sentinel)
     page.text_input(key="search_texture").set_value("gel")
     page.text_input(key="search_finish").set_value("matte")
-    page.form_submit_button[0].click().run()
+    page.button(key="submit_search").click().run()
 
     request = page.session_state["active_search_request"]
     assert request.exclusions == (sentinel,)
@@ -254,7 +254,7 @@ def test_empty_result_explains_active_filters_and_allows_retry() -> None:
     assert "Change the filters" in empty_message
 
     page.text_input(key="search_budget").set_value("800.01")
-    page.form_submit_button[0].click().run()
+    page.button(key="submit_search").click().run()
 
     assert "Synthetic Screen" in page.table[0].value["Catalog Discovery"][0]
     assert not page.error
@@ -270,7 +270,7 @@ def test_unavailable_catalog_clears_results_and_recovers_after_restore() -> None
     assert "active_search_result" not in page.session_state
 
     store_app_catalog(product("restored"))
-    page.form_submit_button[0].click().run()
+    page.button(key="submit_search").click().run()
 
     assert not page.error
     assert "Synthetic Screen" in page.table[0].value["Catalog Discovery"][0]
