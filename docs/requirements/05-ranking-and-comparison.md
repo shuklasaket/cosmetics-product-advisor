@@ -5,6 +5,11 @@ Status: Implemented; scoped local acceptance reconciled 7 December 2026 · Depen
 See the [dated acceptance reconciliation](../reports/mvp-acceptance-reconciliation.md)
 for maintainer merges, verification evidence and continuing data/model limits.
 
+Current availability — [US-140](https://github.com/shuklasaket/cosmetics-product-advisor/issues/140):
+the results-level **Analyze reviews for these results** action and its guidance are
+temporarily hidden. Preserve its implementation, compatible cached findings, review
+filters and coverage audit; rendering must not dispatch action inference.
+
 ## Problem and outcome
 
 Shoppers need a comparable shortlist that respects their hard constraints before considering preferences or ratings. A transparent calculation makes the selection reproducible and exposes where evidence is weak.

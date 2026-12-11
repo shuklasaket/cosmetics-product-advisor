@@ -1,7 +1,8 @@
 # Local usage and redacted reports
 
-Select **Usage** at the top-right beside Deploy. Select **Form** to return to
-structured search; submitted form inputs remain in the current session. Conversation
+Select the borderless **Usage** control in the hidden Deploy button’s top-right
+position. Deployment support is retained; only its header button is hidden.
+Select **Form** to return to structured search; submitted form inputs remain in the current session. Conversation
 remains visible but disabled beside Form. Viewing reports never starts inference,
 refreshes a source, or cancels an active conversation. Choose one of up to 50 stored
 run IDs. After a conversation finishes, its current session result supplies selected

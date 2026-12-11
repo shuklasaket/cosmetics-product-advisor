@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import httpx
+import pytest
 from test_ranking_scores import review_evidence
 from test_ranking_ui import find, store
 
@@ -13,7 +14,8 @@ from schemas.settings import Settings
 from services.review_analysis import OllamaAdapter, ReviewAnalysisService
 
 
-def test_review_filter_and_coverage_audit_do_not_relax_or_invent_evidence():
+def test_review_filter_and_coverage_audit_do_not_relax_or_invent_evidence(monkeypatch):
+    monkeypatch.setattr("ui.review_coverage.SHORTLIST_ANALYSIS_UI_ENABLED", True)
     store(3)
     evidence = review_evidence(5)
     ReviewRepository(Path("database/advisor.db")).replace(evidence.sample)
@@ -85,6 +87,7 @@ def test_fresh_sessions_reuse_validated_cache_without_chat_calls(monkeypatch):
 
 
 def test_explicit_results_analysis_can_satisfy_analyzed_only_filter(monkeypatch):
+    monkeypatch.setattr("ui.review_coverage.SHORTLIST_ANALYSIS_UI_ENABLED", True)
     store()
     evidence = review_evidence(5)
     ReviewRepository(Path("database/advisor.db")).replace(evidence.sample)
@@ -117,3 +120,31 @@ def test_explicit_results_analysis_can_satisfy_analyzed_only_filter(monkeypatch)
     assert len([c for c in page.caption if c.value.startswith("Recommendation ")]) == 1
     page.run()
     assert chats == ["/api/chat"]
+
+
+@pytest.mark.parametrize("model", [None, "qwen3:4b"])
+@pytest.mark.parametrize("stale_action", [False, True])
+def test_results_analysis_is_hidden_without_dispatch(monkeypatch, model, stale_action):
+    store()
+    evidence = review_evidence(5)
+    ReviewRepository(Path("database/advisor.db")).replace(evidence.sample)
+    if model:
+        monkeypatch.setenv("ADVISOR_OLLAMA_MODEL", model)
+    monkeypatch.setattr(OllamaAdapter, "model_digest", lambda self: "test-digest")
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("Hidden analysis action dispatched inference")
+
+    monkeypatch.setattr(ReviewAnalysisService, "analyze", forbidden)
+    page = find()
+    page.session_state["analyze_result_reviews"] = stale_action
+    page.checkbox(key="search_has_reviews").check()
+    page.selectbox(key="search_review_basis").select("Analyzed reviews")
+    page.button(key="submit_search").click().run()
+    assert not page.exception
+    assert "analyze_result_reviews" not in {button.key for button in page.button}
+    assert not any("Review analysis is optional" in caption.value for caption in page.caption)
+    assert not any("Configure the documented local Ollama" in info.value for info in page.info)
+    page.checkbox(key="show_review_coverage").check().run()
+    assert not page.exception
+    assert page.dataframe[0].value["Unique collected"].tolist() == [5]

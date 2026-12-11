@@ -19,6 +19,9 @@ from services.customer_reviews import coverage_rows
 from services.review_analysis import OllamaAdapter, ReviewAnalysisService
 from services.review_validation import cache_key
 
+# Temporary UI availability switch; retain bounded analysis for a later re-enable.
+SHORTLIST_ANALYSIS_UI_ENABLED = False
+
 
 def render_coverage_audit(settings: Settings) -> None:
     with st.expander("Customer review coverage"):
@@ -95,7 +98,7 @@ def render_shortlist_analysis(
     result: RankingResult,
     evidence: ReviewScoringEvidence | None,
 ) -> None:
-    if evidence is None:
+    if not SHORTLIST_ANALYSIS_UI_ENABLED or evidence is None:
         return
     available = {r.product_id for r in evidence.sample.reviews}
     # Include eligible products hidden by an analyzed-only filter so the action can satisfy it.
