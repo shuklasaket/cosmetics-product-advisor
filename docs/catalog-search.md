@@ -28,12 +28,18 @@ finish overrides that default without saving it.
 
 ## Result and evidence display
 
-A valid submit searches the configured SQLite database. Matching entries retain the
-service's case-sensitive name-then-ID order and show product name, India price, and pack
-size. **View details** opens the complete selected fact set for that product. The view
-does not rank its discovery entries. Product details include the limited ingredient
-screen and explicit review-analysis controls; the separate ranked shortlist includes
-score breakdowns and comparison. Discovery entries may need verification or fail ranking.
+A valid submit searches the configured SQLite database. **Catalog Discovery** in
+the results summary table retains the service's case-sensitive name-then-ID order
+and sourced product links. It does not rank discovery entries; these may need
+verification or fail ranking. **Side-by-side comparison** follows the table, then
+**Recommendation details** supplies ranked facts, evidence and score breakdowns.
+[US-134](https://github.com/shuklasaket/cosmetics-product-advisor/issues/134) removes
+the repeated bottom discovery cards and their **View details** navigation.
+
+The retained detail service/renderer supports complete selected facts, limited
+ingredient screening and explicit review analysis for an already selected product.
+Detail component tests now seed that selection directly; they do not claim that
+the removed discovery buttons remain available to shoppers.
 
 Every non-null detail fact includes the attribution and explicit UTC verification
 timestamp from its selected evidence. Verified HTTPS observation references become

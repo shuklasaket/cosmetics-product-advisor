@@ -12,6 +12,11 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Changed
 
+- Show Side-by-side comparison immediately after the product results table and
+  before Recommendation details. Keep Catalog Discovery in the table and remove
+  its repeated bottom cards and detail-navigation buttons.
+  ([US-134](https://github.com/shuklasaket/cosmetics-product-advisor/issues/134))
+
 - Use genuine customer-review coverage in recommendations, with collected/analyzed
   minimum filters, persisted validated findings, explicit results-level analysis,
   conservative sample-based scoring and a disclosed customer-review fallback.

@@ -29,7 +29,8 @@ def mapped_page(tmp_path: Path, monkeypatch) -> AppTest:
     monkeypatch.setenv("ADVISOR_DATABASE_PATH", str(path))
     page = AppTest.from_file(str(APP)).run()
     submit_default_search(page)
-    return page.button(key="detail_synthetic-50ml").click().run()
+    page.session_state["selected_product_id"] = "synthetic-50ml"
+    return page.run()
 
 
 def test_manual_refresh_requires_explicit_click(tmp_path: Path, monkeypatch) -> None:
@@ -72,7 +73,8 @@ def test_detail_displays_freshness_conflicts_and_unverified_history(
     monkeypatch.setenv("ADVISOR_DATABASE_PATH", str(path))
     page = AppTest.from_file(str(APP)).run()
     submit_default_search(page)
-    page.button(key="detail_synthetic-50ml").click().run()
+    page.session_state["selected_product_id"] = "synthetic-50ml"
+    page.run()
     text = "\n".join(item.value for item in page.text)
     assert not page.exception
     assert "Freshness: fresh" in text
@@ -276,7 +278,8 @@ def test_stored_review_required_outcome_exposes_field_statuses_after_restart(
     monkeypatch.setenv("ADVISOR_DATABASE_PATH", str(path))
     page = AppTest.from_file(str(APP)).run()
     submit_default_search(page)
-    page.button(key="detail_synthetic-50ml").click().run()
+    page.session_state["selected_product_id"] = "synthetic-50ml"
+    page.run()
 
     assert not page.exception
     text = "\n".join(item.value for item in page.text)
@@ -336,7 +339,8 @@ def test_no_mapping_keeps_catalog_read_only(tmp_path: Path, monkeypatch) -> None
     monkeypatch.setenv("ADVISOR_DATABASE_PATH", str(path))
     page = AppTest.from_file(str(APP)).run()
     submit_default_search(page)
-    page.button(key="detail_synthetic-50ml").click().run()
+    page.session_state["selected_product_id"] = "synthetic-50ml"
+    page.run()
     assert not page.exception
     assert page.button(key="refresh_synthetic-50ml").disabled
     assert any("mapping outside" in item.value for item in page.info)
@@ -389,6 +393,7 @@ def test_non_barcode_mapping_stays_read_only(tmp_path: Path, monkeypatch) -> Non
     monkeypatch.setenv("ADVISOR_DATABASE_PATH", str(path))
     page = AppTest.from_file(str(APP)).run()
     submit_default_search(page)
-    page.button(key="detail_synthetic-50ml").click().run()
+    page.session_state["selected_product_id"] = "synthetic-50ml"
+    page.run()
     assert not page.exception
     assert page.button(key="refresh_synthetic-50ml").disabled

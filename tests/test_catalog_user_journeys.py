@@ -96,9 +96,13 @@ def test_user_journey_finds_and_inspects_sourced_product(
     page.form_submit_button[0].click().run()
 
     assert not page.exception
-    assert page.button(key=f"detail_{product_id}").label == "View details"
+    assert any(
+        product.name in cell.replace("\\", "") for cell in page.table[0].value["Catalog Discovery"]
+    )
 
-    page.button(key=f"detail_{product_id}").click().run()
+    # Exercise evidence rendering directly; discovery is now summary-table only.
+    page.session_state["selected_product_id"] = product_id
+    page.run()
 
     visible_text = [element.value for element in page.text]
     expected_attributions = {sources[item.source_id].attribution for item in observations}

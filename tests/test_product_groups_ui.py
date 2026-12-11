@@ -78,11 +78,55 @@ def test_mixed_groups_preserve_eligibility_order_caps_and_details():
             assert f"Synthetic Screen {ids.index(pid)}" in table[column][row]
     assert all("https://example.test/facts" in table.iloc[0, col] for col in range(4))
     assert len([c for c in page.caption if c.value.startswith("Recommendation ")]) == 5
-    assert page.dataframe and "Catalog discovery" in [s.value for s in page.subheader]
-    page.button(key="detail_synthetic-50ml-4").click().run()
+    assert page.dataframe and "Catalog discovery" not in [s.value for s in page.subheader]
+    assert not any(button.key.startswith("detail_") for button in page.button)
+    assert not any((container.key or "").startswith("result_") for container in page.container)
+    # Detail evidence is still tested independently of the removed discovery navigation.
+    page.session_state["selected_product_id"] = "synthetic-50ml-4"
+    page.run()
     assert not page.exception
     assert "Product details" in [s.value for s in page.subheader]
     assert summary(page).equals(table)
+
+
+@pytest.mark.parametrize("count", [1, 5])
+def test_comparison_follows_summary_and_precedes_recommendation_details(count):
+    store(count)
+    page = find()
+    assert not page.exception
+    nodes = list(page.main)
+    comparison = [
+        node
+        for node in nodes
+        if node.type == "markdown" and node.value == "### Side-by-side comparison"
+    ]
+    details = [
+        node
+        for node in nodes
+        if node.type == "markdown" and node.value == "### Recommendation details"
+    ]
+    assert len(comparison) == len(details) == 1
+    assert (
+        nodes.index(page.table[0])
+        < nodes.index(comparison[0])
+        < nodes.index(page.dataframe[0])
+        < nodes.index(details[0])
+    )
+    first_card = next(caption for caption in page.caption if caption.value == "Recommendation 1")
+    assert nodes.index(details[0]) < nodes.index(first_card)
+
+
+@pytest.mark.parametrize("count", [0, 2])
+def test_empty_shortlist_has_no_comparison_or_recommendation_details(count):
+    store(count, price_paise=80_001)
+    page = find()
+    assert not page.exception
+    assert not page.dataframe
+    assert not any(
+        node.value in ("### Side-by-side comparison", "### Recommendation details")
+        for node in page.markdown
+    )
+    assert "Catalog discovery" not in [s.value for s in page.subheader]
 
 
 @pytest.mark.parametrize("count", [0, 1, 5, 7])

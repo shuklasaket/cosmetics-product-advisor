@@ -77,7 +77,8 @@ def test_detail_uses_the_same_submitted_exclusions_as_ranking():
     page = find()
     page.text_area(key="search_exclusions").set_value("Synthetic A")
     page.form_submit_button[0].click().run()
-    page.button(key="detail_synthetic-50ml").click().run()
+    page.session_state["selected_product_id"] = "synthetic-50ml"
+    page.run()
     assert not page.exception
     assert not any(t.key == "screening_avoid_list" for t in page.text_area)
     assert any("Personal exclusion match: Synthetic A" in w.value for w in page.warning)

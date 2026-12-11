@@ -44,10 +44,14 @@ product references. Missing usable HTTPS links display **URL unavailable**. No
 technical IDs, reason codes or detail controls appear in the summary table.
 Policy reasons remain in the session-only eligibility handoff. Sponsorship and
 model text cannot promote withheld or verification products.
-The detailed shortlist cards, factual comparison and **Catalog discovery** detail
-controls remain below the summary for evidence inspection, explicit refresh and
-review analysis. Discovery in the summary is reloaded with the submitted filters
-on each ranking rerun rather than retaining an older discovery snapshot.
+[US-134](https://github.com/shuklasaket/cosmetics-product-advisor/issues/134)
+places **Side-by-side comparison** immediately after the summary table, followed
+by **Recommendation details** with the detailed shortlist cards and explanation
+controls. The comparison and details heading appear only when recommendations exist.
+**Catalog Discovery** appears only in the summary table; the separate bottom discovery
+cards and their **View details** buttons are removed. The table retains its sourced
+product links. Discovery in the summary is reloaded with the submitted filters on
+each ranking rerun rather than retaining an older discovery snapshot.
 
 [US-107](https://github.com/shuklasaket/cosmetics-product-advisor/issues/107)
 introduced the compact withheld renderer retained by the hidden conversation. Its

@@ -337,6 +337,22 @@ def render_ranking(settings: Settings) -> None:
         ),
         customer_review_fallback=result.selection_mode == "customer_reviews_fallback",
     )
+    shortlist_fields = [
+        (score, comparison_fields(catalog, result, score, review)) for score in result.shortlist
+    ]
+    if shortlist_fields:
+        comparison = {"Field": list(shortlist_fields[0][1])}
+        comparison.update(
+            {
+                f"{index}. {score.product_id}": list(fields.values())
+                for index, (score, fields) in enumerate(shortlist_fields, 1)
+            }
+        )
+        st.markdown("### Side-by-side comparison")
+        st.dataframe(
+            comparison, hide_index=True, alt="Ranked products with facts, origins and scores"
+        )
+        st.markdown("### Recommendation details")
     rules = outcome.rules
     explanation = None
     try:
@@ -400,11 +416,7 @@ def render_ranking(settings: Settings) -> None:
     except ExplanationInputError:
         clear_explanations(st.session_state)
         st.info("Explanation evidence unavailable. Current factual recommendations remain below.")
-    comparison: dict[str, list[str]] = {}
-    for index, score in enumerate(result.shortlist, 1):
-        fields = comparison_fields(catalog, result, score, review)
-        comparison.setdefault("Field", list(fields))
-        comparison[f"{index}. {score.product_id}"] = list(fields.values())
+    for index, (score, fields) in enumerate(shortlist_fields, 1):
         with st.container(border=True):
             st.caption(f"Recommendation {index}")
             for label, value in fields.items():
@@ -434,8 +446,3 @@ def render_ranking(settings: Settings) -> None:
                     st.link_button(
                         "Open shortlist evidence", safe, key=f"rank_source_{index}_{ref_index}"
                     )
-    if comparison:
-        st.markdown("### Side-by-side comparison")
-        st.dataframe(
-            comparison, hide_index=True, alt="Ranked products with facts, origins and scores"
-        )
