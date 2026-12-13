@@ -73,6 +73,10 @@ source-wide ratings and sample ratings remain explicitly distinguished.
 
 Each recommendation card shows identity, price/pack and sponsorship once, followed
 by **Fit**, **Customer feedback**, **Ingredient checks** and **Comparative score**.
+Recommendation and field labels use bold native headings at 1.25 times the body
+text size; values remain regular-weight literal text. Sponsorship and Source rating
+labels sit above their values. This hierarchy also applies to factual fallback
+and the shared explanation renderer.
 Feedback combines rating/coverage, supported benefits and drawbacks with supporting
 review counts, and the relevant missing-evidence disclosures. Manufacturer claims
 remain attributed claims; customer observations describe the analyzed sample.

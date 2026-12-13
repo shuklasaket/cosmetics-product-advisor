@@ -41,7 +41,7 @@ def test_find_shows_truthful_shortlist_and_comparison(count):
     page = find()
     assert not page.exception
     assert "Ranked shortlist" not in [s.value for s in page.subheader]
-    cards = [c for c in page.caption if c.value.startswith("Recommendation ")]
+    cards = [c for c in page.markdown if c.value.startswith("##### **Recommendation ")]
     assert len(cards) == min(5, count)
     if count:
         assert len(page.dataframe) == 1
@@ -57,10 +57,10 @@ def test_find_shows_truthful_shortlist_and_comparison(count):
 def test_changed_exclusions_and_clear_do_not_reuse_recommendations():
     store()
     page = find()
-    assert any(c.value == "Recommendation 1" for c in page.caption)
+    assert any(c.value == "##### **Recommendation 1**" for c in page.markdown)
     page.text_area(key="search_exclusions").set_value("Synthetic A")
     page.button(key="submit_search").click().run()
-    assert not any(c.value.startswith("Recommendation ") for c in page.caption)
+    assert not any(c.value.startswith("##### **Recommendation ") for c in page.markdown)
     assert (
         page.table[0]
         .value["Withheld Products"][0]
@@ -69,7 +69,7 @@ def test_changed_exclusions_and_clear_do_not_reuse_recommendations():
     assert not any("personal_exclusion_match" in t.value for t in page.text)
     page.button(key="clear_search").click().run()
     assert "active_search_request" not in page.session_state
-    assert not any(c.value.startswith("Recommendation ") for c in page.caption)
+    assert not any(c.value.startswith("##### **Recommendation ") for c in page.markdown)
 
 
 def test_detail_uses_the_same_submitted_exclusions_as_ranking():
@@ -89,7 +89,7 @@ def test_verification_group_is_separate():
     page = find()
     assert not page.exception
     assert "Requires verification" in page.table[0].value.columns
-    assert not any(c.value.startswith("Recommendation ") for c in page.caption)
+    assert not any(c.value.startswith("##### **Recommendation ") for c in page.markdown)
     assert (
         page.table[0]
         .value["Requires verification"][0]
@@ -104,10 +104,10 @@ def test_freshness_rechecked(monkeypatch):
 
     store()
     page = find()
-    assert any(c.value == "Recommendation 1" for c in page.caption)
+    assert any(c.value == "##### **Recommendation 1**" for c in page.markdown)
     monkeypatch.setattr(ranking, "assessment_time", lambda: datetime.now(UTC) + timedelta(days=91))
     page.run()
-    assert not any(c.value.startswith("Recommendation ") for c in page.caption)
+    assert not any(c.value.startswith("##### **Recommendation ") for c in page.markdown)
     assert (
         page.table[0]
         .value["Requires verification"][0]
@@ -187,7 +187,7 @@ def test_review_findings_are_sourced_without_ranking_model_calls(monkeypatch):
     )
     page.run()
     assert not page.exception
-    assert any(c.value == "Recommendation 1" for c in page.caption)
+    assert any(c.value == "##### **Recommendation 1**" for c in page.markdown)
     assert any("Review findings unavailable or invalid" in i.value for i in page.info)
     assert "PRIVATE_SENTINEL" not in " ".join(t.value for t in page.text)
     page.button(key="clear_search").click().run()
@@ -199,7 +199,7 @@ def test_audit_failure_suppresses_previous_result_and_keeps_catalog(monkeypatch,
 
     original = store()
     page = find()
-    assert any(c.value == "Recommendation 1" for c in page.caption)
+    assert any(c.value == "##### **Recommendation 1**" for c in page.markdown)
 
     def fail(*args):
         raise RankingAuditError("PRIVATE_SENTINEL")
@@ -207,7 +207,7 @@ def test_audit_failure_suppresses_previous_result_and_keeps_catalog(monkeypatch,
     monkeypatch.setattr(RankingAuditRepository, "save", fail)
     page.run()
     assert not page.exception
-    assert not any(c.value.startswith("Recommendation ") for c in page.caption)
+    assert not any(c.value.startswith("##### **Recommendation ") for c in page.markdown)
     assert not page.dataframe
     assert any("Ranking unavailable" in e.value for e in page.error)
     assert not page.table
@@ -257,7 +257,7 @@ def test_rule_and_policy_changes_are_recomputed_before_display(monkeypatch):
 def test_catalog_change_and_invalid_resubmit_never_show_old_shortlist():
     store()
     page = find()
-    assert any(c.value == "Recommendation 1" for c in page.caption)
+    assert any(c.value == "##### **Recommendation 1**" for c in page.markdown)
     # Replace the temporary fixture database to model an operator restoring new evidence.
     Path("database/advisor.db").unlink()
     store(price_paise=80_001)

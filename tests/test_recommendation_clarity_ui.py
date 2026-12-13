@@ -27,7 +27,11 @@ def test_ac1_compact_cards_and_comparison(count):
     for index in range(1, count + 1):
         card = page.get_by_key(f"recommendation_{index}")
         hidden = {id(node) for expander in card.expander for node in expander}
-        labels = [c.value for c in card.caption if id(c) not in hidden]
+        labels = [
+            c.value.removeprefix("##### **").removesuffix("**")
+            for c in card.markdown
+            if id(c) not in hidden
+        ]
         assert labels.count("Customer feedback") == 1
         assert labels.count("Ingredient checks") == 1
         assert labels.count("Comparative score") == 1
@@ -80,7 +84,7 @@ def test_ac2_related_limits_and_mixed_feedback_are_grouped(validated):
     assert "lightweight" in content and "sticky" in content
     assert "supporting reviews" in content
     assert "not consensus" in content
-    assert [c.value for c in page.caption].count("Customer feedback") == 1
+    assert [c.value for c in page.markdown].count("##### **Customer feedback**") == 1
     evidence = next(e for e in page.expander if e.label == "Original evidence")
     evidence_text = " ".join(t.value for t in evidence.text)
     assert "Rule section:" in evidence_text and "Sample:" in evidence_text

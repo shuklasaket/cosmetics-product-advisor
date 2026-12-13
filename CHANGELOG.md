@@ -12,6 +12,10 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Changed
 
+- Make recommendation field labels bold and slightly larger than their values,
+  including separate sponsorship and source-rating labels, for easier scanning.
+  ([US-144](https://github.com/shuklasaket/cosmetics-product-advisor/issues/144))
+
 - Consolidate recommendation cards into fit, customer feedback, ingredient checks
   and score sections, with specific findings and related uncertainty together.
   Simplify comparison rows and place provenance/calculation records in one collapsed

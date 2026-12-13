@@ -3,6 +3,11 @@
 import streamlit as st
 
 
+def recommendation_label(label: str) -> None:
+    """Render a code-defined field label above normal-sized, literal values."""
+    st.markdown(f"##### **{label}**")
+
+
 def render_styles() -> None:
     # Native theme tokens own the palette. Streamlit additionally fades captions
     # and disabled text, so explicitly restore contrast for these text surfaces.

@@ -45,7 +45,7 @@ def test_compact_verification_rows_and_snapshot(tmp_path, monkeypatch, mode, cou
             )
         else:
             assert cells == ["None"]
-        assert not any(c.value.startswith("Recommendation ") for c in page.caption)
+        assert not any(c.value.startswith("##### **Recommendation ") for c in page.markdown)
         page.run()
         assert page.table[0].value.equals(table)
         page.button(key="clear_search").click().run()
@@ -63,7 +63,7 @@ def test_compact_verification_rows_and_snapshot(tmp_path, monkeypatch, mode, cou
     assert all(link.url == "https://example.test/facts" for link in section.link_button)
     assert not section.caption and not section.dataframe and not section.button
     assert "Withheld products" not in [s.value for s in page.subheader]
-    assert not any(c.value.startswith("Recommendation ") for c in page.caption)
+    assert not any(c.value.startswith("##### **Recommendation ") for c in page.markdown)
     page.run()
     assert len(page.get_by_key("verification_products").text) == min(count, 5)
     if mode == "conversation":

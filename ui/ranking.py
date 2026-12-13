@@ -42,6 +42,7 @@ from ui.ingredient_screening import _store
 from ui.product_groups import render_product_groups
 from ui.review_coverage import render_shortlist_analysis
 from ui.search_form import build_search_request
+from ui.styling import recommendation_label
 
 
 def assessment_time() -> datetime:
@@ -491,11 +492,12 @@ def render_ranking(settings: Settings) -> None:
         st.info("Explanation evidence unavailable. Current factual recommendations remain below.")
     for index, (score, fields) in enumerate(shortlist_fields, 1):
         with st.container(border=True, key=f"recommendation_{index}"):
-            st.caption(f"Recommendation {index}")
+            recommendation_label(f"Recommendation {index}")
             with st.container(key=f"recommendation_summary_{index}"):
                 st.text(fields["Product / variant"])
                 st.text(fields["Price / pack"])
-                st.text("Sponsorship: " + fields["Sponsorship"])
+                recommendation_label("Sponsorship")
+                st.text(fields["Sponsorship"])
                 if explanation is not None:
                     render_explanation(
                         explanation,
@@ -514,7 +516,7 @@ def render_ranking(settings: Settings) -> None:
                         "Total comparative score",
                         "Score breakdown",
                     ):
-                        st.caption(label)
+                        recommendation_label(label)
                         st.text(fields[label])
                     st.text(
                         "Ingredient checks use only the supplied declaration and reviewed rules; "
@@ -537,5 +539,5 @@ def render_ranking(settings: Settings) -> None:
                                     key=f"fallback_source_{score.product_id}_{source_index}",
                                 )
                         for label, value in audit_fields(catalog, result, score, review).items():
-                            st.caption(label)
+                            recommendation_label(label)
                             st.text(value)

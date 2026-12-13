@@ -14,6 +14,7 @@ from services.intake import QUESTIONS
 from ui.explanations import STATUS, render_explanation
 from ui.preferences import current_preferences
 from ui.search_form import clear_search_state
+from ui.styling import recommendation_label
 from ui.withheld_products import render_verification_products, render_withheld_products
 
 # Temporarily hidden at the maintainer's request; keep the feature available for repair.
@@ -128,7 +129,7 @@ def _result(result: ControllerResult) -> None:
         st.info(f"Only {len(ranking.shortlist)} eligible products; constraints were kept.")
     for index, score in enumerate(ranking.shortlist, 1):
         with st.container(border=True):
-            st.caption(f"Recommendation {index}")
+            recommendation_label(f"Recommendation {index}")
             product = (
                 next(
                     (
@@ -150,7 +151,9 @@ def _result(result: ControllerResult) -> None:
             if result.explanation is not None and product is not None:
                 render_explanation(result.explanation, score.product_id)
             else:
-                st.text(f"Comparative score {score.total:.2f} / 100")
+                recommendation_label("Comparative score")
+                st.text(f"{score.total:.2f} / 100")
+                recommendation_label("Score breakdown")
                 st.text(
                     f"Comparative fit {score.suitability:.2f} · "
                     f"Review evidence {score.review:.2f} · "
