@@ -22,7 +22,10 @@ and temporary usage store. No hosted provider or model download is needed.
 2. Select Generate AI explanations once. Observe progress and actual validated or
    fallback outcome, calls/duration and local $0/device-unmeasured disclosure. Evidence
    inspection or ordinary reruns must not dispatch inference.
-3. Expand Original evidence. Match claims to original ID/type/origin, date/reference/
+3. Check that each card groups fit, customer feedback, ingredient checks and score,
+   with identity/price/pack shown once. Missing findings belong to the relevant section;
+   no generic empty-section placeholders or serialized records appear up front.
+   Expand the single Original evidence section. Match claims to original ID/type/origin, date/reference/
    version, rule section and sample/counts when present. Manufacturer claims and
    unavailable customer findings remain distinguishable. Document references remain
    inert. Check long references in the narrow layout.

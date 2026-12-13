@@ -147,14 +147,16 @@ def _result(result: ControllerResult) -> None:
                 st.text(
                     f"₹{facts.price_paise / 100:.2f} · {facts.pack_size or 'Pack size unknown'}"
                 )
-            st.text(f"{score.product_id} · comparative score {score.total:.2f} / 100")
-            st.text(
-                f"Fit S {score.suitability:.2f} · Review R {score.review:.2f} · "
-                f"Ingredient I {score.ingredient:.2f} · Affordability P {score.affordability:.2f}"
-            )
             if result.explanation is not None and product is not None:
                 render_explanation(result.explanation, score.product_id)
             else:
+                st.text(f"Comparative score {score.total:.2f} / 100")
+                st.text(
+                    f"Comparative fit {score.suitability:.2f} · "
+                    f"Review evidence {score.review:.2f} · "
+                    f"Ingredient evidence {score.ingredient:.2f} · "
+                    f"Affordability {score.affordability:.2f}"
+                )
                 st.info("Explanation unavailable after execution stopped. Validated scores only.")
     render_withheld_products(result.withheld_products)
     render_verification_products(result.verification_products)

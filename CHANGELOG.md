@@ -12,6 +12,12 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Changed
 
+- Consolidate recommendation cards into fit, customer feedback, ingredient checks
+  and score sections, with specific findings and related uncertainty together.
+  Simplify comparison rows and place provenance/calculation records in one collapsed
+  evidence section per product; preserve factual fallback and original source links.
+  ([US-142](https://github.com/shuklasaket/cosmetics-product-advisor/issues/142))
+
 - Hide Deploy in the header and place borderless Usage in its position, retaining
   deployment support. Temporarily hide the results-level review-analysis action
   and its guidance while preserving its implementation and cached review views.

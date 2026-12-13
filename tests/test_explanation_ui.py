@@ -25,7 +25,7 @@ def test_ac1_factual_explanations_without_model_calls(monkeypatch, count):
     assert bool([b for b in page.button if b.key == "generate_explanations"]) == bool(count)
     if count:
         assert "AI explanation unavailable" in text(page)
-        assert "Drawback evidence unavailable" in text(page)
+        assert "Benefits and drawbacks are unknown" in text(page)
         assert "only the supplied declaration" in text(page)
         assert "Original evidence" in [e.label for e in page.expander]
 

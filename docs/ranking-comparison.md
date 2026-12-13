@@ -64,16 +64,31 @@ applies the same renderer, safe link selection and snapshot-bound summaries to
 verification-required products. Each section has its own stable five-item cap.
 The summaries add no model calls, persistence or change to eligibility/scoring.
 
-Cards and comparison share one field mapping: identity/variant, pack, sourced INR
-price and verification date, declared claims/origins, rating/scale and source
-count, sampled/analyzed review coverage, benefits/drawbacks and supporting review
-references, ingredient status/limited rule set, sponsorship, S/R/I/P weights and
-total. Unknown facts remain Unknown. Original HTTPS sources have link buttons;
-other references and source text stay inert. Declared claims are attributed source
-statements, and single observations are distinguished from recurring findings.
-Scores mean comparative fit, review evidence, ingredient evidence and affordability;
-they do not establish effectiveness, safety probability or pack-normalized value.
-The proposed, uncalibrated policy remains visibly labeled.
+[US-142](https://github.com/shuklasaket/cosmetics-product-advisor/issues/142)
+consolidates the comparison into ten rows: identity/variant, price/pack with source
+and checked date, declared skin-type claims, source rating/count, review coverage
+and sample rating, customer observations, ingredient status, sponsorship, total
+score and component scores. Benefits and drawbacks share one observation field;
+source-wide ratings and sample ratings remain explicitly distinguished.
+
+Each recommendation card shows identity, price/pack and sponsorship once, followed
+by **Fit**, **Customer feedback**, **Ingredient checks** and **Comparative score**.
+Feedback combines rating/coverage, supported benefits and drawbacks with supporting
+review counts, and the relevant missing-evidence disclosures. Manufacturer claims
+remain attributed claims; customer observations describe the analyzed sample.
+Ingredient and score limitations stay with their corresponding information. Empty
+sections no longer repeat generic placeholders. The card does not repeat the full
+comparison or display serialized records, policy versions or evidence IDs up front.
+
+One collapsed **Original evidence** section holds claim-to-source references, dates,
+exact rule sections, sample/counts, selected catalog observations (including the full
+ingredient declaration), provenance and calculation details/weights. Each citation is
+listed once, retaining its supported claims. HTTPS sources have safe link buttons;
+other references and source text stay inert. Missing explanation evidence retains
+current factual cards and source links. Neither presentation nor generation changes
+selected products, order, scores, prices or screening. Scores remain comparative,
+proposed and uncalibrated; they do not establish effectiveness, safety probability
+or pack-normalized value.
 
 Ranking loads current complete catalog evidence and refreshes the public rule
 manifest on every full rerun. It recalculates at current UTC time without a shared
