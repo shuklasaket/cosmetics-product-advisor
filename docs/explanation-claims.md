@@ -199,9 +199,13 @@ local-model quality or full PRD 06 release is established by these fixtures.
 ## Recommendation cards and session lifecycle
 
 Find products builds a fresh manifest alongside the current ranking. Every selected
-card shows reasons for fit, supported benefits, observed drawbacks, ingredient
-considerations, comparative score context and missing-information/uncertainty
-limitations. Without generation, these sections use deterministic factual explanations.
+card groups the explanation into Fit, Customer feedback, Ingredient checks and
+Comparative score. Benefits/drawbacks share the feedback section, with supporting
+counts and sample attribution; missing-evidence disclosures appear with the related
+information. Screening and score limitations stay visible beside their facts.
+Overlapping limitation messages are consolidated in presentation only; immutable
+service results, claim validation and evidence contracts are unchanged. Without
+generation, these sections use deterministic factual explanations.
 No products means no generation control. The side-by-side comparison retains its
 existing application facts and scores.
 
@@ -217,8 +221,9 @@ installation, source fetch or review extraction occurs.
 Expand **Original evidence** inside a recommendation to inspect each claim beside
 its original evidence ID, origin, date, version and reference. Review evidence adds
 sample ID, source total (Unknown when absent), collected/analyzed/supporting counts
-and supporting review IDs. Rule evidence adds the exact section. Product identity
-and price evidence are listed separately. HTTPS references use the existing safe
+and supporting review IDs. Rule evidence adds the exact section. The same collapsed
+section includes product/price provenance and catalog/calculation audit details;
+shared citations are listed once with their supported claims. HTTPS references use the existing safe
 link policy; document references remain plain text. Model output/source strings
 never enter executable HTML or generated Markdown.
 

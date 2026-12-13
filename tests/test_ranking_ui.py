@@ -154,8 +154,11 @@ def test_review_findings_are_sourced_without_ranking_model_calls(monkeypatch):
     content = " ".join(table.iloc[:, 1].astype(str))
     assert "analyzed: 1" in content
     assert "lightweight (Single observation)" in content
-    assert evidence.sample.reviews[0].source_reference in content
-    assert "50.00 / 100 · weight 0.30" in content
+    # Detailed references and policy weights remain available in collapsed evidence.
+    card = page.get_by_key("recommendation_1")
+    audit = " ".join(t.value for t in card.expander[0].text)
+    assert evidence.sample.reviews[0].source_reference in audit
+    assert "50.00 / 100 · weight 0.30" in audit
     # A changed sample cannot reuse an old extraction.
     changed = evidence.sample.model_copy(
         update={

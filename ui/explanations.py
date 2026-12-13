@@ -1,6 +1,6 @@
 """Session-only explanation controls and plain-text, claim-level evidence cards."""
 
-from collections.abc import Callable, MutableMapping
+from collections.abc import Callable, Mapping, MutableMapping
 from hashlib import sha256
 from threading import Event
 
@@ -117,45 +117,128 @@ def citation_text(citation: ExplanationCitation) -> str:
     return "\n".join(fields)
 
 
-def render_explanation(result: ExplanationResult, product_id: str) -> None:
+def render_explanation(
+    result: ExplanationResult,
+    product_id: str,
+    *,
+    details: Mapping[str, str] | None = None,
+    audit: Mapping[str, str] | None = None,
+) -> None:
     product = next(p for p in result.products if p.facts.product_id == product_id)
+    details = details or {}
     st.caption("Why this recommendation")
-    groups = (
-        ("Reasons for fit", ("skin_type_claim",)),
-        ("Supported benefits", ("review_positive",)),
-        ("Observed drawbacks", ("review_negative",)),
-        ("Ingredient considerations", ("screening_status", "restricted_satisfied")),
-        ("Comparative score context", ("comparative_score",)),
-    )
-    for title, codes in groups:
-        st.caption(title)
-        claims = [c for c in product.claims if c.claim.code in codes]
-        for claim in claims:
-            st.text(claim.text)
-        if not claims:
-            st.text("No validated claim displayed for this section.")
-    st.caption("Missing information and limitations")
-    for limitation in product.limitations:
-        st.text(limitation)
-    with st.expander("Original evidence"):
-        for index, claim in enumerate(product.claims):
-            st.text(claim.text)
-            for citation in claim.citations:
-                st.text(citation_text(citation))
-                safe = safe_https_reference(citation.reference)
-                if safe:
-                    st.link_button(
-                        "Open claim evidence",
-                        safe,
-                        key=f"explanation_{product_id}_{index}_{citation.evidence_id}",
+    st.caption("Fit")
+    fit = [c for c in product.claims if c.claim.code == "skin_type_claim"]
+    for claim in fit:
+        st.text(claim.text)
+    if not fit:
+        st.text("No sourced skin-type fit claim is displayed.")
+
+    with st.container(key=f"feedback_{product_id}"):
+        st.caption("Customer feedback")
+        if details.get("Source rating"):
+            st.text("Source rating: " + details["Source rating"])
+        if details.get("Review coverage"):
+            st.text(details["Review coverage"])
+        if not details.get("Source rating"):
+            for limitation in product.limitations:
+                if limitation.startswith("Current compatible rating information unavailable."):
+                    st.text(limitation)
+        review_claims = [c for c in product.claims if c.claim.kind == "review_observation"]
+        no_analysis = any(
+            limitation.startswith("Review evidence unavailable;")
+            for limitation in product.limitations
+        )
+        if no_analysis:
+            st.text(
+                "No analyzed customer feedback. Benefits and drawbacks are unknown; "
+                "absence of findings does not mean there are no drawbacks."
+            )
+        else:
+            for label, code in (("Benefit", "review_positive"), ("Drawback", "review_negative")):
+                claims = [c for c in review_claims if c.claim.code == code]
+                for claim in claims:
+                    count = claim.citations[0].supporting_count
+                    count_text = str(count) if count is not None else "Unknown"
+                    unit = "review" if count == 1 else "reviews"
+                    st.text(f"{label} — {claim.claim.value} ({count_text} supporting {unit}).")
+                if not claims:
+                    st.text(
+                        "No supported benefit is displayed."
+                        if code == "review_positive"
+                        else "Drawback evidence unavailable; absence of findings is not absence "
+                        "of drawbacks."
                     )
-        st.caption("Product identity and price evidence")
-        for citation in product.facts.citations:
+            if review_claims:
+                st.text(
+                    "Customer observations describe the analyzed sample, not established effects."
+                )
+            # The service's sample limitation preserves analyzed/unique/collected counts.
+            # The structured form supplies those counts in its combined review field.
+            if not details.get("Review coverage"):
+                for limitation in product.limitations:
+                    if limitation.startswith("Review sample "):
+                        st.text(limitation)
+
+    st.caption("Ingredient checks")
+    if details.get("Ingredient status"):
+        st.text(details["Ingredient status"])
+    else:
+        st.text("Eligible within the supplied ingredient checks.")
+    for claim in product.claims:
+        if claim.claim.code == "restricted_satisfied":
+            st.text(claim.text)
+    for limitation in product.limitations:
+        if limitation.startswith("Ingredient checks cover"):
+            st.text(limitation)
+
+    st.caption("Comparative score")
+    facts = product.facts
+    components = facts.components
+    st.text(f"{facts.score:.2f} / 100")
+    st.text(
+        f"Comparative fit {components.suitability:.2f} · Review evidence {components.review:.2f} · "
+        f"Ingredient evidence {components.ingredient:.2f} · "
+        f"Affordability {components.affordability:.2f} (each out of 100)"
+    )
+    for limitation in product.limitations:
+        if limitation.startswith("Comparative scores describe"):
+            st.text(limitation)
+
+    # Known repeated missing-evidence messages are represented in their sections above.
+    # Preserve unfamiliar future limitations rather than silently dropping them.
+    grouped_prefixes = (
+        "Ingredient checks cover",
+        "Comparative scores describe",
+        "Review sample ",
+        "Review evidence unavailable;",
+        "Customer benefit evidence unavailable;",
+        "Drawback evidence unavailable;",
+        "Current sourced skin-type suitability",
+        "Pack size information unavailable.",
+        "Evidence may be incomplete;",
+        "Current compatible rating information unavailable.",
+    )
+    remaining = [item for item in product.limitations if not item.startswith(grouped_prefixes)]
+    if remaining:
+        st.text("\n".join(dict.fromkeys(remaining)))
+    with st.expander("Original evidence"):
+        citations = {c.evidence_id: c for claim in product.claims for c in claim.citations}
+        citations.update((c.evidence_id, c) for c in product.facts.citations)
+        for citation in citations.values():
+            supported = [claim.text for claim in product.claims if citation in claim.citations]
+            if supported:
+                st.text("Supports: " + " ".join(dict.fromkeys(supported)))
             st.text(citation_text(citation))
             safe = safe_https_reference(citation.reference)
             if safe:
                 st.link_button(
-                    "Open fact evidence",
+                    "Open source",
                     safe,
-                    key=f"explanation_fact_{product_id}_{citation.evidence_id}",
+                    key=f"explanation_{product_id}_{citation.evidence_id}",
                 )
+        if audit:
+            st.caption("Catalog and calculation details")
+            for label, value in audit.items():
+                st.caption(label)
+                st.text(value)

@@ -120,13 +120,13 @@ def _fact(catalog: CatalogEnvelope, pid: str, field: FactName, policy: CatalogPo
     )
 
 
-def comparison_fields(
+def audit_fields(
     catalog: CatalogEnvelope,
     result: RankingResult,
     score: ProductScore,
     review: ReviewScoringEvidence | None,
 ) -> dict[str, str]:
-    """One factual presentation contract shared by cards and side-by-side columns."""
+    """Full provenance and policy details, available only in the collapsed audit."""
     pid = score.product_id
     basis_label = {
         "source_aggregate": "Source-wide rating with analyzed coverage",
@@ -217,6 +217,77 @@ def comparison_fields(
         )
     )
     return fields
+
+
+def comparison_fields(
+    catalog: CatalogEnvelope,
+    result: RankingResult,
+    score: ProductScore,
+    review: ReviewScoringEvidence | None,
+) -> dict[str, str]:
+    """Shopper-facing summaries; provenance and policy records stay in the audit."""
+    pid = score.product_id
+    product = next(p for p in catalog.products if p.product_id == pid)
+
+    def fact(field: FactName) -> str:
+        return _fact_text(field, catalog.resolved_value(pid, field))
+
+    price_sources = _selected_evidence(catalog, pid, "price_paise")
+    sources = {source.source_id: source for source in catalog.sources}
+    price_context = "; ".join(
+        dict.fromkeys(
+            f"{sources[item.source_id].attribution}, checked {item.verified_at.date()}"
+            for item in price_sources
+        )
+    )
+    details = score.review_details
+    coverage = (
+        f"{details.unique_count} unique customer reviews collected; "
+        f"analyzed: {details.analyzed_count}."
+        if details.unique_count
+        else "No customer reviews collected."
+    )
+    if details.sample_rating_mean is not None:
+        coverage += (
+            f" Sample rating: {details.sample_rating_mean:.2f} / 5 from "
+            f"{details.sample_rating_count} reviews (collected sample only)."
+        )
+    summary = summarize_findings(review.sample, pid, review.candidates_for(pid)) if review else None
+    if summary is not None:
+        coverage += (
+            f" {summary.collected_count} records collected; "
+            f"coverage confidence: {summary.confidence}."
+        )
+    findings = []
+    for label, polarity in (("Benefits", "positive"), ("Drawbacks", "negative")):
+        observations = []
+        if summary is not None:
+            observations = [
+                f"{aspect.aspect} ({'Recurring' if aspect.recurring else 'Single observation'})"
+                for aspect in summary.aspects
+                if aspect.polarity == polarity
+            ]
+        findings.append(f"{label}: " + ("; ".join(observations) or "Unknown"))
+    coverage += " Sample evidence is not customer consensus."
+    source_rating = fact("rating") + "; source review count: " + fact("review_count")
+    declaration = fact("ingredient_completeness")
+    return {
+        "Product / variant": f"{product.brand} · {product.name} · {product.variant}",
+        "Price / pack": f"{fact('price_paise')} · {fact('pack_size')}"
+        + (f" · {price_context}" if price_context else ""),
+        "Declared skin-type claims": fact("skin_type_claims") + " (source claim)",
+        "Source rating": source_rating,
+        "Review coverage": coverage,
+        "Customer observations": "\n".join(findings),
+        "Ingredient status": f"Eligible within limited checks; declaration: {declaration.lower()}.",
+        "Sponsorship": fact("sponsorship"),
+        "Total comparative score": f"{score.total:.2f} / 100",
+        "Score breakdown": (
+            f"Comparative fit {score.suitability:.2f}; Review evidence {score.review:.2f}; "
+            f"Ingredient evidence {score.ingredient:.2f}; Affordability {score.affordability:.2f} "
+            "(each out of 100)"
+        ),
+    }
 
 
 def render_ranking(settings: Settings) -> None:
@@ -344,13 +415,15 @@ def render_ranking(settings: Settings) -> None:
         comparison = {"Field": list(shortlist_fields[0][1])}
         comparison.update(
             {
-                f"{index}. {score.product_id}": list(fields.values())
+                f"Recommendation {index}": list(fields.values())
                 for index, (score, fields) in enumerate(shortlist_fields, 1)
             }
         )
         st.markdown("### Side-by-side comparison")
         st.dataframe(
-            comparison, hide_index=True, alt="Ranked products with facts, origins and scores"
+            comparison,
+            hide_index=True,
+            alt="Ranked products with price, review coverage, ingredient status and scores",
         )
         st.markdown("### Recommendation details")
     rules = outcome.rules
@@ -417,32 +490,52 @@ def render_ranking(settings: Settings) -> None:
         clear_explanations(st.session_state)
         st.info("Explanation evidence unavailable. Current factual recommendations remain below.")
     for index, (score, fields) in enumerate(shortlist_fields, 1):
-        with st.container(border=True):
+        with st.container(border=True, key=f"recommendation_{index}"):
             st.caption(f"Recommendation {index}")
-            for label, value in fields.items():
-                st.caption(label)
-                st.text(value)
-            if explanation is not None:
-                render_explanation(explanation, score.product_id)
-            references = sorted(
-                {
-                    o.source_reference
-                    for o in catalog.observations
-                    if o.product_id == score.product_id
-                }
-                | (
-                    {
-                        r.source_reference
-                        for r in review.sample.reviews
-                        if r.product_id == score.product_id
-                    }
-                    if review
-                    else set()
-                )
-            )
-            for ref_index, reference in enumerate(references):
-                safe = safe_https_reference(reference)
-                if safe:
-                    st.link_button(
-                        "Open shortlist evidence", safe, key=f"rank_source_{index}_{ref_index}"
+            with st.container(key=f"recommendation_summary_{index}"):
+                st.text(fields["Product / variant"])
+                st.text(fields["Price / pack"])
+                st.text("Sponsorship: " + fields["Sponsorship"])
+                if explanation is not None:
+                    render_explanation(
+                        explanation,
+                        score.product_id,
+                        details=fields,
+                        audit=audit_fields(catalog, result, score, review),
                     )
+                else:
+                    # A manifest failure must still leave the current factual result usable.
+                    for label in (
+                        "Declared skin-type claims",
+                        "Source rating",
+                        "Review coverage",
+                        "Customer observations",
+                        "Ingredient status",
+                        "Total comparative score",
+                        "Score breakdown",
+                    ):
+                        st.caption(label)
+                        st.text(fields[label])
+                    st.text(
+                        "Ingredient checks use only the supplied declaration and reviewed rules; "
+                        "overall safety, efficacy and regulatory compliance are not established."
+                    )
+                    with st.expander("Original evidence"):
+                        references = sorted(
+                            {
+                                item.source_reference
+                                for item in catalog.observations
+                                if item.product_id == score.product_id
+                            }
+                        )
+                        for source_index, reference in enumerate(references):
+                            safe = safe_https_reference(reference)
+                            if safe:
+                                st.link_button(
+                                    "Open source",
+                                    safe,
+                                    key=f"fallback_source_{score.product_id}_{source_index}",
+                                )
+                        for label, value in audit_fields(catalog, result, score, review).items():
+                            st.caption(label)
+                            st.text(value)
