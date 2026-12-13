@@ -9,6 +9,13 @@ catalogs do not establish genuine seed or release acceptance.
 
 ## Streamlit form
 
+The app uses a light theme with near-black body text, bold labels and headings,
+and full-contrast helper captions. Editable text fields are white, dropdowns have
+a pale green tint, and fixed read-only values have shaded, dashed outlines.
+Teal primary actions and tinted table headers distinguish actions from evidence.
+The shared palette lives in `.streamlit/config.toml`; `ui/styling.py` preserves
+caption and disabled-value contrast where Streamlit applies additional fading.
+
 The local app presents the supported sunscreen/moisturiser and skin-type choices,
 fixed India/INR defaults, and a required maximum budget. Zero is valid; blank,
 negative, non-numeric, non-finite, and sub-paise budgets show sanitized guidance

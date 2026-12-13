@@ -17,19 +17,17 @@ def render_navigation(*, conversation_enabled: bool) -> str:
         select_mode("Form")
     mode: str = st.session_state["input_mode"]
 
-    # Streamlit has no native slot beside Deploy. Position only our keyed container;
-    # retain native button semantics, focus handling and theme colors.
+    # Hide only Streamlit's Deploy control; its deployment support remains intact.
+    # Place our native, keyboard-accessible Usage button in the vacated header slot.
     st.html("""
         <style>
+        [data-testid="stAppDeployButton"] { display: none; }
         .st-key-usage_navigation {
             position: fixed;
             top: 0.5rem;
-            right: 8rem;
+            right: 3.5rem;
             width: max-content;
             z-index: 999999;
-        }
-        @media (max-width: 640px) {
-            .st-key-usage_navigation { right: 6.5rem; }
         }
         </style>
     """)
@@ -37,7 +35,7 @@ def render_navigation(*, conversation_enabled: bool) -> str:
         st.button(
             "Usage",
             key="show_usage",
-            type="primary" if mode == "Usage" else "secondary",
+            type="tertiary",
             on_click=select_mode,
             args=("Usage",),
         )
