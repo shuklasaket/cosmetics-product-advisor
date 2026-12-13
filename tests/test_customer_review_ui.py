@@ -23,11 +23,11 @@ def test_review_filter_and_coverage_audit_do_not_relax_or_invent_evidence(monkey
     page.checkbox(key="search_has_reviews").check()
     page.button(key="submit_search").click().run()
     assert not page.exception
-    assert len([c for c in page.caption if c.value.startswith("Recommendation ")]) == 1
+    assert len([c for c in page.markdown if c.value.startswith("##### **Recommendation ")]) == 1
     assert "5 unique customer reviews collected" in " ".join(t.value for t in page.text)
     page.selectbox(key="search_review_basis").select("Analyzed reviews")
     page.button(key="submit_search").click().run()
-    assert not any(c.value.startswith("Recommendation ") for c in page.caption)
+    assert not any(c.value.startswith("##### **Recommendation ") for c in page.markdown)
     assert any("review coverage" in i.value for i in page.info)
     assert page.button(key="analyze_result_reviews").disabled  # Unconfigured model stays explicit.
     page.checkbox(key="show_review_coverage").check().run()
@@ -112,12 +112,12 @@ def test_explicit_results_analysis_can_satisfy_analyzed_only_filter(monkeypatch)
     page.selectbox(key="search_review_basis").select("Analyzed reviews")
     page.button(key="submit_search").click().run()
     assert not page.exception and not chats
-    assert not any(c.value.startswith("Recommendation ") for c in page.caption)
+    assert not any(c.value.startswith("##### **Recommendation ") for c in page.markdown)
     page.button(key="analyze_result_reviews").click().run()
     assert not page.exception
     assert chats == ["/api/chat"]
     assert "analyzed: 5" in " ".join(t.value for t in page.text)
-    assert len([c for c in page.caption if c.value.startswith("Recommendation ")]) == 1
+    assert len([c for c in page.markdown if c.value.startswith("##### **Recommendation ")]) == 1
     page.run()
     assert chats == ["/api/chat"]
 

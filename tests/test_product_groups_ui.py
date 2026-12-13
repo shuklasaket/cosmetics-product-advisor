@@ -77,7 +77,7 @@ def test_mixed_groups_preserve_eligibility_order_caps_and_details():
         for row, pid in enumerate(sorted(candidates)[:5]):
             assert f"Synthetic Screen {ids.index(pid)}" in table[column][row]
     assert all("https://example.test/facts" in table.iloc[0, col] for col in range(4))
-    assert len([c for c in page.caption if c.value.startswith("Recommendation ")]) == 5
+    assert len([c for c in page.markdown if c.value.startswith("##### **Recommendation ")]) == 5
     assert page.dataframe and "Catalog discovery" not in [s.value for s in page.subheader]
     assert not any(button.key.startswith("detail_") for button in page.button)
     assert not any((container.key or "").startswith("result_") for container in page.container)
@@ -112,7 +112,9 @@ def test_comparison_follows_summary_and_precedes_recommendation_details(count):
         < nodes.index(page.dataframe[0])
         < nodes.index(details[0])
     )
-    first_card = next(caption for caption in page.caption if caption.value == "Recommendation 1")
+    first_card = next(
+        caption for caption in page.markdown if caption.value == "##### **Recommendation 1**"
+    )
     assert nodes.index(details[0]) < nodes.index(first_card)
 
 

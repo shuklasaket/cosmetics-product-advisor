@@ -48,14 +48,14 @@ def test_ui_clarifies_defaults_corrects_and_shows_actual_trace(tmp_path, monkeyp
     assert any("India / INR" in c.value for c in page.caption)
     submit(page, worker, "I need sunscreen for oily skin.")
     assert any("maximum budget" in t.value for t in page.text)
-    assert not any("Recommendation 1" in c.value for c in page.caption)
+    assert not any("##### **Recommendation 1**" in c.value for c in page.markdown)
     submit(page, worker, "My maximum is INR 800")
     assert worker.snapshot().result.ranking
     assert any("Execution details" in e.label for e in page.expander)
     assert any("catalog-evidence" in str(d.value) for d in page.dataframe)
     submit(page, worker, "Show cheaper options")
     assert worker.snapshot().result.status == "awaiting_input"
-    assert not any("Recommendation 1" in c.value for c in page.caption)
+    assert not any("##### **Recommendation 1**" in c.value for c in page.markdown)
     submit(page, worker, "600.25")
     assert worker.session.draft.budget_inr == Decimal("600.25")
     old = worker.snapshot().result
@@ -115,9 +115,11 @@ def test_terminal_ui_outcomes_display_only_validated_current_results(tmp_path, m
     if case == "empty":
         assert any("No eligible products" in i.value for i in page.info)
     elif case == "failed":
-        assert page.error and not any("Recommendation 1" in c.value for c in page.caption)
+        assert page.error and not any(
+            "##### **Recommendation 1**" in c.value for c in page.markdown
+        )
     else:
-        assert any("Recommendation 1" in c.value for c in page.caption)
+        assert any("##### **Recommendation 1**" in c.value for c in page.markdown)
         assert bool(page.warning) == (case == "partial")
     old = worker.snapshot().result
     page.run()

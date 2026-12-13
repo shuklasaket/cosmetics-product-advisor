@@ -14,6 +14,7 @@ from services.explanation_generation import ExplanationGenerationService
 from services.explanations import explain
 from services.review_analysis import OllamaAdapter
 from ui.catalog_results import safe_https_reference
+from ui.styling import recommendation_label
 
 
 def cancel_explanation_work(
@@ -126,8 +127,8 @@ def render_explanation(
 ) -> None:
     product = next(p for p in result.products if p.facts.product_id == product_id)
     details = details or {}
-    st.caption("Why this recommendation")
-    st.caption("Fit")
+    recommendation_label("Why this recommendation")
+    recommendation_label("Fit")
     fit = [c for c in product.claims if c.claim.code == "skin_type_claim"]
     for claim in fit:
         st.text(claim.text)
@@ -135,9 +136,10 @@ def render_explanation(
         st.text("No sourced skin-type fit claim is displayed.")
 
     with st.container(key=f"feedback_{product_id}"):
-        st.caption("Customer feedback")
+        recommendation_label("Customer feedback")
         if details.get("Source rating"):
-            st.text("Source rating: " + details["Source rating"])
+            recommendation_label("Source rating")
+            st.text(details["Source rating"])
         if details.get("Review coverage"):
             st.text(details["Review coverage"])
         if not details.get("Source rating"):
@@ -180,7 +182,7 @@ def render_explanation(
                     if limitation.startswith("Review sample "):
                         st.text(limitation)
 
-    st.caption("Ingredient checks")
+    recommendation_label("Ingredient checks")
     if details.get("Ingredient status"):
         st.text(details["Ingredient status"])
     else:
@@ -192,10 +194,11 @@ def render_explanation(
         if limitation.startswith("Ingredient checks cover"):
             st.text(limitation)
 
-    st.caption("Comparative score")
+    recommendation_label("Comparative score")
     facts = product.facts
     components = facts.components
     st.text(f"{facts.score:.2f} / 100")
+    recommendation_label("Score breakdown")
     st.text(
         f"Comparative fit {components.suitability:.2f} · Review evidence {components.review:.2f} · "
         f"Ingredient evidence {components.ingredient:.2f} · "
@@ -238,7 +241,7 @@ def render_explanation(
                     key=f"explanation_{product_id}_{citation.evidence_id}",
                 )
         if audit:
-            st.caption("Catalog and calculation details")
+            recommendation_label("Catalog and calculation details")
             for label, value in audit.items():
-                st.caption(label)
+                recommendation_label(label)
                 st.text(value)

@@ -49,7 +49,7 @@ def test_isolated_demo_has_visible_synthetic_boundary_and_frozen_recommendations
     app.button(key="submit_search").click().run()
     assert not app.exception
     assert not any(h.value == "Ranked shortlist" for h in app.subheader)
-    assert any("Recommendation 1" in c.value for c in app.caption)
+    assert any("##### **Recommendation 1**" in c.value for c in app.markdown)
     assert (tmp_path / "demo/synthetic.db").exists()
 
 
