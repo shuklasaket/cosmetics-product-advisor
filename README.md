@@ -97,6 +97,8 @@ For a pip-only runtime installation, create a Python 3.12 virtual environment, a
 
 ## Documentation
 
+- [Final draft 1: current features, backup and recovery](docs/final-draft-1.md)
+
 - [MVP acceptance reconciliation](docs/reports/mvp-acceptance-reconciliation.md)
 - [Changelog](CHANGELOG.md)
 - [Product requirements and release order](docs/requirements/README.md)

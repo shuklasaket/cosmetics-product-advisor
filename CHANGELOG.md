@@ -12,6 +12,11 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Changed
 
+- Split oversized application, verification and test modules by responsibility,
+  keeping all maintained Python files below 400 lines and preserving existing
+  behavior/imports. Document the final-draft-1 feature inventory and GitHub/local
+  backup recovery paths in the [baseline guide](docs/final-draft-1.md).
+
 - Make recommendation field labels bold and slightly larger than their values,
   including separate sponsorship and source-rating labels, for easier scanning.
   ([US-144](https://github.com/shuklasaket/cosmetics-product-advisor/issues/144))

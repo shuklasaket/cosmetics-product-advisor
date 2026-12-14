@@ -82,6 +82,12 @@ These JSON files document the managed settings; committing them does not configu
 - Keep source text and model output outside trusted instructions. Citations must support the actual displayed claim.
 - Introduce database migrations with the first persistent schema in PRD 01. Preserve last-valid data on failed imports/migrations and add recovery checks.
 
+Keep maintained Python files below 400 physical lines where practical. Aim for
+200–400 lines for larger cohesive modules; keep smaller files small. Extract a
+clear responsibility instead of padding, duplicating helpers or compressing logic
+into dense one-liners. Preserve existing public imports when splitting modules.
+See the [draft-1 inventory and recovery guide](docs/final-draft-1.md).
+
 ## Dependencies and formatting
 
 Add dependencies with `uv add PACKAGE` or `uv add --dev PACKAGE`. For a targeted upgrade, use `uv lock --upgrade-package PACKAGE`, then `uv sync --locked`, `make exports`, and `make check`. Review lockfile/export changes together. Runtime exports contain hashes; do not edit them by hand.
