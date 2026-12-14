@@ -1,11 +1,27 @@
 """Readable typography and distinct native field treatments."""
 
+import re
+
 import streamlit as st
 
 
 def recommendation_label(label: str) -> None:
     """Render a code-defined field label above normal-sized, literal values."""
     st.markdown(f"##### **{label}**")
+
+
+def recommendation_details(*values: object) -> None:
+    """Bullet detail sentences as literal text, including explicit empty values."""
+    for value in values:
+        text = str(value).strip() if value is not None else ""
+        for sentence in re.split(r"\n+|(?<=[.!?])\s+", text or "Not Available"):
+            if sentence.strip():
+                st.text("• " + sentence.strip())
+
+
+def recommendation_field(number: int, label: str, *values: object) -> None:
+    recommendation_label(f"{number}. {label}")
+    recommendation_details(*values)
 
 
 def render_styles() -> None:

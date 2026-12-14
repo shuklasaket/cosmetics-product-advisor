@@ -14,7 +14,7 @@ from services.explanation_generation import ExplanationGenerationService
 from services.explanations import explain
 from services.review_analysis import OllamaAdapter
 from ui.catalog_results import safe_https_reference
-from ui.styling import recommendation_label
+from ui.styling import recommendation_details, recommendation_label
 
 
 def cancel_explanation_work(
@@ -124,36 +124,36 @@ def render_explanation(
     *,
     details: Mapping[str, str] | None = None,
     audit: Mapping[str, str] | None = None,
+    start_number: int = 1,
 ) -> None:
     product = next(p for p in result.products if p.facts.product_id == product_id)
     details = details or {}
-    recommendation_label("Why this recommendation")
-    recommendation_label("Fit")
+    recommendation_label(f"{start_number}. Why this recommendation — Fit")
     fit = [c for c in product.claims if c.claim.code == "skin_type_claim"]
     for claim in fit:
-        st.text(claim.text)
+        recommendation_details(claim.text)
     if not fit:
-        st.text("No sourced skin-type fit claim is displayed.")
+        recommendation_details("Not Available — no sourced skin-type fit claim is displayed.")
 
     with st.container(key=f"feedback_{product_id}"):
-        recommendation_label("Customer feedback")
+        recommendation_label(f"{start_number + 1}. Customer feedback")
         if details.get("Source rating"):
-            recommendation_label("Source rating")
-            st.text(details["Source rating"])
+            recommendation_details(details["Source rating"])
         if details.get("Review coverage"):
-            st.text(details["Review coverage"])
+            recommendation_details(details["Review coverage"])
         if not details.get("Source rating"):
             for limitation in product.limitations:
                 if limitation.startswith("Current compatible rating information unavailable."):
-                    st.text(limitation)
+                    recommendation_details(limitation)
         review_claims = [c for c in product.claims if c.claim.kind == "review_observation"]
         no_analysis = any(
             limitation.startswith("Review evidence unavailable;")
             for limitation in product.limitations
         )
         if no_analysis:
-            st.text(
-                "No analyzed customer feedback. Benefits and drawbacks are unknown; "
+            recommendation_details(
+                "Not Available — No analyzed customer feedback. "
+                "Benefits and drawbacks are unknown; "
                 "absence of findings does not mean there are no drawbacks."
             )
         else:
@@ -161,18 +161,20 @@ def render_explanation(
                 claims = [c for c in review_claims if c.claim.code == code]
                 for claim in claims:
                     count = claim.citations[0].supporting_count
-                    count_text = str(count) if count is not None else "Unknown"
+                    count_text = str(count) if count is not None else "Not Available"
                     unit = "review" if count == 1 else "reviews"
-                    st.text(f"{label} — {claim.claim.value} ({count_text} supporting {unit}).")
+                    recommendation_details(
+                        f"{label} — {claim.claim.value} ({count_text} supporting {unit})."
+                    )
                 if not claims:
-                    st.text(
-                        "No supported benefit is displayed."
+                    recommendation_details(
+                        "Not Available — no supported benefit is displayed."
                         if code == "review_positive"
-                        else "Drawback evidence unavailable; absence of findings is not absence "
-                        "of drawbacks."
+                        else "Not Available — drawback evidence unavailable; "
+                        "absence of findings is not absence of drawbacks."
                     )
             if review_claims:
-                st.text(
+                recommendation_details(
                     "Customer observations describe the analyzed sample, not established effects."
                 )
             # The service's sample limitation preserves analyzed/unique/collected counts.
@@ -180,33 +182,35 @@ def render_explanation(
             if not details.get("Review coverage"):
                 for limitation in product.limitations:
                     if limitation.startswith("Review sample "):
-                        st.text(limitation)
+                        recommendation_details(limitation)
 
-    recommendation_label("Ingredient checks")
+    recommendation_label(f"{start_number + 2}. Ingredient checks")
     if details.get("Ingredient status"):
-        st.text(details["Ingredient status"])
+        recommendation_details(details["Ingredient status"])
     else:
-        st.text("Eligible within the supplied ingredient checks.")
+        recommendation_details(
+            "Not Available — declaration details. Eligible within the supplied ingredient checks."
+        )
     for claim in product.claims:
         if claim.claim.code == "restricted_satisfied":
-            st.text(claim.text)
+            recommendation_details(claim.text)
     for limitation in product.limitations:
         if limitation.startswith("Ingredient checks cover"):
-            st.text(limitation)
+            recommendation_details(limitation)
 
-    recommendation_label("Comparative score")
+    recommendation_label(f"{start_number + 3}. Comparative score")
     facts = product.facts
     components = facts.components
-    st.text(f"{facts.score:.2f} / 100")
-    recommendation_label("Score breakdown")
-    st.text(
-        f"Comparative fit {components.suitability:.2f} · Review evidence {components.review:.2f} · "
+    recommendation_details(f"{facts.score:.2f} / 100")
+    recommendation_details(
+        f"Score breakdown: Comparative fit {components.suitability:.2f} · "
+        f"Review evidence {components.review:.2f} · "
         f"Ingredient evidence {components.ingredient:.2f} · "
         f"Affordability {components.affordability:.2f} (each out of 100)"
     )
     for limitation in product.limitations:
         if limitation.startswith("Comparative scores describe"):
-            st.text(limitation)
+            recommendation_details(limitation)
 
     # Known repeated missing-evidence messages are represented in their sections above.
     # Preserve unfamiliar future limitations rather than silently dropping them.
@@ -224,7 +228,7 @@ def render_explanation(
     )
     remaining = [item for item in product.limitations if not item.startswith(grouped_prefixes)]
     if remaining:
-        st.text("\n".join(dict.fromkeys(remaining)))
+        recommendation_details("\n".join(dict.fromkeys(remaining)))
     with st.expander("Original evidence"):
         citations = {c.evidence_id: c for claim in product.claims for c in claim.citations}
         citations.update((c.evidence_id, c) for c in product.facts.citations)

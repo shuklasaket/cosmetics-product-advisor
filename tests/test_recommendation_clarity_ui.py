@@ -16,9 +16,7 @@ def test_ac1_compact_cards_and_comparison(count):
         "Product / variant",
         "Price / pack",
         "Declared skin-type claims",
-        "Source rating",
-        "Review coverage",
-        "Customer observations",
+        "Customer feedback",
         "Ingredient status",
         "Sponsorship",
         "Total comparative score",
@@ -32,9 +30,17 @@ def test_ac1_compact_cards_and_comparison(count):
             for c in card.markdown
             if id(c) not in hidden
         ]
-        assert labels.count("Customer feedback") == 1
-        assert labels.count("Ingredient checks") == 1
-        assert labels.count("Comparative score") == 1
+        assert labels == [
+            f"Recommendation {index}",
+            "1. Product / variant",
+            "2. Price / pack",
+            "3. Sponsorship",
+            "4. Why this recommendation — Fit",
+            "5. Customer feedback",
+            "6. Ingredient checks",
+            "7. Comparative score",
+        ]
+        assert all(t.value.startswith("• ") for t in card.text if id(t) not in hidden)
         assert "Review ranking basis" not in labels
         assert "Missing information and limitations" not in labels
         assert "No validated claim displayed" not in " ".join(t.value for t in card.text)
@@ -84,7 +90,7 @@ def test_ac2_related_limits_and_mixed_feedback_are_grouped(validated):
     assert "lightweight" in content and "sticky" in content
     assert "supporting reviews" in content
     assert "not consensus" in content
-    assert [c.value for c in page.markdown].count("##### **Customer feedback**") == 1
+    assert [c.value for c in page.markdown].count("##### **2. Customer feedback**") == 1
     evidence = next(e for e in page.expander if e.label == "Original evidence")
     evidence_text = " ".join(t.value for t in evidence.text)
     assert "Rule section:" in evidence_text and "Sample:" in evidence_text
@@ -106,6 +112,7 @@ def test_ac2_missing_findings_stay_with_relevant_section():
     feedback = page.get_by_key("feedback_synthetic-50ml")
     content = " ".join(t.value for t in feedback.text)
     assert "No analyzed customer feedback" in content
+    assert "Not Available" in content
     assert "Benefits and drawbacks are unknown" in content
     assert "No validated claim displayed" not in content
     assert "no customer benefit is inferred" not in content
@@ -130,3 +137,49 @@ def test_ac3_manifest_failure_keeps_facts_and_clickable_evidence(monkeypatch):
     assert "₹800.00" in " ".join(t.value for t in card.text)
     assert any(link.url == "https://example.test/facts" for link in card.get("link_button"))
     assert "regulatory compliance" in " ".join(t.value for t in card.text)
+    headings = [m.value for m in card.markdown]
+    assert "##### **4. Why this recommendation — Fit**" in headings
+    assert "##### **5. Customer feedback**" in headings
+    assert "##### **Source rating**" not in headings
+
+
+def test_ac2_blank_details_and_zero_values_remain_literal():
+    def view():
+        from ui.styling import recommendation_details
+
+        recommendation_details(None, "", "  ", 0, "0.00 / 100")
+        recommendation_details("First sentence. Second sentence; limited checks.")
+        recommendation_details("No collected reviews. 0 analyzed. sample only.")
+        recommendation_details("[fake](javascript:run()) <script>run()</script>")
+
+    page = AppTest.from_function(view).run()
+    assert not page.exception
+    assert [t.value for t in page.text] == [
+        "• Not Available",
+        "• Not Available",
+        "• Not Available",
+        "• 0",
+        "• 0.00 / 100",
+        "• First sentence.",
+        "• Second sentence; limited checks.",
+        "• No collected reviews.",
+        "• 0 analyzed.",
+        "• sample only.",
+        "• [fake](javascript:run()) <script>run()</script>",
+    ]
+    assert not page.markdown
+
+
+def test_ac2_missing_catalog_values_are_explicit_in_cards_and_comparison():
+    store(rating=None, review_count=None, sponsorship=None)
+    page = find()
+    assert not page.exception
+    card = page.get_by_key("recommendation_1")
+    assert "• Not Available" in [t.value for t in card.text]
+    feedback = page.get_by_key("feedback_synthetic-50ml")
+    assert "Source-wide customer rating: Not Available; source review count: Not Available" in (
+        " ".join(t.value for t in feedback.text)
+    )
+    table = page.dataframe[0].value.set_index("Field")["Recommendation 1"]
+    assert table["Sponsorship"] == "Not Available"
+    assert "Benefits: Not Available" in table["Customer feedback"]

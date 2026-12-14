@@ -69,6 +69,11 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Fixed
 
+- Number recommendation fields, combine the recommendation/fit heading and bullet
+  detail sentences. Show Not Available for missing values and group ratings with
+  Customer feedback across normal explanations, fallback cards and comparison.
+  ([US-146](https://github.com/shuklasaket/cosmetics-product-advisor/issues/146))
+
 - Send compact references to supported explanation options and resolve them against
   trusted manifest claims in Python, avoiding model-side copies of claim and citation
   details. ([#120](https://github.com/shuklasaket/cosmetics-product-advisor/issues/120))

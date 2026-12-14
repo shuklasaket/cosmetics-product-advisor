@@ -199,9 +199,12 @@ local-model quality or full PRD 06 release is established by these fixtures.
 ## Recommendation cards and session lifecycle
 
 Find products builds a fresh manifest alongside the current ranking. Every selected
-card groups the explanation into Fit, Customer feedback, Ingredient checks and
-Comparative score. Benefits/drawbacks share the feedback section, with supporting
-counts and sample attribution; missing-evidence disclosures appear with the related
+card groups the explanation into numbered Why this recommendation — Fit, Customer
+feedback, Ingredient checks and Comparative score fields. Detail sentences use literal
+text bullets; blank or missing values show Not Available. Ratings are details under
+Customer feedback, without a separate Source rating heading. Benefits/drawbacks share
+the feedback section, with supporting counts and sample attribution;
+missing-evidence disclosures appear with the related
 information. Screening and score limitations stay visible beside their facts.
 Overlapping limitation messages are consolidated in presentation only; immutable
 service results, claim validation and evidence contracts are unchanged. Without
