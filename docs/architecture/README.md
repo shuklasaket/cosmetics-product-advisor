@@ -1,5 +1,10 @@
 # Architecture
 
+New to the code? Start with the [beginner visual folder guide](../beginner-project-guide.md)
+and its [three-page editable folder/request map](beginner-folder-architecture.drawio).
+It explains the current Form path, file responsibilities, and the existing but
+currently disabled Conversation path in plain language.
+
 The [editable draw.io diagram](cosmetic-advisor-architecture.drawio) shows the
 implemented foundation and the planned bounded five-role path through PRDs 02–09. It
 is one local Streamlit application with shared Python services, one SQLite database,

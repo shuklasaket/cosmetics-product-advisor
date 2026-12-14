@@ -85,6 +85,10 @@ evidence and genuine-data limitations remain recorded separately; no versioned r
 
 ### Added
 
+- Add a [beginner visual folder guide](docs/beginner-project-guide.md) with three
+  architecture diagrams, a searchable source-file explorer and a Python learning
+  order, distinguishing enabled Form behavior from the disabled Conversation UI.
+
 - Compare eligible matches, withheld products and products requiring verification
   in one three-column search summary with sourced product links and explicit empty
   groups; retain detailed recommendations and separate catalog discovery.

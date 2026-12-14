@@ -104,6 +104,7 @@ For a pip-only runtime installation, create a Python 3.12 virtual environment, a
 - [Product requirements and release order](docs/requirements/README.md)
 - [Technical requirements](docs/requirements/TECHNICAL_REQUIREMENTS.md)
 - [Architecture diagram and guide](docs/architecture/README.md)
+- [Beginner visual folder guide and file explorer](docs/beginner-project-guide.md)
 - [Architecture decision records](docs/adr/README.md)
 - [Development readiness and completion criteria](docs/development.md)
 - [GitHub story backlog and implementation workflow](docs/story-workflow.md)
