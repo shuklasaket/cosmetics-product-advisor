@@ -1,6 +1,6 @@
 # Project skills
 
-The repository includes eight coding-agent skills under [`.agents/skills/`](../.agents/skills/). They support development; they are not runtime product agents, application dependencies, or an implemented PRD. Codex discovers repository skills from this location. See the [official OpenAI documentation](https://learn.chatgpt.com/docs/build-skills).
+The repository includes eight coding-agent skills under [`.agents/skills/`](../.agents/skills/). They support development; they are not runtime product agents, application dependencies, or an implemented PRD. The coding agent discovers repository skills from this location. See the [official OpenAI documentation](https://learn.chatgpt.com/docs/build-skills).
 
 ## Selected capabilities
 
@@ -42,7 +42,7 @@ Cloud-deployment, React/Next.js, vector-store/RAG, Deep Agents, persistent graph
 
 ## Use and verification
 
-Invoke a skill explicitly, for example `$cosmetics-data-integrity`, or let Codex select a matching description. New installations will be available on the next turn; if discovery does not refresh in the client, reopen the session.
+Invoke a skill explicitly, for example `$cosmetics-data-integrity`, or let the coding agent select a matching description. New installations will be available on the next turn; if discovery does not refresh in the client, reopen the session.
 
 From the repository root, locate the Streamlit references with:
 
@@ -58,7 +58,7 @@ Vendored skill examples/helpers retain upstream formatting and are excluded from
 
 ### Plan stories in chat
 
-Open a Codex chat for this repository and name `$prd-to-stories` in your message. These are chat prompts, not terminal commands. Substitute another PRD number or its repository path as needed.
+Open a coding agent chat for this repository and name `$prd-to-stories` in your message. These are chat prompts, not terminal commands. Substitute another PRD number or its repository path as needed.
 
 To review a plan in chat:
 
@@ -86,7 +86,7 @@ existing decisions and acceptance-criterion IDs.
 
 The skill follows the [story workflow](story-workflow.md); it does not start implementation. A request that only says to generate stories produces a chat draft. Explicit GitHub creation/update requests authorize that work without a second confirmation. GitHub reads and writes need the existing authenticated `gh` access; if unavailable, a draft can still be produced with backlog checks marked unverified. New issues begin in backlog until readiness is reviewed. Story IDs come from actual issue numbers after creation.
 
-New skills should be available on the next turn. If discovery has not refreshed, reopen the repository chat or explicitly ask Codex to read [`.agents/skills/prd-to-stories/SKILL.md`](../.agents/skills/prd-to-stories/SKILL.md) and follow it.
+New skills should be available on the next turn. If discovery has not refreshed, reopen the repository chat or explicitly ask the coding agent to read [`.agents/skills/prd-to-stories/SKILL.md`](../.agents/skills/prd-to-stories/SKILL.md) and follow it.
 
 ## Sources and updates
 
