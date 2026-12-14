@@ -42,7 +42,7 @@ from ui.ingredient_screening import _store
 from ui.product_groups import render_product_groups
 from ui.review_coverage import render_shortlist_analysis
 from ui.search_form import build_search_request
-from ui.styling import recommendation_label
+from ui.styling import recommendation_details, recommendation_field, recommendation_label
 
 
 def assessment_time() -> datetime:
@@ -231,7 +231,10 @@ def comparison_fields(
     product = next(p for p in catalog.products if p.product_id == pid)
 
     def fact(field: FactName) -> str:
-        return _fact_text(field, catalog.resolved_value(pid, field))
+        value = catalog.resolved_value(pid, field)
+        if value is None or value == () or isinstance(value, str) and not value.strip():
+            return "Not Available"
+        return _fact_text(field, value)
 
     price_sources = _selected_evidence(catalog, pid, "price_paise")
     sources = {source.source_id: source for source in catalog.sources}
@@ -268,9 +271,14 @@ def comparison_fields(
                 for aspect in summary.aspects
                 if aspect.polarity == polarity
             ]
-        findings.append(f"{label}: " + ("; ".join(observations) or "Unknown"))
+        findings.append(f"{label}: " + ("; ".join(observations) or "Not Available"))
     coverage += " Sample evidence is not customer consensus."
-    source_rating = fact("rating") + "; source review count: " + fact("review_count")
+    source_rating = (
+        "Source-wide customer rating: "
+        + fact("rating")
+        + "; source review count: "
+        + fact("review_count")
+    )
     declaration = fact("ingredient_completeness")
     return {
         "Product / variant": f"{product.brand} · {product.name} · {product.variant}",
@@ -413,11 +421,24 @@ def render_ranking(settings: Settings) -> None:
         (score, comparison_fields(catalog, result, score, review)) for score in result.shortlist
     ]
     if shortlist_fields:
-        comparison = {"Field": list(shortlist_fields[0][1])}
+        # Keep detailed inputs for the claim renderer; group feedback only for display.
+        comparison_summaries = []
+        for _, fields in shortlist_fields:
+            summary = {}
+            for label, value in fields.items():
+                if label == "Source rating":
+                    summary["Customer feedback"] = "\n".join(
+                        fields[key]
+                        for key in ("Source rating", "Review coverage", "Customer observations")
+                    )
+                elif label not in ("Review coverage", "Customer observations"):
+                    summary[label] = value
+            comparison_summaries.append(summary)
+        comparison = {"Field": list(comparison_summaries[0])}
         comparison.update(
             {
                 f"Recommendation {index}": list(fields.values())
-                for index, (score, fields) in enumerate(shortlist_fields, 1)
+                for index, fields in enumerate(comparison_summaries, 1)
             }
         )
         st.markdown("### Side-by-side comparison")
@@ -494,33 +515,40 @@ def render_ranking(settings: Settings) -> None:
         with st.container(border=True, key=f"recommendation_{index}"):
             recommendation_label(f"Recommendation {index}")
             with st.container(key=f"recommendation_summary_{index}"):
-                st.text(fields["Product / variant"])
-                st.text(fields["Price / pack"])
-                recommendation_label("Sponsorship")
-                st.text(fields["Sponsorship"])
+                recommendation_field(1, "Product / variant", fields["Product / variant"])
+                recommendation_field(2, "Price / pack", fields["Price / pack"])
+                recommendation_field(3, "Sponsorship", fields["Sponsorship"])
                 if explanation is not None:
                     render_explanation(
                         explanation,
                         score.product_id,
                         details=fields,
                         audit=audit_fields(catalog, result, score, review),
+                        start_number=4,
                     )
                 else:
                     # A manifest failure must still leave the current factual result usable.
-                    for label in (
-                        "Declared skin-type claims",
-                        "Source rating",
-                        "Review coverage",
-                        "Customer observations",
-                        "Ingredient status",
-                        "Total comparative score",
-                        "Score breakdown",
-                    ):
-                        recommendation_label(label)
-                        st.text(fields[label])
-                    st.text(
+                    recommendation_field(
+                        4, "Why this recommendation — Fit", fields["Declared skin-type claims"]
+                    )
+                    recommendation_field(
+                        5,
+                        "Customer feedback",
+                        fields["Source rating"],
+                        fields["Review coverage"],
+                        fields["Customer observations"],
+                    )
+                    recommendation_field(6, "Ingredient checks", fields["Ingredient status"])
+                    recommendation_details(
                         "Ingredient checks use only the supplied declaration and reviewed rules; "
                         "overall safety, efficacy and regulatory compliance are not established."
+                    )
+                    recommendation_field(
+                        7,
+                        "Comparative score",
+                        fields["Total comparative score"],
+                        "Score breakdown: " + fields["Score breakdown"],
+                        "Comparative scores do not establish effectiveness or overall safety.",
                     )
                     with st.expander("Original evidence"):
                         references = sorted(

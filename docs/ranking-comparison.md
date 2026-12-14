@@ -64,25 +64,29 @@ applies the same renderer, safe link selection and snapshot-bound summaries to
 verification-required products. Each section has its own stable five-item cap.
 The summaries add no model calls, persistence or change to eligibility/scoring.
 
-[US-142](https://github.com/shuklasaket/cosmetics-product-advisor/issues/142)
-consolidates the comparison into ten rows: identity/variant, price/pack with source
-and checked date, declared skin-type claims, source rating/count, review coverage
-and sample rating, customer observations, ingredient status, sponsorship, total
-score and component scores. Benefits and drawbacks share one observation field;
-source-wide ratings and sample ratings remain explicitly distinguished.
+[US-146](https://github.com/shuklasaket/cosmetics-product-advisor/issues/146)
+groups the comparison into eight rows: identity/variant, price/pack with source and
+checked date, declared skin-type claims, customer feedback, ingredient status,
+sponsorship, total score and component scores. Customer feedback combines source-wide
+ratings/counts, review coverage, sample ratings and supported observations. Source-wide
+ratings and collected-sample ratings remain explicitly distinguished.
 
-Each recommendation card shows identity, price/pack and sponsorship once, followed
-by **Fit**, **Customer feedback**, **Ingredient checks** and **Comparative score**.
-Recommendation and field labels use bold native headings at 1.25 times the body
-text size; values remain regular-weight literal text. Sponsorship and Source rating
-labels sit above their values. This hierarchy also applies to factual fallback
-and the shared explanation renderer.
-Feedback combines rating/coverage, supported benefits and drawbacks with supporting
-review counts, and the relevant missing-evidence disclosures. Manufacturer claims
-remain attributed claims; customer observations describe the analyzed sample.
-Ingredient and score limitations stay with their corresponding information. Empty
-sections no longer repeat generic placeholders. The card does not repeat the full
-comparison or display serialized records, policy versions or evidence IDs up front.
+Each recommendation card numbers its main fields: **1. Product / variant**,
+**2. Price / pack**, **3. Sponsorship**, **4. Why this recommendation — Fit**,
+**5. Customer feedback**, **6. Ingredient checks** and **7. Comparative score**.
+The combined fit heading replaces two consecutive headings; Customer feedback holds
+rating/coverage and findings without a separate Source rating heading. Score breakdown
+is a detail within Comparative score. Field labels remain bold native headings at
+1.25 times body size. Detail sentences use literal-text bullets, so source Markdown
+and HTML remain inert. Blank/missing values explicitly show **Not Available**;
+zero counts and scores remain values. Unavailable findings retain their uncertainty
+and absence-of-findings disclosures. This layout also applies to factual fallback
+and the shared explanation renderer (numbered from Fit when used alone).
+
+Feedback retains supported benefits and drawbacks, supporting review counts and
+sample attribution. Manufacturer claims remain attributed claims. Ingredient and
+score limitations stay beside their facts. Provenance, policy versions and evidence
+IDs remain in the collapsed evidence section.
 
 One collapsed **Original evidence** section holds claim-to-source references, dates,
 exact rule sections, sample/counts, selected catalog observations (including the full

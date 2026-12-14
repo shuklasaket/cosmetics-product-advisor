@@ -20,7 +20,9 @@ def test_ac1_factual_explanations_without_model_calls(monkeypatch, count):
     monkeypatch.setattr(OllamaAdapter, "request", lambda *a, **k: pytest.fail("implicit dispatch"))
     page = find()
     assert not page.exception
-    explanations = [x for x in page.markdown if x.value == "##### **Why this recommendation**"]
+    explanations = [
+        x for x in page.markdown if x.value == "##### **4. Why this recommendation — Fit**"
+    ]
     assert len(explanations) == count
     assert bool([b for b in page.button if b.key == "generate_explanations"]) == bool(count)
     if count:
